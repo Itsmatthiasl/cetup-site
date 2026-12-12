@@ -1,6 +1,6 @@
 # Cetup
 
-Marketing site for Cetup: done-for-you content and go-to-market. One 45-minute conversation every two weeks, run in-house.
+Marketing site for Cetup: founder-led content and outbound, built and run by an in-house GTM team.
 
 The page is the approved hybrid-dark design (Attio-style product UI, Cetup’s dark palette, lime accent).
 

@@ -26,10 +26,10 @@ export const placeholders = {
 export const site = {
   name: "Cetup",
   url: "https://cetup.io",
-  title: "Cetup · Your pipeline, built and run for you",
+  title: "Cetup · Your GTM, built and run for you",
   description:
-    "One 45-minute conversation every two weeks. Cetup turns it into content, outreach and booked sales calls, run by an in-house team.",
-  ogTitle: "Your pipeline, built and run for you.",
+    "Founder-led content and outbound that turns into booked calls, run by our in-house GTM team. All we need is 45 minutes every two weeks.",
+  ogTitle: "Your GTM, built and run for you.",
   locale: "en_US",
 } as const;
 
@@ -59,9 +59,9 @@ export const trust = {
 export const hero = {
   pill: "New",
   pillText: "Done-for-you content & go-to-market",
-  titleLead: "Your pipeline,",
+  titleLead: "Your GTM,",
   titleRest: "built and run for you.",
-  sub: "One 45-minute conversation every two weeks. We turn it into content, outreach and booked sales calls, all run by our in-house team.",
+  sub: "Founder-led content and outbound that turns into booked calls, run by our in-house GTM team. All we need is 45 minutes every two weeks.",
   primary: "Book a call",
   secondary: "Watch the video",
   micro: "Intro call · For founders, GTM leads and fractional execs",

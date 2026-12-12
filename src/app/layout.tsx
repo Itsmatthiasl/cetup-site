@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: site.ogTitle,
     description: site.description,
     locale: site.locale,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cetup. Your pipeline, built and run for you." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `Cetup. ${site.ogTitle}` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,7 +56,7 @@ const jsonLd = {
   url: site.url,
   image: `${site.url}/og.png`,
   description: site.description,
-  slogan: "Your pipeline, built and run for you.",
+  slogan: site.ogTitle,
   founder: { "@type": "Person", name: "Matthias Laroche" },
   areaServed: "Worldwide",
 };
