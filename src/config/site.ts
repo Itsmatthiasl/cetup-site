@@ -37,8 +37,24 @@ export const nav = [
   { href: "#system", label: "The system" },
   { href: "#how", label: "How it works" },
   { href: "#proof", label: "Proof" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ] as const;
+
+/**
+ * Faces under the hero. Only real public portraits from cetup.io.
+ * Daniel Farrell and Jacob Klug have photos. Farhoon Asim and Benny Delemos
+ * do not — leave photo as "" for a marked slot. Do not use stock or generated faces.
+ */
+export const trust = {
+  label: "Trusted by 50+ teams",
+  avatars: [
+    { name: "Daniel Farrell", initials: "DF", photo: "/images/daniel.jpg" },
+    { name: "Jacob Klug", initials: "JK", photo: "/images/jacob.jpg" },
+    { name: "Farhoon Asim", initials: "FA", photo: "" },
+    { name: "Benny Delemos", initials: "BD", photo: "" },
+  ],
+} as const;
 
 export const hero = {
   pill: "New",
@@ -60,11 +76,6 @@ export const vsl = {
   pendingTitle: "The final video plays here.",
   pendingBody: "Set vslUrl in src/config/site.ts to a YouTube, Vimeo, or .mp4 link.",
   close: "Close",
-} as const;
-
-export const announcement = {
-  lead: "45 minutes every two weeks.",
-  emphasis: "We handle the rest.",
 } as const;
 
 export type ResultMark = "tedua" | "creme" | "uk" | "optins";
@@ -180,13 +191,61 @@ export const principles = [
   },
 ] as const;
 
-export const youItems = [
-  "Write and publish your content",
-  "Build and manage the tools",
-  "Research and contact ideal buyers",
-  "Manage replies, qualify and book calls",
-  "Track the work and report back",
-] as const;
+export const pricing = {
+  kicker: "Pricing",
+  title: "Two ways to run it.",
+  titleRest: "Add-ons when you need them.",
+  plans: [
+    {
+      id: "content",
+      name: "Content & Personal Branding",
+      price: "$4K",
+      cadence: "/month",
+      featured: false,
+      badge: "",
+      cta: "Book a call with the team",
+      lead: "5 posts a week, written and published in your voice.",
+      items: [
+        "Positioning drawn from your stories",
+        "Writing in your voice",
+        "Scheduling and publishing",
+        "Reporting on what went out",
+      ],
+    },
+    {
+      id: "outreach",
+      name: "Content + Outreach",
+      price: "$6K",
+      cadence: "/month, recurring",
+      featured: true,
+      badge: "Most popular",
+      cta: "Book a call with the team",
+      lead: "Everything in Content, plus outreach that books the calls.",
+      items: [
+        "Everything in the $4K plan",
+        "Personal outreach to ideal buyers",
+        "Replies managed and qualified",
+        "Booked calls on your calendar",
+      ],
+    },
+    {
+      id: "addons",
+      name: "Custom add-ons",
+      price: "",
+      cadence: "",
+      featured: false,
+      badge: "",
+      cta: "Speak with the team",
+      lead: "Extra build, scoped with the team. No set retainer.",
+      items: [
+        "Done-for-you sales rep hiring",
+        "X lead generation",
+        "Custom GTM setup around your tooling",
+        "And more",
+      ],
+    },
+  ],
+} as const;
 
 export const founder = {
   name: "Matthias Laroche",
@@ -209,7 +268,7 @@ export const founder = {
 export const faqs = [
   {
     q: "How much of my time does it take?",
-    a: "One 45-minute conversation every two weeks. You review the work at the beginning while we get your voice and direction right. Then it’s fully handed off, and you take the booked sales calls.",
+    a: "You review direction at the beginning so the work sounds like you. After that it’s handed off: the in-house team runs content, outreach, and follow-up, and you take the booked sales calls.",
   },
   {
     q: "Will it sound like me?",

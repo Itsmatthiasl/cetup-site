@@ -1,5 +1,6 @@
 import { hero } from "@/config/site";
 import { BookLink } from "@/components/book-link";
+import { Trust } from "@/components/trust";
 import { Vsl } from "@/components/vsl";
 
 export function Hero() {
@@ -23,6 +24,7 @@ export function Hero() {
           {hero.secondary}
         </a>
       </div>
+      <Trust />
       <div className="micro">{hero.micro}</div>
       <Vsl />
     </section>

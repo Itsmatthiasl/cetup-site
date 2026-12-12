@@ -142,17 +142,6 @@ img { display: block; max-width: 100%; }
 }
 [data-theme="light"] .btn.pri .k { border-color: rgba(255, 255, 255, 0.28); }
 
-.ann {
-  display: block;
-  background: #111111;
-  color: #e9e9e6;
-  font-size: 13px;
-  text-align: center;
-  padding: 9px 16px;
-}
-.ann b { color: var(--lime); font-weight: 500; }
-.ann:hover b { text-decoration: underline; text-underline-offset: 3px; }
-
 .nav {
   position: sticky;
   top: 0;
@@ -237,7 +226,40 @@ img { display: block; max-width: 100%; }
 }
 .hero .ctas, .final .ctas { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 .final .ctas { justify-content: flex-start; margin-top: 28px; }
-.hero .micro { font-size: 13px; color: var(--tx3); margin-top: 14px; }
+.hero .micro { font-size: 13px; color: var(--tx3); margin-top: 18px; }
+
+.trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.stars { display: inline-flex; gap: 2px; }
+.trust-label { font-size: 14px; color: var(--tx2); }
+.faces { display: flex; align-items: center; }
+.face {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg);
+  margin-left: -10px;
+  background: var(--bg3);
+}
+.faces .face:first-child { margin-left: 0; }
+.face.slot {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  border-color: var(--line2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tx2);
+  box-sizing: border-box;
+}
 
 .hero .tag, .hero h1, .hero .sub, .hero .ctas, .hero .micro {
   animation: rise 0.9s var(--ease) both;
@@ -982,8 +1004,88 @@ footer { border-top: 1px solid var(--line); }
 
 [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 [data-r].v { opacity: 1; transform: none; }
+.price.v:hover { transform: translateY(-4px); }
 
-#system, #how, #proof, #faq, #book, #vsl { scroll-margin-top: 84px; }
+#pricing { border-top: 1px solid var(--line); }
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 56px 96px;
+  align-items: stretch;
+}
+.price {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 22px 24px 24px;
+  min-height: 540px;
+  transition: transform 0.35s var(--ease), border-color 0.35s;
+}
+.price:hover { transform: translateY(-4px); }
+.price.pop {
+  border-color: rgba(184, 255, 92, 0.55);
+  box-shadow: 0 0 0 4px rgba(184, 255, 92, 0.06);
+}
+.pop-badge {
+  align-self: flex-start;
+  min-height: 22px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #111;
+  background: var(--lime);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+.pop-badge.spacer { visibility: hidden; background: transparent; }
+.price h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  min-height: 50px;
+}
+.price .amt {
+  margin: 18px 0 0;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.price .amt span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--tx2);
+}
+.price .amt.custom { font-size: 40px; }
+.price .lead {
+  margin: 16px 0 0;
+  color: var(--tx2);
+  font-size: 14.5px;
+  line-height: 1.5;
+  min-height: 66px;
+}
+.price ul { list-style: none; margin: 8px 0 0; padding: 0; flex: 1; }
+.price li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.price li svg { color: var(--lime-ink); flex: none; margin-top: 3px; }
+.price .cta { margin-top: 22px; width: 100%; }
+
+#system, #how, #proof, #pricing, #faq, #book, #vsl { scroll-margin-top: 84px; }
 
 @media (max-width: 960px) {
   .in, .sh, .hero, .final-copy, .founder-copy, .faq-intro, .split-col, .disclaimer, .foot, .foot-note { padding-left: 20px; padding-right: 20px; }
@@ -1028,12 +1130,14 @@ footer { border-top: 1px solid var(--line); }
   .kv div:last-child { border-bottom: 0; }
   .sh { padding-top: 64px; padding-bottom: 36px; }
   .hero { padding-top: 56px; }
+  .prices { grid-template-columns: 1fr; padding: 0 20px 64px; }
+  .price { min-height: 0; }
+  .price h3, .price .lead { min-height: 0; }
 }
 
 @media (max-width: 420px) {
   .pc .big { font-size: 34px; }
   .hero h1 { font-size: 40px; }
-  .ann { font-size: 12.5px; line-height: 1.4; }
   .days { gap: 4px; }
 }
 

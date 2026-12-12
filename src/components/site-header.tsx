@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { announcement, nav } from "@/config/site";
-import { bookingHref, bookingIsExternal } from "@/lib/booking";
+import { nav } from "@/config/site";
+import { bookingIsExternal } from "@/lib/booking";
 import { placeholders } from "@/config/site";
 import { BookLink } from "@/components/book-link";
 import { Wordmark } from "@/components/wordmark";
@@ -28,17 +28,8 @@ function BookHotkey() {
 }
 
 export function SiteHeader() {
-  const external = bookingIsExternal();
   return (
     <>
-      <a
-        className="ann"
-        href={bookingHref()}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        {announcement.lead} <b>{announcement.emphasis}</b>
-        {"  →"}
-      </a>
       <header className="nav">
         <div className="frame in bar">
           <a className="wm" href="#top" aria-label="Cetup home">

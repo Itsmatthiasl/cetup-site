@@ -3,7 +3,7 @@ import { LogoRow } from "@/components/logo-row";
 import { System } from "@/components/system";
 import { HowItWorks } from "@/components/how-it-works";
 import { Proof } from "@/components/proof";
-import { Offer } from "@/components/offer";
+import { Pricing } from "@/components/pricing";
 import { Founder } from "@/components/founder";
 import { Faq } from "@/components/faq";
 import { FinalCta } from "@/components/final-cta";
@@ -19,7 +19,7 @@ export default function Page() {
       <HowItWorks />
       <div className="frame">
         <Proof />
-        <Offer />
+        <Pricing />
         <Founder />
         <Faq />
         <FinalCta />
