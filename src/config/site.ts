@@ -1,0 +1,446 @@
+/**
+ * Cetup landing page.
+ *
+ * PLACEHOLDERS — swap these three before launch. Nothing else needs an env var.
+ *
+ * vslUrl
+ *   Final video. A YouTube or Vimeo link, or a direct .mp4 / .webm URL.
+ *   Leave "" to keep the designed poster. Play then explains the slot.
+ *
+ * founderPhoto
+ *   Matthias's photo. A path in /public (for example "/images/matthias.jpg")
+ *   or an absolute URL. Leave "" to show a marked photo slot.
+ *   The file currently at /public/images/matthias.jpg is the public portrait
+ *   from cetup.io. Replace the file, or point this field at a new one.
+ *
+ * bookingUrl
+ *   Full Calendly or Cal.com URL, including https://.
+ *   Leave "" to keep the on-page example scheduler (it does not book a real time).
+ */
+export const placeholders = {
+  vslUrl: "" as string,
+  founderPhoto: "/images/matthias.jpg" as string,
+  bookingUrl: "" as string,
+};
+
+export const site = {
+  name: "Cetup",
+  url: "https://cetup.io",
+  title: "Cetup · Your pipeline, built and run for you",
+  description:
+    "One 45-minute conversation every two weeks. Cetup turns it into content, outreach and booked sales calls, run by an in-house team.",
+  ogTitle: "Your pipeline, built and run for you.",
+  locale: "en_US",
+} as const;
+
+export const nav = [
+  { href: "#system", label: "The system" },
+  { href: "#how", label: "How it works" },
+  { href: "#proof", label: "Proof" },
+  { href: "#faq", label: "FAQ" },
+] as const;
+
+export const hero = {
+  pill: "New",
+  pillText: "Done-for-you content & go-to-market",
+  titleLead: "Your pipeline,",
+  titleRest: "built and run for you.",
+  sub: "One 45-minute conversation every two weeks. We turn it into content, outreach and booked sales calls, all run by our in-house team.",
+  primary: "Book a call",
+  secondary: "Watch the video",
+  micro: "Intro call · For founders, GTM leads and fractional execs",
+} as const;
+
+export const vsl = {
+  bar: "The video · from Matthias",
+  kicker: "Start here",
+  title: "How one conversation becomes a full pipeline.",
+  play: "Play the video",
+  pendingKicker: "Placeholder",
+  pendingTitle: "The final video plays here.",
+  pendingBody: "Set vslUrl in src/config/site.ts to a YouTube, Vimeo, or .mp4 link.",
+  close: "Close",
+} as const;
+
+export const announcement = {
+  lead: "45 minutes every two weeks.",
+  emphasis: "We handle the rest.",
+} as const;
+
+export type ResultMark = "tedua" | "creme" | "uk" | "optins";
+
+export const results = [
+  {
+    id: "daniel",
+    mark: "tedua" as ResultMark,
+    amount: 42000,
+    detail: "in deals within 30 days, through pipeline management.",
+    name: "Daniel Farrell",
+    role: "CEO, Te Dua Media",
+    photo: "/images/daniel.jpg",
+    video: false,
+    href: "https://teduamedia.com/",
+  },
+  {
+    id: "jacob",
+    mark: "creme" as ResultMark,
+    amount: 56000,
+    detail: "generated in a 3-week sales window.",
+    name: "Jacob Klug",
+    role: "Founder, Creme Digital",
+    photo: "/images/jacob.jpg",
+    video: false,
+    href: "https://www.creme.digital/",
+  },
+  {
+    id: "farhoon",
+    mark: "uk" as ResultMark,
+    amount: 40000,
+    detail: "in recurring revenue, supported by sales reps we hired and manage.",
+    name: "Farhoon Asim",
+    role: "Founder, UK Job Institute",
+    photo: "",
+    video: true,
+    href: "",
+  },
+  {
+    id: "benny",
+    mark: "optins" as ResultMark,
+    amount: 80000,
+    detail: "in 48 hours, after we hired a sales rep for the business.",
+    name: "Benny Delemos",
+    role: "CEO, Optins.com",
+    photo: "",
+    video: true,
+    href: "",
+  },
+] as const;
+
+export const steps = [
+  {
+    title: "We interview you",
+    body: "Your stories, opinions, wins and the way you actually talk.",
+    meta: "Your involvement",
+    value: "45 min / 2 weeks",
+    icon: "chat",
+  },
+  {
+    title: "Content in your voice",
+    body: "Real moments, clear opinions and useful lessons, written and published for you.",
+    meta: "Your involvement",
+    value: "Review at the start",
+    icon: "lines",
+  },
+  {
+    title: "Go-to-market built",
+    body: "Positioning, lead lists, outreach and follow-up sequences, tracking.",
+    meta: "Your involvement",
+    value: "We handle the build",
+    icon: "send",
+  },
+  {
+    title: "Conversations started",
+    body: "Personal outreach to ideal buyers, led by a human who listens.",
+    meta: "Run by",
+    value: "Your GTM lead",
+    icon: "people",
+  },
+  {
+    title: "Replies qualified",
+    body: "We manage replies, follow up and qualify interest.",
+    meta: "Run by",
+    value: "Our in-house team",
+    icon: "check",
+  },
+  {
+    title: "Calls on your calendar",
+    body: "You show up to qualified sales calls. That's it.",
+    meta: "Your involvement",
+    value: "Take the calls",
+    icon: "cal",
+  },
+] as const;
+
+export const principles = [
+  {
+    title: "You own it",
+    body: "All content and infrastructure is built for you and owned by you.",
+  },
+  {
+    title: "Never generic",
+    body: "Every message is personalised. No two messages are the same.",
+  },
+  {
+    title: "In-house team",
+    body: "A GTM lead is assigned to your business from day one.",
+  },
+  {
+    title: "Qualified calls",
+    body: "You show up. We publish, reach out, qualify and book.",
+  },
+] as const;
+
+export const youItems = [
+  "Write and publish your content",
+  "Build and manage the tools",
+  "Research and contact ideal buyers",
+  "Manage replies, qualify and book calls",
+  "Track the work and report back",
+] as const;
+
+export const founder = {
+  name: "Matthias Laroche",
+  kicker: "Behind Cetup",
+  title: "Matthias.",
+  titleRest: "Founder of Cetup.",
+  paragraphs: [
+    "I spent the last year trying every growth strategy I could: ads, content, cold outbound, cold email. The strongest results came from two things working together: content that tells your real story, and personal outreach led by a human who listens.",
+    "Sales conversations feel easier because people already understand who you are and why they’re talking to you. That’s what we build and run at Cetup.",
+  ],
+  emphasis:
+    "The strongest results came from two things working together:",
+  stats: [
+    { value: "45 min", label: "of your time, every two weeks" },
+    { value: "In-house", label: "a GTM lead from day one" },
+    { value: "Yours", label: "the content and the system" },
+  ],
+} as const;
+
+export const faqs = [
+  {
+    q: "How much of my time does it take?",
+    a: "One 45-minute conversation every two weeks. You review the work at the beginning while we get your voice and direction right. Then it’s fully handed off, and you take the booked sales calls.",
+  },
+  {
+    q: "Will it sound like me?",
+    a: "Yes. A chief content strategist is embedded in your business and builds it from your real stories, opinions and voice.",
+  },
+  {
+    q: "Do you use automation or AI?",
+    a: "Yes, to support volume. Every message is personalised to the person receiving it, and our in-house team manages the conversations.",
+  },
+  {
+    q: "Who owns the content and the infrastructure?",
+    a: "You do. The content is yours, and the go-to-market infrastructure is built for you and owned by you.",
+  },
+  {
+    q: "How soon do I see conversations?",
+    a: "As soon as the tooling is onboarded. A go-to-market lead from our team is assigned to your business straight away.",
+  },
+] as const;
+
+export const finalCta = {
+  kicker: "Book a call",
+  title: "Your content and pipeline,",
+  titleRest: "handled for you.",
+  body: "For founders and CEOs with a team and no time to run it all.",
+  callTitle: "Intro call with Matthias",
+  callMeta: "Video call · your timezone",
+  days: [
+    { label: "Mon", date: "14" },
+    { label: "Tue", date: "15", on: true },
+    { label: "Wed", date: "16" },
+    { label: "Thu", date: "17" },
+    { label: "Fri", date: "18" },
+  ],
+  slots: ["10:00", "11:30", "14:00", "15:30"],
+  defaultSlot: "11:30",
+} as const;
+
+export const systemTabs = [
+  {
+    title: "Reply inbox",
+    body: "Every LinkedIn and X conversation in one place, handled by your GTM lead.",
+  },
+  {
+    title: "Booked calls",
+    body: "Replies become qualified calls, tracked from first message to meeting.",
+  },
+  {
+    title: "Campaigns",
+    body: "Lead lists, sequences and results, reported back to you.",
+  },
+  {
+    title: "Content",
+    body: "Posts written from your stories, approved once, published for you.",
+  },
+] as const;
+
+export type ExampleChannel = "li" | "x";
+
+export type ExamplePerson = {
+  id: string;
+  name: string;
+  initials: string;
+  color: string;
+  time: string;
+  preview: string;
+  channel: ExampleChannel;
+  org: string;
+  qualified?: boolean;
+};
+
+/** Fictional names. Shown only inside windows marked Example data. */
+export const exampleInbox: ExamplePerson[] = [
+  {
+    id: "sofia",
+    name: "Sofia Marin",
+    initials: "SM",
+    color: "#6a5acd",
+    time: "2m",
+    preview: "Makes sense. Thursday works, send a link?",
+    channel: "li",
+    org: "LinkedIn · Northwind Labs",
+    qualified: true,
+  },
+  {
+    id: "james",
+    name: "James Okafor",
+    initials: "JO",
+    color: "#d97706",
+    time: "18m",
+    preview: "Saw your post on founder-led sales, curious how…",
+    channel: "x",
+    org: "X · Halcyon Studio",
+  },
+  {
+    id: "lena",
+    name: "Lena Brandt",
+    initials: "LB",
+    color: "#0f766e",
+    time: "1h",
+    preview: "We tried an agency last year. What's different?",
+    channel: "li",
+    org: "LinkedIn · Kestrel Advisory",
+  },
+  {
+    id: "ravi",
+    name: "Ravi Taneja",
+    initials: "RT",
+    color: "#be185d",
+    time: "3h",
+    preview: "Happy to chat next week.",
+    channel: "li",
+    org: "LinkedIn · Ordinal GTM",
+  },
+  {
+    id: "amelie",
+    name: "Amélie Caron",
+    initials: "AC",
+    color: "#334155",
+    time: "5h",
+    preview: "Thanks for the breakdown, sharing with my co-founder.",
+    channel: "x",
+    org: "X · Fable & Co",
+  },
+];
+
+export const exampleIncoming: ExamplePerson[] = [
+  {
+    id: "noah",
+    name: "Noah Fischer",
+    initials: "NF",
+    color: "#0891b2",
+    time: "now",
+    preview: "Open to a call. What does onboarding look like?",
+    channel: "li",
+    org: "LinkedIn · Palisade Capital",
+  },
+  {
+    id: "grace",
+    name: "Grace Liu",
+    initials: "GL",
+    color: "#7c3aed",
+    time: "now",
+    preview: "This is timely. Can you share times?",
+    channel: "x",
+    org: "X · Meridian Labs",
+  },
+];
+
+export const exampleThread = {
+  name: "Sofia Marin",
+  initials: "SM",
+  color: "#6a5acd",
+  meta: "Founder, Northwind Labs · via LinkedIn",
+  messages: [
+    {
+      from: "them" as const,
+      text: "Loved your post about running sales without a sales team. That's exactly where we are.",
+    },
+    {
+      from: "us" as const,
+      text: "Thanks Sofia. Most founders we work with hit that wall around the first hire. Want to compare notes on a short call?",
+    },
+    { from: "them" as const, text: "Makes sense. Thursday works, send a link?" },
+  ],
+  event: "Call booked · Thu 14:00 CET · added to your calendar",
+};
+
+export const exampleBoard = {
+  columns: [
+    {
+      id: "conversation",
+      title: "Conversation",
+      count: 18,
+      color: "#a1a1a6",
+      cards: [
+        { name: "Tom Ashby", org: "Ledgerline", channel: "li" as const, meta: "Day 2" },
+        { name: "Mia Chen", org: "Brightpath", channel: "x" as const, meta: "Day 1" },
+        { name: "Omar Haddad", org: "Vantage Ops", channel: "li" as const, meta: "Day 4" },
+      ],
+    },
+    {
+      id: "replied",
+      title: "Replied",
+      count: 9,
+      color: "#f59e0b",
+      cards: [
+        { name: "James Okafor", org: "Halcyon Studio", channel: "x" as const, meta: "18m ago" },
+        { name: "Lena Brandt", org: "Kestrel Advisory", channel: "li" as const, meta: "1h ago" },
+      ],
+    },
+    {
+      id: "qualified",
+      title: "Qualified",
+      count: 7,
+      color: "#2f6bff",
+      cards: [
+        { name: "Sofia Marin", org: "Northwind Labs", channel: "li" as const, meta: "Today", moves: true },
+        { name: "Ravi Taneja", org: "Ordinal GTM", channel: "li" as const, meta: "Next week" },
+      ],
+    },
+    {
+      id: "booked",
+      title: "Call booked",
+      count: 5,
+      color: "#3ccf4e",
+      cards: [
+        { name: "Amélie Caron", org: "Fable & Co", channel: "x" as const, meta: "Wed 11:00" },
+        { name: "Daniel Ruiz", org: "Corvid Partners", channel: "li" as const, meta: "Fri 09:30" },
+      ],
+    },
+  ],
+};
+
+export const exampleCampaigns = {
+  metrics: [
+    { label: "Conversations started", value: "312", tone: "ink" as const },
+    { label: "Reply rate", value: "18.4%", tone: "ink" as const },
+    { label: "Calls booked", value: "14", tone: "lime" as const },
+  ],
+  rows: [
+    { name: "Founders · post-raise", channel: "li" as const, channelLabel: "LinkedIn", status: "Live" as const, sent: "120", rate: 46, replies: "24", calls: "6" },
+    { name: "Fractional CMOs", channel: "li" as const, channelLabel: "LinkedIn", status: "Live" as const, sent: "90", rate: 39, replies: "15", calls: "4" },
+    { name: "Engaged with your posts", channel: "x" as const, channelLabel: "X", status: "Live" as const, sent: "64", rate: 58, replies: "13", calls: "3" },
+    { name: "GTM leads · Series A", channel: "li" as const, channelLabel: "LinkedIn", status: "Paused" as const, sent: "38", rate: 31, replies: "5", calls: "1" },
+  ],
+};
+
+export const exampleContent = [
+  { day: "Mon", text: "The hire I made too early, and what it cost.", status: "Published" as const },
+  { day: "Tue", text: "Why referrals stall at a certain size.", status: "Published" as const },
+  { day: "Wed", text: "Three questions I ask before every sales call.", status: "Approved" as const },
+  { day: "Thu", text: "What a client said that changed our offer.", status: "Approved" as const },
+  { day: "Fri", text: "From our last conversation: pricing.", status: "Drafted" as const },
+];
