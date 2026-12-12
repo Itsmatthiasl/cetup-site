@@ -42,16 +42,16 @@ export const nav = [
 ] as const;
 
 /**
- * Faces under the hero. Only real public portraits from cetup.io.
- * Daniel Farrell and Jacob Klug have photos. Farhoon Asim and Benny Delemos
- * do not — leave photo as "" for a marked slot. Do not use stock or generated faces.
+ * Faces under the hero. Real portraits only.
+ * Benny Delemos has no photo yet — leave photo as "" for the initials slot.
+ * Do not use stock or generated faces.
  */
 export const trust = {
   label: "Trusted by 50+ teams",
   avatars: [
     { name: "Daniel Farrell", initials: "DF", photo: "/images/daniel.jpg" },
-    { name: "Jacob Klug", initials: "JK", photo: "/images/jacob.jpg" },
-    { name: "Farhoon Asim", initials: "FA", photo: "" },
+    { name: "Jacob Klug", initials: "JK", photo: "/images/clients/jacob-klug.webp" },
+    { name: "Farhoon Asim", initials: "FA", photo: "/images/clients/farhoon-asim.webp" },
     { name: "Benny Delemos", initials: "BD", photo: "" },
   ],
 } as const;

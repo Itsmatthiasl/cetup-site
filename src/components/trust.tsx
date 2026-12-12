@@ -31,8 +31,8 @@ export function Trust() {
               className="face"
               src={person.photo}
               alt={person.name}
-              width={72}
-              height={72}
+              width={160}
+              height={160}
               style={{ width: 36, height: 36, objectFit: "cover" }}
             />
           ) : (
