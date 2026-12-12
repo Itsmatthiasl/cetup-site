@@ -43,18 +43,20 @@ export const nav = [
 
 /**
  * Faces under the hero. Real portraits only.
- * Benny Delemos has no photo yet — leave photo as "" for the initials slot.
  * Do not use stock or generated faces.
  */
-export const trust = {
+export const trust: {
+  label: string;
+  avatars: { name: string; initials: string; photo: string }[];
+} = {
   label: "Trusted by 50+ teams",
   avatars: [
     { name: "Daniel Farrell", initials: "DF", photo: "/images/daniel.jpg" },
     { name: "Jacob Klug", initials: "JK", photo: "/images/clients/jacob-klug.webp" },
     { name: "Farhoon Asim", initials: "FA", photo: "/images/clients/farhoon-asim.webp" },
-    { name: "Benny Delemos", initials: "BD", photo: "" },
+    { name: "Benny Delemos", initials: "BD", photo: "/images/clients/benny-delemos.webp" },
   ],
-} as const;
+};
 
 export const hero = {
   pill: "New",
@@ -120,7 +122,7 @@ export const results = [
     amount: 80000,
     detail: "in 48 hours, after we hired a sales rep for the business.",
     name: "Benny Delemos",
-    role: "CEO, Optins.com",
+    role: "formerly Optins.com",
     photo: "",
     video: true,
     href: "",
