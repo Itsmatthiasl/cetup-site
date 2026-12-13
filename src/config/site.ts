@@ -4,8 +4,8 @@
  * PLACEHOLDERS — swap these three before launch. Nothing else needs an env var.
  *
  * vslUrl
- *   Final video. A YouTube or Vimeo link, or a direct .mp4 / .webm URL.
- *   Leave "" to keep the designed poster. Play then explains the slot.
+ *   Unused for now. The video section is not rendered. Keep this field so it
+ *   can return later. A YouTube, Vimeo, or direct .mp4 / .webm URL.
  *
  * founderPhoto
  *   Matthias's photo. A path in /public (for example "/images/matthias.jpg")
@@ -33,14 +33,6 @@ export const site = {
   locale: "en_US",
 } as const;
 
-export const nav = [
-  { href: "#system", label: "The system" },
-  { href: "#how", label: "How it works" },
-  { href: "#proof", label: "Proof" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-] as const;
-
 /**
  * Faces under the hero. Real portraits only.
  * Do not use stock or generated faces.
@@ -65,7 +57,6 @@ export const hero = {
   titleRest: "built and run for you.",
   sub: "Founder-led content and outbound that turns into booked calls, run by our in-house GTM team. All we need is 45 minutes every two weeks.",
   primary: "Book a call",
-  secondary: "Watch the video",
   micro: "Intro call · For founders, GTM leads and fractional execs",
 } as const;
 

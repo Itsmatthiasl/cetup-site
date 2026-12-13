@@ -175,7 +175,7 @@ img { display: block; max-width: 100%; }
 
 .hero {
   text-align: center;
-  padding: 88px 56px 0;
+  padding: 88px 56px 72px;
   position: relative;
 }
 .hero::before {
@@ -470,7 +470,7 @@ img { display: block; max-width: 100%; }
 .logos {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: 72px;
+  margin-top: 0;
 }
 .logos > * {
   min-height: 108px;
@@ -1085,7 +1085,7 @@ footer { border-top: 1px solid var(--line); }
 .price li svg { color: var(--lime-ink); flex: none; margin-top: 3px; }
 .price .cta { margin-top: 22px; width: 100%; }
 
-#system, #how, #proof, #pricing, #faq, #book, #vsl { scroll-margin-top: 84px; }
+#system, #how, #proof, #pricing, #faq, #book { scroll-margin-top: 84px; }
 
 @media (max-width: 960px) {
   .in, .sh, .hero, .final-copy, .founder-copy, .faq-intro, .split-col, .disclaimer, .foot, .foot-note { padding-left: 20px; padding-right: 20px; }

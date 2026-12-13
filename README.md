@@ -31,7 +31,7 @@ Everything that still needs a real asset lives in [`src/config/site.ts`](src/con
 
 | Field | What to paste |
 | --- | --- |
-| `vslUrl` | YouTube, Vimeo, or a direct `.mp4` / `.webm` URL. Empty keeps the designed poster. |
+| `vslUrl` | Kept for later. The video section is not on the page. A YouTube, Vimeo, or `.mp4` / `.webm` URL. |
 | `founderPhoto` | Path in `public/` (for example `/images/matthias.jpg`) or an absolute image URL. Empty shows a marked photo slot. |
 | `bookingUrl` | Full Calendly or Cal.com URL (`https://…`). Empty keeps the on-page example scheduler, which does not book a real time. |
 

@@ -35,9 +35,6 @@ export function FinalCta() {
         <Reveal delay={160}>
           <div className="ctas">
             <BookLink className="btn pri lg">Book a call</BookLink>
-            <a className="btn sec lg" href="#vsl">
-              Watch the video
-            </a>
           </div>
         </Reveal>
       </div>

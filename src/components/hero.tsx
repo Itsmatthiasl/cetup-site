@@ -1,7 +1,6 @@
 import { hero } from "@/config/site";
 import { BookLink } from "@/components/book-link";
 import { Trust } from "@/components/trust";
-import { Vsl } from "@/components/vsl";
 
 export function Hero() {
   return (
@@ -20,13 +19,9 @@ export function Hero() {
         <BookLink className="btn pri lg">
           {hero.primary} <span className="k">B</span>
         </BookLink>
-        <a className="btn sec lg" href="#vsl">
-          {hero.secondary}
-        </a>
       </div>
       <Trust />
       <div className="micro">{hero.micro}</div>
-      <Vsl />
     </section>
   );
 }

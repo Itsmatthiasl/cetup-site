@@ -1,4 +1,3 @@
-import { nav } from "@/config/site";
 import { Wordmark } from "@/components/wordmark";
 
 export function SiteFooter() {
@@ -8,13 +7,6 @@ export function SiteFooter() {
         <a className="wm" href="#top" aria-label="Cetup home">
           <Wordmark />
         </a>
-        <nav aria-label="Footer">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
         <span>© {new Date().getFullYear()} Cetup</span>
       </div>
       <div className="frame foot-note">
