@@ -113,8 +113,16 @@
   line-height: 1.12;
 }
 
+.kit-support {
+  max-width: 36rem;
+  margin: 16px 0 0;
+  color: var(--tx2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 .kit-platforms,
-.kit-engage,
+.kit-results,
 .kit-rates,
 .kit-proof {
   display: grid;
@@ -123,13 +131,114 @@
 }
 
 .kit-platform,
-.kit-engage-card,
+.kit-result,
 .kit-rate,
 .kit-cta-panel {
   border: 1px solid var(--line2);
   border-radius: 14px;
   background: var(--card);
   padding: 18px 18px 16px;
+}
+
+.kit-eng {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.kit-eng b {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-eng span,
+.kit-eng p {
+  margin: 0;
+  color: var(--tx2);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.kit-eng p {
+  color: var(--tx3);
+}
+
+.kit-result b {
+  display: block;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-result .who {
+  display: block;
+  margin-top: 12px;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+
+.kit-result p {
+  margin: 8px 0 0;
+  color: var(--tx2);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.kit-posts {
+  margin-top: 40px;
+}
+
+.kit-posts > h3 {
+  margin: 0;
+  font-family: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx3);
+}
+
+.kit-posts .kit-proof {
+  margin-top: 14px;
+}
+
+.kit-posts .kit-card {
+  background: transparent;
+  border-color: var(--line);
+  padding: 14px 16px;
+}
+
+.kit-posts .kit-card:hover {
+  transform: none;
+  border-color: var(--line2);
+  background: var(--bg2);
+}
+
+.kit-posts .kit-card h3 {
+  font-family: var(--font-geist), Geist, ui-sans-serif, system-ui, sans-serif;
+  font-size: 15.5px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--tx);
+}
+
+.kit-posts .kit-post-stats {
+  background: var(--bg2);
+}
+
+.kit-posts .kit-post-stats div {
+  background: var(--bg);
+}
+
+.kit-posts .kit-post-stats b {
+  font-size: 16px;
 }
 
 .kit-platform-hd,
@@ -189,8 +298,7 @@
 
 .kit-metric b,
 .kit-post-stats b,
-.kit-rate .kit-price,
-.kit-engage-card .kit-rate-num {
+.kit-rate .kit-price {
   display: block;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -203,8 +311,7 @@
 }
 
 .kit-metric span,
-.kit-post-stats span,
-.kit-engage-card .kit-rate-label {
+.kit-post-stats span {
   display: block;
   margin-top: 6px;
   color: var(--tx3);
@@ -217,18 +324,6 @@
   color: var(--tx2);
   font-size: 14.5px;
   line-height: 1.5;
-}
-
-.kit-engage-card .kit-rate-num {
-  margin-top: 18px;
-  font-size: clamp(40px, 6vw, 56px);
-}
-
-.kit-engage-card p {
-  margin: 10px 0 0;
-  color: var(--tx2);
-  font-size: 14.5px;
-  line-height: 1.45;
 }
 
 .kit-card {
@@ -375,13 +470,10 @@
   }
 
   .kit-platforms,
-  .kit-engage {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
+  .kit-results,
   .kit-proof {
     grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
 
   .kit-rates {
@@ -508,7 +600,7 @@
   html:has(.kit) .kit-rate,
   html:has(.kit) .kit-rates,
   html:has(.kit) .kit-platform,
-  html:has(.kit) .kit-engage-card,
+  html:has(.kit) .kit-result,
   html:has(.kit) .kit-cta-panel,
   html:has(.kit) .kit-who,
   html:has(.kit) .kit-metric,

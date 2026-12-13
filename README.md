@@ -49,7 +49,7 @@ Product UI (inbox, booked calls, campaigns, content) is example data. The four c
 
 To update the kit:
 
-1. Edit `src/config/partners.ts`. Proof is the `proof.posts` array. Replace that list when the posts change. Do not add placeholder slots.
+1. Edit `src/config/partners.ts`. Proof stats are `proof.results`. Top posts are `proof.posts`. Replace that list when the posts change. Do not add placeholder slots or testimonial placeholders.
 2. Regenerate the PDF and commit it:
 
 ```bash

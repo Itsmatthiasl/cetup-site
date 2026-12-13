@@ -63,6 +63,7 @@ export default function PartnersPage() {
         <section className="kit-block" aria-labelledby="kit-audience">
           <h2 id="kit-audience">{partners.audience.title}</h2>
           <p className="kit-audience">{partners.audience.body}</p>
+          <p className="kit-support">{partners.audience.support}</p>
         </section>
 
         <section className="kit-block" aria-labelledby="kit-reach">
@@ -73,6 +74,13 @@ export default function PartnersPage() {
                 <div className="kit-platform-hd">
                   <h3>{platform.name}</h3>
                   <p className="kit-range">{platform.range}</p>
+                </div>
+                <div className="kit-eng">
+                  <b>{platform.engagement.rate}</b>
+                  <div>
+                    <span>{platform.engagement.label}</span>
+                    <p>{platform.engagement.context}</p>
+                  </div>
                 </div>
                 <div className="kit-metrics">
                   {platform.stats.map((stat) => (
@@ -88,44 +96,42 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        <section className="kit-block" aria-labelledby="kit-engagement">
-          <h2 id="kit-engagement">{partners.engagement.title}</h2>
-          <div className="kit-engage">
-            {partners.engagement.items.map((item) => (
-              <article className="kit-engage-card" key={item.platform}>
-                <h3>{item.platform}</h3>
-                <b className="kit-rate-num">{item.rate}</b>
-                <span className="kit-rate-label">{item.label}</span>
-                <p>{item.context}</p>
+        <section className="kit-block" aria-labelledby="kit-proof">
+          <h2 id="kit-proof">{partners.proof.title}</h2>
+          <div className="kit-results">
+            {partners.proof.results.map((result) => (
+              <article className="kit-result" key={result.value + result.detail}>
+                <b>{result.value}</b>
+                {result.who ? <span className="who">{result.who}</span> : null}
+                <p>{result.detail}</p>
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="kit-block" aria-labelledby="kit-proof">
-          <h2 id="kit-proof">{partners.proof.title}</h2>
-          <div className="kit-proof">
-            {partners.proof.posts.map((post) => (
-              <a className="kit-card" key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">
-                <div className="kit-card-top">
-                  <span className="mono">{post.platform}</span>
-                  <time>{post.date}</time>
-                </div>
-                <h3>{post.title}</h3>
-                <div className="kit-post-stats">
-                  {post.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <b>{stat.value}</b>
-                      <span>{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
-                <span className="kit-go">
-                  View post
-                  <Arrow />
-                </span>
-              </a>
-            ))}
+          <div className="kit-posts">
+            <h3 id="kit-posts">{partners.proof.postsTitle}</h3>
+            <div className="kit-proof">
+              {partners.proof.posts.map((post) => (
+                <a className="kit-card" key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">
+                  <div className="kit-card-top">
+                    <span className="mono">{post.platform}</span>
+                    <time>{post.date}</time>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <div className="kit-post-stats">
+                    {post.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <b>{stat.value}</b>
+                        <span>{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <span className="kit-go">
+                    View post
+                    <Arrow />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 

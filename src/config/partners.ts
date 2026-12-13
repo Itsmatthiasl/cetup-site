@@ -8,7 +8,8 @@
  * Omitted on purpose, and not rendered: LinkedIn demographics, an X analytics
  * screenshot, and slots that are still TBC.
  *
- * proof.posts is the whole proof section. Replace that array when the posts change.
+ * proof.results is the proof stat cards. proof.posts is the quieter top-posts list.
+ * Replace proof.posts when the posts change. Do not add testimonial placeholders.
  */
 
 export type PartnerStat = {
@@ -16,18 +17,18 @@ export type PartnerStat = {
   value: string;
 };
 
+export type PartnerEngagement = {
+  rate: string;
+  label: string;
+  context: string;
+};
+
 export type PartnerPlatform = {
   name: string;
   range: string;
   stats: PartnerStat[];
   note?: string;
-};
-
-export type PartnerEngagement = {
-  platform: string;
-  rate: string;
-  label: string;
-  context: string;
+  engagement: PartnerEngagement;
 };
 
 export type ProofPost = {
@@ -36,6 +37,12 @@ export type ProofPost = {
   date: string;
   href: string;
   stats: PartnerStat[];
+};
+
+export type ProofResult = {
+  value: string;
+  who?: string;
+  detail: string;
 };
 
 export type PartnerOffer = {
@@ -61,10 +68,9 @@ export type PartnersKit = {
     download: string;
   };
   who: { title: string; body: string };
-  audience: { title: string; body: string };
+  audience: { title: string; body: string; support: string };
   reach: { title: string; platforms: PartnerPlatform[] };
-  engagement: { title: string; items: PartnerEngagement[] };
-  proof: { title: string; posts: ProofPost[] };
+  proof: { title: string; results: ProofResult[]; postsTitle: string; posts: ProofPost[] };
   formats: {
     title: string;
     offers: PartnerOffer[];
@@ -100,18 +106,24 @@ export const partners: PartnersKit = {
   },
   who: {
     title: "Who Matt is",
-    body: "Founder and CEO of Cetup, a client-acquisition consultancy that helps B2B companies build pipeline. Writes on X and LinkedIn about outbound, GTM and founder-led growth, and is building his presence in Asia.",
+    body: "Founder and CEO of Cetup ($30K MRR), a client-acquisition consultancy for B2B companies. Writes on X and LinkedIn about outbound, GTM and founder-led growth, and is building his presence in Asia.",
   },
   audience: {
     title: "Audience",
     body: "Seed to Series A B2B founders, GTM leads and fractional execs.",
+    support: "Cetup has worked with about 40 B2B founders.",
   },
   reach: {
-    title: "Reach",
+    title: "Reach and engagement",
     platforms: [
       {
         name: "LinkedIn",
         range: "Last 30 days to 12 Dec 2026",
+        engagement: {
+          rate: "2.8%",
+          label: "Engagement rate over 30 days",
+          context: "Against a 2.4% 90-day benchmark.",
+        },
         stats: [
           { label: "Followers", value: "3,498" },
           { label: "Impressions", value: "52.1K" },
@@ -122,6 +134,11 @@ export const partners: PartnersKit = {
       {
         name: "X",
         range: "12 Nov to 12 Dec 2026",
+        engagement: {
+          rate: "1.2%",
+          label: "Engagement rate over 30 days",
+          context: "Likes, reposts, replies and quotes over impressions.",
+        },
         stats: [
           { label: "Followers", value: "500" },
           { label: "Impressions", value: "Up to 147K" },
@@ -130,25 +147,24 @@ export const partners: PartnersKit = {
       },
     ],
   },
-  engagement: {
-    title: "Engagement",
-    items: [
-      {
-        platform: "LinkedIn",
-        rate: "2.8%",
-        label: "Engagement rate over 30 days",
-        context: "Against a 2.4% 90-day benchmark.",
-      },
-      {
-        platform: "X",
-        rate: "1.2%",
-        label: "Engagement rate over 30 days",
-        context: "Likes, reposts, replies and quotes over impressions.",
-      },
-    ],
-  },
   proof: {
-    title: "Proof",
+    title: "Proof: the audience acts on his advice",
+    results: [
+      { value: "$860K+", detail: "combined client results across about 40 clients" },
+      { value: "$1M", detail: "tracked revenue from his consulting before Cetup" },
+      {
+        value: "£66K",
+        who: "Jacob Klug (Creme Digital)",
+        detail: "in 4 weeks from an AI cohort launch",
+      },
+      { value: "£80K", who: "Benny Delemos", detail: "deal value in under 2 days" },
+      {
+        value: "100+",
+        detail: "BD and sales reps hired since 2023, churn cut from about 80% to under 30%",
+      },
+      { value: "1,000+", detail: "meetings booked via LinkedIn" },
+    ],
+    postsTitle: "Top posts",
     posts: [
       {
         platform: "LinkedIn",
@@ -248,5 +264,5 @@ export const partners: PartnersKit = {
     detail: "20-min call",
     button: "Book a slot",
   },
-  footnote: `Data as of ${asOfLabel}. LinkedIn: native analytics via Kleo. X: public post metrics via the X API, not the full X Analytics dashboard.`,
+  footnote: `Data as of ${asOfLabel}. LinkedIn: native analytics via Kleo. X: public post metrics via the X API, not the full X Analytics dashboard. Client results as reported by Cetup.`,
 };
