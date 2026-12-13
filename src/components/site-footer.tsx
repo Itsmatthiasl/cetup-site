@@ -1,6 +1,12 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Wordmark } from "@/components/wordmark";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === "/partners") return null;
+
   return (
     <footer>
       <div className="frame foot">
