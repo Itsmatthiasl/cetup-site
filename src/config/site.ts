@@ -47,6 +47,109 @@ export const trust: {
   ],
 };
 
+/** Large result portraits in the social-proof block. Published figures only. */
+export const clientFaces = [
+  {
+    name: "Jacob Klug",
+    company: "Creme Digital",
+    photo: "/images/clients/jacob-klug.webp",
+    value: 56,
+    prefix: "$",
+    suffix: "K",
+    label: "in 2 weeks",
+  },
+  {
+    name: "Benny Delemos",
+    company: "Formerly Optins.com",
+    photo: "/images/clients/benny-delemos.webp",
+    value: 80,
+    prefix: "$",
+    suffix: "K",
+    label: "deal value in under 2 days",
+  },
+  {
+    name: "Farhoon Asim",
+    company: "Client",
+    photo: "/images/clients/farhoon-asim.webp",
+    value: 40,
+    prefix: "$",
+    suffix: "k",
+    label: "recurring",
+  },
+  {
+    name: "Daniel Farrell",
+    company: "Client",
+    photo: "/images/daniel.jpg",
+    value: 42,
+    prefix: "$",
+    suffix: "k",
+    label: "",
+  },
+] as const;
+
+/**
+ * Quote marquee. Paste real Senja quotes and roles here.
+ * Leave the bracketed placeholders until the real line exists.
+ */
+export const quotes = [
+  {
+    name: "Jacob Klug",
+    role: "[Role]",
+    photo: "/images/clients/jacob-klug.webp",
+    quote: "[Client quote — paste from Senja]",
+    result: "$56K in 2 weeks",
+  },
+  {
+    name: "Client name",
+    role: "[Role]",
+    photo: "",
+    quote: "[Client quote — paste from Senja]",
+    result: "",
+  },
+  {
+    name: "Farhoon Asim",
+    role: "[Role]",
+    photo: "/images/clients/farhoon-asim.webp",
+    quote: "[Client quote — paste from Senja]",
+    result: "$40k recurring",
+  },
+  {
+    name: "Client name",
+    role: "[Role]",
+    photo: "",
+    quote: "[Client quote — paste from Senja]",
+    result: "",
+  },
+  {
+    name: "Benny Delemos",
+    role: "[Role]",
+    photo: "/images/clients/benny-delemos.webp",
+    quote: "[Client quote — paste from Senja]",
+    result: "$80K deal value in under 2 days",
+  },
+  {
+    name: "Client name",
+    role: "[Role]",
+    photo: "",
+    quote: "[Client quote — paste from Senja]",
+    result: "",
+  },
+  {
+    name: "Daniel Farrell",
+    role: "[Role]",
+    photo: "/images/daniel.jpg",
+    quote: "[Client quote — paste from Senja]",
+    result: "$42k",
+  },
+  {
+    name: "Client name",
+    role: "[Role]",
+    photo: "",
+    quote: "[Client quote — paste from Senja]",
+    result: "",
+  },
+] as const;
+
 export const hero = {
   pill: "Trusted by 50+ teams across the world",
   titleLead: "9 more contracts in 90 days.",
