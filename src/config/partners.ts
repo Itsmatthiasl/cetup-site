@@ -2,11 +2,11 @@
  * Partner media kit. Edit this file to update numbers and copy.
  * Then run `npm run pdf` and commit public/matt-laroche-media-kit.pdf.
  *
- * asOf is the ISO date. asOfLabel is the sentence form used in the footnote.
- * Each platform carries its own date range. The footnote picks up asOfLabel.
+ * asOf is the ISO date of the newest figure. asOfLabel is the sentence form
+ * used in the footnote. Each platform carries its own date range.
  *
- * Omitted on purpose, and not rendered: LinkedIn demographics, an X analytics
- * screenshot, and slots that are still TBC.
+ * Omitted on purpose, and not rendered: an X analytics screenshot, and slots
+ * that are still TBC. Do not add commenter names.
  *
  * proof.results is the proof stat cards. proof.posts is the quieter top-posts list.
  * Replace proof.posts when the posts change. Do not add testimonial placeholders.
@@ -15,6 +15,19 @@
 export type PartnerStat = {
   label: string;
   value: string;
+  /** Set when this figure uses a shorter window than the card range. */
+  window?: string;
+};
+
+export type AudienceShare = {
+  label: string;
+  percent: number;
+};
+
+export type AudienceGroup = {
+  title: string;
+  highlight?: string;
+  rows: AudienceShare[];
 };
 
 export type PartnerEngagement = {
@@ -68,7 +81,16 @@ export type PartnersKit = {
     download: string;
   };
   who: { title: string; body: string };
-  audience: { title: string; body: string; support: string };
+  audience: {
+    title: string;
+    body: string;
+    support: string;
+    linkedin: {
+      label: string;
+      source: string;
+      groups: AudienceGroup[];
+    };
+  };
   reach: { title: string; platforms: PartnerPlatform[] };
   proof: { title: string; results: ProofResult[]; postsTitle: string; posts: ProofPost[] };
   formats: {
@@ -83,10 +105,10 @@ export type PartnersKit = {
   footnote: string;
 };
 
-const asOfLabel = "12 Dec 2026";
+const asOfLabel = "13 Dec 2026";
 
 export const partners: PartnersKit = {
-  asOf: "2026-12-12",
+  asOf: "2026-12-13",
   asOfLabel,
   meta: {
     title: "Partner with Matt · Cetup",
@@ -112,23 +134,76 @@ export const partners: PartnersKit = {
     title: "Audience",
     body: "Seed to Series A B2B founders, GTM leads and fractional execs.",
     support: "Cetup has worked with about 40 B2B founders.",
+    linkedin: {
+      label: "LinkedIn followers",
+      source: "LinkedIn export, 16 Nov to 13 Dec 2026",
+      groups: [
+        {
+          title: "Job titles",
+          highlight: "29% founders or CEOs",
+          rows: [
+            { label: "Founder", percent: 19 },
+            { label: "Co-Founder", percent: 7 },
+            { label: "CEO", percent: 3 },
+          ],
+        },
+        {
+          title: "Seniority",
+          rows: [
+            { label: "Owner", percent: 20 },
+            { label: "CXO", percent: 10 },
+            { label: "Director", percent: 5 },
+            { label: "VP", percent: 2 },
+            { label: "Partner", percent: 2 },
+          ],
+        },
+        {
+          title: "Company size",
+          rows: [
+            { label: "2-10 employees", percent: 31 },
+            { label: "11-50", percent: 16 },
+            { label: "51-200", percent: 9 },
+          ],
+        },
+        {
+          title: "Industries",
+          rows: [
+            { label: "Marketing Services", percent: 14 },
+            { label: "Technology/Internet", percent: 9 },
+            { label: "IT Services", percent: 7 },
+            { label: "Software Development", percent: 7 },
+            { label: "Business Consulting", percent: 6 },
+          ],
+        },
+        {
+          title: "Top locations",
+          rows: [
+            { label: "London", percent: 13 },
+            { label: "San Francisco Bay Area", percent: 4 },
+            { label: "NYC", percent: 2 },
+            { label: "Paris", percent: 2 },
+          ],
+        },
+      ],
+    },
   },
   reach: {
     title: "Reach and engagement",
     platforms: [
       {
         name: "LinkedIn",
-        range: "Last 30 days to 12 Dec 2026",
+        range: "16 Nov to 13 Dec 2026",
         engagement: {
           rate: "2.8%",
           label: "Engagement rate over 30 days",
           context: "Against a 2.4% 90-day benchmark.",
         },
         stats: [
-          { label: "Followers", value: "3,498" },
-          { label: "Impressions", value: "52.1K" },
-          { label: "Members reached", value: "29.1K" },
-          { label: "Profile views", value: "665" },
+          { label: "Followers", value: "3,498", window: "to 12 Dec" },
+          // 47,097 impressions and 20,850 members reached, shown rounded.
+          { label: "Impressions", value: "47.1K" },
+          { label: "Members reached", value: "20.9K" },
+          { label: "Profile views", value: "665", window: "to 12 Dec" },
         ],
       },
       {
@@ -264,5 +339,5 @@ export const partners: PartnersKit = {
     detail: "20-min call",
     button: "Book a slot",
   },
-  footnote: `Data as of ${asOfLabel}. LinkedIn: native analytics via Kleo. X: public post metrics via the X API, not the full X Analytics dashboard. Client results as reported by Cetup.`,
+  footnote: `Data as of ${asOfLabel}. LinkedIn: native analytics via Kleo. Followers and profile views to 12 Dec 2026. X: public post metrics via the X API, not the full X Analytics dashboard. Client results as reported by Cetup.`,
 };

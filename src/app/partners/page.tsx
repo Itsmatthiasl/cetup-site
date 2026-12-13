@@ -64,6 +64,31 @@ export default function PartnersPage() {
           <h2 id="kit-audience">{partners.audience.title}</h2>
           <p className="kit-audience">{partners.audience.body}</p>
           <p className="kit-support">{partners.audience.support}</p>
+          <div className="kit-li">
+            <div className="kit-li-hd">
+              <h3>{partners.audience.linkedin.label}</h3>
+              <p className="kit-range">{partners.audience.linkedin.source}</p>
+            </div>
+            <div className="kit-groups">
+              {partners.audience.linkedin.groups.map((group) => (
+                <div className={group.highlight ? "kit-group wide" : "kit-group"} key={group.title}>
+                  <h4>{group.title}</h4>
+                  {group.highlight ? <p className="kit-highlight">{group.highlight}</p> : null}
+                  <div className="kit-bars">
+                    {group.rows.map((row) => (
+                      <div className="kit-bar" key={row.label}>
+                        <span>{row.label}</span>
+                        <b>{row.percent}%</b>
+                        <div className="kit-track" aria-hidden="true">
+                          <i style={{ width: `${row.percent}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="kit-block" aria-labelledby="kit-reach">
@@ -86,7 +111,10 @@ export default function PartnersPage() {
                   {platform.stats.map((stat) => (
                     <div className="kit-metric" key={stat.label}>
                       <b>{stat.value}</b>
-                      <span>{stat.label}</span>
+                      <span>
+                        {stat.label}
+                        {stat.window ? <em>{stat.window}</em> : null}
+                      </span>
                     </div>
                   ))}
                 </div>
