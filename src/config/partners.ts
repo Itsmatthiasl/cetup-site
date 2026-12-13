@@ -106,7 +106,7 @@ export const partners: PartnersKit = {
   },
   who: {
     title: "Who Matt is",
-    body: "Founder and CEO of Cetup ($30K MRR), a client-acquisition consultancy for B2B companies. Writes on X and LinkedIn about outbound, GTM and founder-led growth, and is building his presence in Asia.",
+    body: "Founder and CEO of Cetup, a client-acquisition consultancy for B2B companies. Writes on X and LinkedIn about outbound, GTM and founder-led growth, and is building his presence in Asia.",
   },
   audience: {
     title: "Audience",
@@ -153,11 +153,11 @@ export const partners: PartnersKit = {
       { value: "$860K+", detail: "combined client results across about 40 clients" },
       { value: "$1M", detail: "tracked revenue from his consulting before Cetup" },
       {
-        value: "£66K",
+        value: "$56K",
         who: "Jacob Klug (Creme Digital)",
-        detail: "in 4 weeks from an AI cohort launch",
+        detail: "in 2 weeks from an AI cohort launch",
       },
-      { value: "£80K", who: "Benny Delemos", detail: "deal value in under 2 days" },
+      { value: "$80K", who: "Benny Delemos", detail: "deal value in under 2 days" },
       {
         value: "100+",
         detail: "BD and sales reps hired since 2023, churn cut from about 80% to under 30%",
