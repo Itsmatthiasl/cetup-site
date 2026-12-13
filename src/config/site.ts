@@ -26,10 +26,9 @@ export const placeholders = {
 export const site = {
   name: "Cetup",
   url: "https://cetup.io",
-  title: "Cetup · Your GTM, built and run for you",
-  description:
-    "Founder-led content and outbound that turns into booked calls, run by our in-house GTM team. All we need is 45 minutes every two weeks.",
-  ogTitle: "Your GTM, built and run for you.",
+  title: "Cetup · 9 more contracts in 90 days",
+  description: "Cetup builds LinkedIn brand authority and pipeline for ambitious founders.",
+  ogTitle: "9 more contracts in 90 days. Or you don’t pay.",
   locale: "en_US",
 } as const;
 
@@ -38,10 +37,8 @@ export const site = {
  * Do not use stock or generated faces.
  */
 export const trust: {
-  label: string;
   avatars: { name: string; initials: string; photo: string }[];
 } = {
-  label: "Trusted by 50+ teams",
   avatars: [
     { name: "Daniel Farrell", initials: "DF", photo: "/images/daniel.jpg" },
     { name: "Jacob Klug", initials: "JK", photo: "/images/clients/jacob-klug.webp" },
@@ -51,11 +48,10 @@ export const trust: {
 };
 
 export const hero = {
-  pill: "New",
-  pillText: "Done-for-you content & go-to-market",
-  titleLead: "Your GTM,",
-  titleRest: "built and run for you.",
-  sub: "Founder-led content and outbound that turns into booked calls, run by our in-house GTM team. All we need is 45 minutes every two weeks.",
+  pill: "Trusted by 50+ teams across the world",
+  titleLead: "9 more contracts in 90 days.",
+  titleRest: "Or you don’t pay.",
+  sub: "Cetup builds LinkedIn brand authority and pipeline for ambitious founders.",
   primary: "Book a call",
   micro: "Intro call · For founders, GTM leads and fractional execs",
 } as const;

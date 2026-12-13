@@ -22,7 +22,6 @@ export function Trust() {
         <Star />
         <Star />
       </span>
-      <span className="trust-label">{trust.label}</span>
       <div className="faces">
         {trust.avatars.map((person) =>
           person.photo ? (
