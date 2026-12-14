@@ -312,13 +312,13 @@ export const partners: PartnersKit = {
   formats: {
     title: "Formats and rates",
     offers: [
-      { name: "Sponsored X post", price: "$500" },
+      { name: "Sponsored X post", price: "$200" },
       { name: "Sponsored LinkedIn post", price: "$750" },
       {
         name: "Bundle",
         price: "$3,000",
         cadence: "/ month",
-        detail: "2 posts a week across X and LinkedIn.",
+        detail: "2 posts a week across X and LinkedIn plus a few mentions",
       },
     ],
     terms: "Single posts or 3-month bundles. No affiliate-only deals.",
