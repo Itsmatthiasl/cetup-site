@@ -1,4 +1,6 @@
-import { bookingHref, bookingIsExternal } from "@/lib/booking";
+"use client";
+
+import { useBooking } from "@/components/booking-modal";
 
 export function BookLink({
   className,
@@ -7,14 +9,10 @@ export function BookLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  const external = bookingIsExternal();
+  const open = useBooking();
   return (
-    <a
-      className={className}
-      href={bookingHref()}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
+    <button type="button" className={className} onClick={open}>
       {children}
-    </a>
+    </button>
   );
 }

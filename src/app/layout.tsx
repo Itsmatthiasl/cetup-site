@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BookingRoot } from "@/components/booking-modal";
 import "./globals.css";
 
 const geist = Geist({
@@ -68,9 +69,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">
           Skip to content
         </a>
-        <SiteHeader />
-        <div id="content">{children}</div>
-        <SiteFooter />
+        <BookingRoot>
+          <SiteHeader />
+          <div id="content">{children}</div>
+          <SiteFooter />
+        </BookingRoot>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <noscript>
           <style>{`[data-r]{opacity:1!important;transform:none!important}`}</style>

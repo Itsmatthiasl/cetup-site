@@ -3,19 +3,19 @@
 import { useState } from "react";
 import Image from "next/image";
 import { finalCta, placeholders } from "@/config/site";
-import { bookingIsExternal } from "@/lib/booking";
 import { BookLink } from "@/components/book-link";
+import { useBooking } from "@/components/booking-modal";
 import { Reveal } from "@/components/reveal";
 
 export function FinalCta() {
   const photo = placeholders.founderPhoto.trim();
   const remote = photo.startsWith("http");
-  const external = bookingIsExternal();
+  const openBooking = useBooking();
   const [slot, setSlot] = useState<string>(finalCta.defaultSlot);
 
   const choose = (time: string) => {
     setSlot(time);
-    if (external) window.open(placeholders.bookingUrl, "_blank", "noopener,noreferrer");
+    openBooking();
   };
 
   return (
@@ -75,9 +75,7 @@ export function FinalCta() {
             ))}
           </div>
           <p className="book-note">
-            {external
-              ? "Example times, for layout. Book a call opens the live calendar."
-              : "Example times. Paste a Calendly or Cal.com link into bookingUrl in src/config/site.ts."}
+            Example times, for layout. Book a call opens the live calendar.
           </p>
         </div>
       </Reveal>

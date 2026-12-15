@@ -1,5 +1,4 @@
 import { Hero } from "@/components/hero";
-import { LogoRow } from "@/components/logo-row";
 import { ClientFaces } from "@/components/client-faces";
 import { QuoteMarquee } from "@/components/quote-marquee";
 import { System } from "@/components/system";
@@ -13,7 +12,6 @@ export default function Page() {
     <main>
       <div className="frame">
         <Hero />
-        <LogoRow />
         <ClientFaces />
         <QuoteMarquee />
         <System />

@@ -14,8 +14,8 @@
  *   from cetup.io. Replace the file, or point this field at a new one.
  *
  * bookingUrl
- *   Full Calendly or Cal.com URL, including https://.
- *   Leave "" to keep the on-page example scheduler (it does not book a real time).
+ *   Calendly event embedded at the end of the booking modal.
+ *   The demo event is set below. Switch this one URL for the live event.
  */
 export const placeholders = {
   vslUrl: "" as string,
@@ -97,7 +97,7 @@ export const quotes = [
     role: "COO @contenpreneurs",
     photo: "/images/clients/senja/benny-delemos.webp",
     quote:
-      "Within one day he had gotten the right setter for me. As soon as I got him onboarded into the business, we did $20,000 in that 24 hours that he had gotten onboarded.",
+      "Within one day he had gotten the right setter for me. As soon as I got him onboarded into the business, we did $20,000 in that 24 hours that he had gotten onboarded. We are now on pace to do $100,000 again this month, if not 115k",
     result: "",
   },
   {
@@ -112,7 +112,8 @@ export const quotes = [
     name: "Sol Hyde",
     role: "Founder, Free Thinkers Club",
     photo: "/images/clients/senja/sol-hyde.webp",
-    quote: "The system we set up has made me directly 27k, like just straight off that system, which is incredible.",
+    quote:
+      "the system we set up has made me directly 27k, like just straight off that system, which is incredible. … So 34k straight off",
     result: "",
   },
   {
@@ -120,38 +121,37 @@ export const quotes = [
     role: "Founder of Omni Haus",
     photo: "/images/clients/senja/josh-kuhnell.webp",
     quote:
-      "When I started with Matt I was doing like 0-5k/mo. Completely random and sporadic. Really just getting lucky on if I got a web project referral or not. It was not a business. Now I feel like I have a real offer I have conviction in, and that I can repeat this…",
+      "we’ve come in at $11k rev in the last 4 weeks. Just realized I’ve done my first true 10k month. When I started with Matt I was doing like 0-5k/mo.",
     result: "",
   },
   {
     name: "Jared Gisin",
     role: "Founder of Aurum Alpha LLC",
     photo: "/images/clients/senja/jared-gisin.webp",
-    quote:
-      "you’re killing it for me today, man! I feel like I’m getting value far beyond what I’m paying you for... don’t stop! Now I need to catch up!",
-    result: "",
-  },
-  {
-    name: "Nur Adem",
-    role: "Somatic Practitioner",
-    photo: "/images/clients/senja/nur-adem.webp",
-    quote:
-      "I now have an appointment setter who's doing anywhere between 50 to 100 interactions every day in my inbox, which has helped me get a lot more booked calls…",
+    quote: "Cash in hand- he paid me $5k today",
     result: "",
   },
   {
     name: "Diana Cherepkova",
     role: "Founder of Raise Faster Co AI",
     photo: "/images/clients/senja/diana-cherepkova.webp",
-    quote: "So getting calls will not be a problem, now need to learn how to convert them",
+    quote: "Just signed a new client for $2K/month for 3 months (done for them service mainly)",
     result: "",
   },
   {
-    name: "Liam Patel",
-    role: "UGC Creator",
-    photo: "/images/clients/senja/liam-patel.webp",
+    name: "Cameron Carnegie-Brown",
+    role: "Actor and Filmmaker",
+    photo: "/images/clients/senja/cameron-carnegie-brown.webp",
     quote:
-      "First retainer deal within ugc secured bro, and now I’ve got like 3 people I’ve scheduled calls with to help with their ugc journey as beta clients with a possible 2 more",
+      "Got another client closed on a high ticket sale and one down sold to a community!!! That’s up to two clients in just a month and a half",
+    result: "",
+  },
+  {
+    name: "Mathias Meberg",
+    role: "Business Owner",
+    photo: "/images/clients/senja/mathias-meberg.webp",
+    quote:
+      "…it turned out to be a lot more than 1k, which I expected. … then it was a bit more than 3k. So I just said, like, okay, let's run it down to 3K.",
     result: "",
   },
 ] as const;

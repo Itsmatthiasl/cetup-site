@@ -1,28 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { placeholders } from "@/config/site";
-import { bookingIsExternal } from "@/lib/booking";
 import { BookLink } from "@/components/book-link";
+import { useBooking } from "@/components/booking-modal";
 import { Wordmark } from "@/components/wordmark";
 
 function BookHotkey() {
+  const open = useBooking();
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() !== "b" || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (document.querySelector("[data-booking-open]")) return;
       const target = event.target;
       if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) return;
-      if (bookingIsExternal()) {
-        window.open(placeholders.bookingUrl, "_blank", "noopener,noreferrer");
-        return;
-      }
       event.preventDefault();
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("book")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      open();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [open]);
   return null;
 }
 
