@@ -35,6 +35,7 @@ export default function PartnersPage() {
             <a className="btn sec lg" href={`mailto:${partners.email}`}>
               {partners.email}
             </a>
+            <ProfileLinks />
           </div>
           <a className="kit-pdf no-print" href={partners.pdfHref} download>
             {partners.hero.download}
@@ -196,15 +197,29 @@ export default function PartnersPage() {
                 <a className="btn sec lg" href={`mailto:${partners.email}`}>
                   {partners.email}
                 </a>
+                <ProfileLinks />
               </div>
             </div>
           </section>
           <footer className="kit-foot">
+            <ProfileLinks />
             <p>{partners.footnote}</p>
           </footer>
         </div>
       </div>
     </main>
+  );
+}
+
+function ProfileLinks() {
+  return (
+    <nav className="kit-profiles" aria-label="Matt on social">
+      {partners.profiles.map((profile) => (
+        <a key={profile.href} href={profile.href} target="_blank" rel="noopener noreferrer">
+          {profile.label}
+        </a>
+      ))}
+    </nav>
   );
 }
 

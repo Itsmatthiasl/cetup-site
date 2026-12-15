@@ -55,9 +55,31 @@
 .kit-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 16px;
   align-items: center;
   margin-top: 28px;
+}
+
+.kit-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+.kit-profiles a {
+  color: var(--tx2);
+  font-size: 14.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kit-profiles a:hover {
+  color: var(--tx);
+}
+
+.kit-foot .kit-profiles {
+  margin-bottom: 12px;
 }
 
 .kit-pdf {
@@ -764,5 +786,10 @@
     background: #111;
     color: #fff;
     box-shadow: none;
+  }
+
+  html:has(.kit) .kit-profiles a {
+    color: #111;
+    text-decoration: underline;
   }
 }

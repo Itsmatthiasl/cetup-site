@@ -65,6 +65,7 @@ export type PartnersKit = {
   meta: { title: string; description: string };
   bookingUrl: string;
   email: string;
+  profiles: { label: string; href: string }[];
   pdfHref: string;
   headerCta: string;
   hero: {
@@ -111,6 +112,11 @@ export const partners: PartnersKit = {
   },
   bookingUrl: "https://calendly.com/matthias-consult/brand-partnerships-with-matt",
   email: "matthias@cetup.io",
+  profiles: [
+    { label: "X @matthiaslaroche", href: "https://x.com/matthiaslaroche" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/matthias-laroche/" },
+    { label: "YouTube", href: "https://www.youtube.com/@Matthias_Laroche" },
+  ],
   pdfHref: "/matt-laroche-media-kit.pdf",
   headerCta: "Book a slot",
   hero: {
