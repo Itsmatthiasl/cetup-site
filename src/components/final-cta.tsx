@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { finalCta, placeholders } from "@/config/site";
 import { BookLink } from "@/components/book-link";
@@ -57,6 +57,8 @@ function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
   const [step, setStep] = useState(0);
   const [cursor, setCursor] = useState(-1);
   const [picked, setPicked] = useState(-1);
+  const [cursorY, setCursorY] = useState(0);
+  const optionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const node = document.getElementById("booking-preview");
@@ -87,6 +89,16 @@ function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
     timer = window.setTimeout(play, 500);
     return () => window.clearTimeout(timer);
   }, [reduced, seen]);
+
+  useEffect(() => {
+    if (reduced || cursor < 0) return;
+    const frame = requestAnimationFrame(() => {
+      const option = optionsRef.current?.querySelectorAll<HTMLElement>(".opt")[cursor];
+      if (!option) return;
+      setCursorY(option.offsetTop + (option.offsetHeight - 16) / 2);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [cursor, step, reduced]);
 
   const question = previewQuestions[reduced ? 0 : step];
   const showCursor = !reduced && cursor >= 0;
@@ -122,7 +134,7 @@ function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
         <div className="bk-q" key={question.id}>
           {question.title}
         </div>
-        <div className="bk-options">
+        <div className="bk-options" ref={optionsRef}>
           {question.options.map((option, index) => (
             <div
               key={option.id}
@@ -133,7 +145,7 @@ function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
             </div>
           ))}
           {showCursor ? (
-            <span className="bk-cursor" style={{ transform: `translateY(${cursor * 60}px)` }} />
+            <span className="bk-cursor" style={{ transform: `translateY(${cursorY}px)` }} />
           ) : null}
         </div>
       </div>
