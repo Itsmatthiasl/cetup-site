@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { placeholders } from "@/config/site";
 import { bookingIsExternal } from "@/lib/booking";
 import { BookLink } from "@/components/book-link";
+import { PartnersHeader } from "@/components/partners-header";
 import { Wordmark } from "@/components/wordmark";
 
 function BookHotkey() {
@@ -27,6 +29,9 @@ function BookHotkey() {
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  if (pathname === "/partners") return <PartnersHeader />;
+
   return (
     <>
       <header className="nav">

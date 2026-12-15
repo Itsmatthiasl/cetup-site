@@ -42,3 +42,22 @@ Hero faces live in `trust.avatars` in the same file. Jacob Klug, Farhoon Asim, a
 Press `B` to jump to the booking section (or open `bookingUrl` once it is set).
 
 Product UI (inbox, booked calls, campaigns, content) is example data. The four client results are the published ones: Daniel Farrell, Jacob Klug, Farhoon Asim, Benny Delemos.
+
+## Partner media kit
+
+`/partners` is the sponsor kit for Matt Laroche’s X and LinkedIn. Every number and line of copy lives in [`src/config/partners.ts`](src/config/partners.ts): the `asOf` date, and a date range on each platform. The footnote is built from `asOfLabel`.
+
+To update the kit:
+
+1. Edit `src/config/partners.ts`. Top posts are `proof.posts`. Replace that list when the posts change. Do not add placeholder slots or testimonial placeholders.
+2. Regenerate the PDF and commit it:
+
+```bash
+npm run pdf
+```
+
+The script starts the dev server, prints `/partners` to A4 with Playwright (Chromium), and writes `public/matt-laroche-media-kit.pdf`. The page links to that file as Download PDF. Links in the PDF stay clickable. The first run installs Chromium if it is missing.
+
+3. Run `npm run build` when you want the static export. `public/` is copied into `out/`, including the PDF.
+
+The portrait on the page is `founderPhoto` in `src/config/site.ts`. An empty value hides the photo.
