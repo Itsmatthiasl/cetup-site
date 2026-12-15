@@ -285,10 +285,10 @@
 }
 
 .kit-posts {
-  margin-top: 40px;
+  margin-top: 0;
 }
 
-.kit-posts > h3 {
+.kit-posts > h2 {
   margin: 0;
   font-family: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   font-size: 12px;

@@ -124,19 +124,9 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        <section className="kit-block" aria-labelledby="kit-proof">
-          <h2 id="kit-proof">{partners.proof.title}</h2>
-          <div className="kit-results">
-            {partners.proof.results.map((result) => (
-              <article className="kit-result" key={result.value + result.detail}>
-                <b>{result.value}</b>
-                {result.who ? <span className="who">{result.who}</span> : null}
-                <p>{result.detail}</p>
-              </article>
-            ))}
-          </div>
+        <section className="kit-block" aria-labelledby="kit-posts">
           <div className="kit-posts">
-            <h3 id="kit-posts">{partners.proof.postsTitle}</h3>
+            <h2 id="kit-posts">{partners.proof.postsTitle}</h2>
             <div className="kit-proof">
               {partners.proof.posts.map((post) => (
                 <a className="kit-card" key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">

@@ -8,8 +8,8 @@
  * Omitted on purpose, and not rendered: an X analytics screenshot, and slots
  * that are still TBC. Do not add commenter names.
  *
- * proof.results is the proof stat cards. proof.posts is the quieter top-posts list.
- * Replace proof.posts when the posts change. Do not add testimonial placeholders.
+ * proof.posts is the top-posts list. Replace that array when the posts change.
+ * Do not add testimonial placeholders or commenter names.
  */
 
 export type PartnerStat = {
@@ -52,12 +52,6 @@ export type ProofPost = {
   stats: PartnerStat[];
 };
 
-export type ProofResult = {
-  value: string;
-  who?: string;
-  detail: string;
-};
-
 export type PartnerOffer = {
   name: string;
   price: string;
@@ -92,7 +86,7 @@ export type PartnersKit = {
     };
   };
   reach: { title: string; platforms: PartnerPlatform[] };
-  proof: { title: string; results: ProofResult[]; postsTitle: string; posts: ProofPost[] };
+  proof: { postsTitle: string; posts: ProofPost[] };
   formats: {
     title: string;
     offers: PartnerOffer[];
@@ -223,55 +217,39 @@ export const partners: PartnersKit = {
     ],
   },
   proof: {
-    title: "Proof: the audience acts on his advice",
-    results: [
-      { value: "$860K+", detail: "combined client results across about 40 clients" },
-      { value: "$1M", detail: "tracked revenue from his consulting before Cetup" },
-      {
-        value: "$56K",
-        who: "Jacob Klug (Creme Digital)",
-        detail: "in 2 weeks from an AI cohort launch",
-      },
-      { value: "$80K", who: "Benny Delemos", detail: "deal value in under 2 days" },
-      {
-        value: "100+",
-        detail: "BD and sales reps hired since 2023, churn cut from about 80% to under 30%",
-      },
-      { value: "1,000+", detail: "meetings booked via LinkedIn" },
-    ],
     postsTitle: "Top posts",
     posts: [
+      {
+        platform: "LinkedIn",
+        title: "oh sh**, social media is a crazy place.",
+        date: "24 Sep",
+        href: "https://www.linkedin.com/feed/update/urn:li:share:7508782299728031744",
+        stats: [
+          { label: "Impressions", value: "17,335" },
+          { label: "Reactions", value: "191" },
+          { label: "Comments", value: "57" },
+        ],
+      },
       {
         platform: "LinkedIn",
         title: "Hiring a marketing intern",
         date: "25 Nov",
         href: "https://www.linkedin.com/feed/update/urn:li:share:7531401771982835713",
         stats: [
-          { label: "Impressions", value: "13.6K" },
+          { label: "Impressions", value: "13,585" },
           { label: "Reactions", value: "132" },
           { label: "Comments", value: "45" },
         ],
       },
       {
         platform: "LinkedIn",
-        title: "I'm a 27 year old founder",
-        date: "1 Dec",
-        href: "https://www.linkedin.com/feed/update/urn:li:share:7533446811458506752",
+        title: "Recognize this guy? (Daniel Dalen)",
+        date: "9 Dec",
+        href: "https://www.linkedin.com/posts/matthias-laroche_recognize-this-guy-i-remember-in-2023-activity-7536335100507144192-0PJE",
         stats: [
-          { label: "Impressions", value: "4.0K" },
-          { label: "Reactions", value: "66" },
-          { label: "Comments", value: "29" },
-        ],
-      },
-      {
-        platform: "LinkedIn",
-        title: "I booked 1000+ meetings through LinkedIn",
-        date: "18 Nov",
-        href: "https://www.linkedin.com/feed/update/urn:li:share:7528709850139348993",
-        stats: [
-          { label: "Impressions", value: "3.9K" },
-          { label: "Reactions", value: "36" },
-          { label: "Comments", value: "26" },
+          { label: "Impressions", value: "1,174" },
+          { label: "Reactions", value: "26" },
+          { label: "Comments", value: "16" },
         ],
       },
       {
@@ -280,9 +258,9 @@ export const partners: PartnersKit = {
         date: "10 Dec",
         href: "https://x.com/matthiaslaroche/status/2131102464740880892",
         stats: [
-          { label: "Impressions", value: "83.5K" },
+          { label: "Impressions", value: "83,610" },
           { label: "Likes", value: "128" },
-          { label: "Bookmarks", value: "58" },
+          { label: "Bookmarks", value: "57" },
         ],
       },
       {
@@ -291,9 +269,9 @@ export const partners: PartnersKit = {
         date: "2 Dec",
         href: "https://x.com/matthiaslaroche/status/2128127920904552756",
         stats: [
-          { label: "Impressions", value: "9.0K" },
-          { label: "Likes", value: "245" },
-          { label: "Bookmarks", value: "70" },
+          { label: "Impressions", value: "8,990" },
+          { label: "Likes", value: "244" },
+          { label: "Bookmarks", value: "69" },
         ],
       },
       {
@@ -302,7 +280,7 @@ export const partners: PartnersKit = {
         date: "9 Nov",
         href: "https://x.com/matthiaslaroche/status/2119712849035694266",
         stats: [
-          { label: "Impressions", value: "4.6K" },
+          { label: "Impressions", value: "4,583" },
           { label: "Likes", value: "98" },
           { label: "Replies", value: "130" },
         ],
@@ -339,5 +317,5 @@ export const partners: PartnersKit = {
     detail: "20-min call",
     button: "Book a slot",
   },
-  footnote: `Data as of ${asOfLabel}. LinkedIn: native analytics via Kleo. Followers and profile views to 12 Dec 2026. X: public post metrics via the X API, not the full X Analytics dashboard. Client results as reported by Cetup.`,
+  footnote: `Data as of ${asOfLabel}. Top post metrics as of 15 Dec 2026. LinkedIn: native analytics via Kleo. Followers and profile views to 12 Dec 2026. X: public post metrics via the X API, not the full X Analytics dashboard.`,
 };
