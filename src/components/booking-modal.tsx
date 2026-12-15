@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { dialCodes } from "@/lib/dial-codes";
 import { calendlyEmbedUrl, calendlyFallbackUrl, type BookingGuest } from "@/lib/booking";
 
-const questions = [
+export const bookingQuestions = [
   {
     id: "posting",
     title: "Are you currently posting on LinkedIn?",
@@ -278,13 +278,13 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
 
   if (!open) return null;
 
-  const question = questions[index];
+  const question = bookingQuestions[index];
   const fallback = guest ? calendlyFallbackUrl(guest) : calendlyFallbackUrl({ name: "", email: "", phone: "" });
 
   const choose = (optionId: string) => {
     setAnswers((current) => ({ ...current, [question.id]: optionId }));
     setQuizError(false);
-    if (index < questions.length - 1) setIndex(index + 1);
+    if (index < bookingQuestions.length - 1) setIndex(index + 1);
     else setPhase("contact");
   };
 
@@ -371,10 +371,10 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
             >
               <div className="bk-head">
                 <span className="bk-eye">LET’S START WITH YOU</span>
-                <span className="bk-count">{index + 1} / {questions.length}</span>
+                <span className="bk-count">{index + 1} / {bookingQuestions.length}</span>
               </div>
               <div className="bk-bar" aria-hidden="true">
-                <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+                <span style={{ width: `${((index + 1) / bookingQuestions.length) * 100}%` }} />
               </div>
               <fieldset>
                 <legend id="bk-quiz-title" tabIndex={-1}>{question.title}</legend>
@@ -494,7 +494,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
               <button
                 className="bk-back"
                 type="button"
-                onClick={() => { setContactError(""); setIndex(questions.length - 1); setPhase("quiz"); }}
+                onClick={() => { setContactError(""); setIndex(bookingQuestions.length - 1); setPhase("quiz"); }}
               >
                 ← Back to questions
               </button>

@@ -28,7 +28,7 @@ export function ClientFaces() {
                 <div className="n">
                   <Ticker value={person.value} prefix={person.prefix} suffix={person.suffix} run={shown} reduced={reduced} />
                 </div>
-                <div className="l">{person.label || "\u00a0"}</div>
+                <div className="l">{person.label}</div>
               </div>
             </article>
           ))}

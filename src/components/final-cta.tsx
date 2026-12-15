@@ -1,22 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { finalCta, placeholders } from "@/config/site";
 import { BookLink } from "@/components/book-link";
-import { useBooking } from "@/components/booking-modal";
+import { bookingQuestions, useBooking } from "@/components/booking-modal";
 import { Reveal } from "@/components/reveal";
+import { usePrefersReducedMotion } from "@/lib/motion";
+
+const previewQuestions = [bookingQuestions[0], bookingQuestions[1]];
+
+const beats = [
+  { step: 0, cursor: -1, picked: -1, ms: 1000 },
+  { step: 0, cursor: 0, picked: -1, ms: 1200 },
+  { step: 0, cursor: 0, picked: 0, ms: 900 },
+  { step: 1, cursor: -1, picked: -1, ms: 1000 },
+  { step: 1, cursor: 0, picked: -1, ms: 1300 },
+  { step: 1, cursor: 0, picked: 0, ms: 1500 },
+] as const;
 
 export function FinalCta() {
   const photo = placeholders.founderPhoto.trim();
   const remote = photo.startsWith("http");
-  const openBooking = useBooking();
-  const [slot, setSlot] = useState<string>(finalCta.defaultSlot);
-
-  const choose = (time: string) => {
-    setSlot(time);
-    openBooking();
-  };
 
   return (
     <section className="final" id="book" aria-labelledby="book-title">
@@ -39,46 +44,100 @@ export function FinalCta() {
         </Reveal>
       </div>
       <Reveal className="book" delay={120}>
-        <div className="win bk">
-          <div className="hd">
-            {photo ? (
-              remote ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photo} alt="" width={72} height={72} />
-              ) : (
-                <Image src={photo} alt="" width={72} height={72} />
-              )
-            ) : (
-              <span className="avatar-fallback" aria-hidden="true">
-                M
-              </span>
-            )}
-            <div>
-              <b>{finalCta.callTitle}</b>
-              <span>{finalCta.callMeta}</span>
-            </div>
-            <span className="ex">Example</span>
-          </div>
-          <div className="days" aria-hidden="true">
-            {finalCta.days.map((day) => (
-              <div key={day.label} className={"on" in day && day.on ? "on" : undefined}>
-                {day.label}
-                <b>{day.date}</b>
-              </div>
-            ))}
-          </div>
-          <div className="slots" role="group" aria-label="Example times">
-            {finalCta.slots.map((time) => (
-              <button key={time} type="button" className={slot === time ? "on" : undefined} onClick={() => choose(time)}>
-                {time}
-              </button>
-            ))}
-          </div>
-          <p className="book-note">
-            Example times, for layout. Book a call opens the live calendar.
-          </p>
-        </div>
+        <BookingPreview photo={photo} remote={remote} />
       </Reveal>
     </section>
+  );
+}
+
+function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
+  const openBooking = useBooking();
+  const reduced = usePrefersReducedMotion();
+  const [seen, setSeen] = useState(false);
+  const [step, setStep] = useState(0);
+  const [cursor, setCursor] = useState(-1);
+  const [picked, setPicked] = useState(-1);
+
+  useEffect(() => {
+    const node = document.getElementById("booking-preview");
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setSeen(true);
+        else setSeen(false);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduced || !seen) return;
+    let index = 0;
+    let timer = 0;
+    const play = () => {
+      const beat = beats[index % beats.length];
+      setStep(beat.step);
+      setCursor(beat.cursor);
+      setPicked(beat.picked);
+      index += 1;
+      timer = window.setTimeout(play, beat.ms);
+    };
+    timer = window.setTimeout(play, 500);
+    return () => window.clearTimeout(timer);
+  }, [reduced, seen]);
+
+  const question = previewQuestions[reduced ? 0 : step];
+  const showCursor = !reduced && cursor >= 0;
+
+  return (
+    <button type="button" className="win bk bk-preview" id="booking-preview" onClick={openBooking}>
+      <div className="hd">
+        {photo ? (
+          remote ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="" width={72} height={72} />
+          ) : (
+            <Image src={photo} alt="" width={72} height={72} />
+          )
+        ) : (
+          <span className="avatar-fallback" aria-hidden="true">
+            M
+          </span>
+        )}
+        <div>
+          <b>{finalCta.callTitle}</b>
+          <span>{finalCta.callMeta}</span>
+        </div>
+      </div>
+      <div className="bk-live" aria-hidden="true">
+        <div className="bk-head">
+          <span className="bk-eye">LET’S START WITH YOU</span>
+          <span className="bk-count">{(reduced ? 0 : step) + 1} / 4</span>
+        </div>
+        <div className="bk-bar">
+          <span style={{ width: `${(((reduced ? 0 : step) + 1) / 4) * 100}%` }} />
+        </div>
+        <div className="bk-q" key={question.id}>
+          {question.title}
+        </div>
+        <div className="bk-options">
+          {question.options.map((option, index) => (
+            <div
+              key={option.id}
+              className={`opt${showCursor && cursor === index ? " aim" : ""}${!reduced && picked === index ? " on" : ""}`}
+            >
+              <span className="key">{String.fromCharCode(65 + index)}</span>
+              {option.label}
+            </div>
+          ))}
+          {showCursor ? (
+            <span className="bk-cursor" style={{ transform: `translateY(${cursor * 60}px)` }} />
+          ) : null}
+        </div>
+      </div>
+      <span className={`btn pri lg bk-start${reduced ? " still" : ""}`}>Start booking →</span>
+    </button>
   );
 }
