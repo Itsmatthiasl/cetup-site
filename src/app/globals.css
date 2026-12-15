@@ -1256,7 +1256,7 @@ footer { border-top: 1px solid var(--line); }
 }
 .sp-cp { padding: 20px 22px 22px; background: var(--card); color: var(--tx); }
 .sp-cp b { display: block; font-size: 17px; font-weight: 550; }
-.sp-cp small { color: #b9b9b5; font-size: 13px; display: block; margin: 2px 0 16px; }
+.sp-cp small { color: #b9b9b5; font-size: 13px; line-height: 1.35; display: block; margin: 2px 0 16px; min-height: 2.7em; }
 .sp-cp .n { font-size: clamp(40px, 4.2vw, 60px); font-weight: 600; letter-spacing: -0.055em; line-height: 1; font-variant-numeric: tabular-nums; }
 .sp-cp .l { font-size: 13.5px; color: #d0d0cc; margin-top: 8px; min-height: 19px; }
 .sp-marq { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); padding-bottom: 96px; }
