@@ -1210,11 +1210,11 @@ footer { border-top: 1px solid var(--line); }
 .sp-sq small { display: block; font-size: 12.5px; color: var(--tx3); margin-top: -2px; opacity: 0; transform: translateY(5px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
 .sp-sq.done small { opacity: 1; transform: none; }
 .sp-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.sp-pc { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; background: var(--card); }
-.sp-pc img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transition: transform 1.4s var(--ease); }
-.sp-pc:hover img { transform: scale(1.07); }
-.sp-pc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(0, 0, 0, 0.88)); }
-.sp-cp { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 2; color: #f3f3f1; }
+.sp-pc { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.sp-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1a1a1c; }
+.sp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; transition: transform 1.4s var(--ease); }
+.sp-pc:hover .sp-photo img { transform: scale(1.04); }
+.sp-cp { padding: 20px 22px 22px; background: var(--card); color: var(--tx); }
 .sp-cp b { display: block; font-size: 17px; font-weight: 550; }
 .sp-cp small { color: #b9b9b5; font-size: 13px; display: block; margin: 2px 0 16px; }
 .sp-cp .n { font-size: clamp(40px, 4.2vw, 60px); font-weight: 600; letter-spacing: -0.055em; line-height: 1; font-variant-numeric: tabular-nums; }

@@ -18,17 +18,14 @@ function QuoteCard({ quote }: { quote: (typeof quotes)[number] }) {
           <b>{quote.name}</b>
           <span className="rl">{quote.role}</span>
         </div>
-        <i className="sp-ph">Placeholder</i>
       </header>
       <p className="sp-qt">{quote.quote}</p>
-      <div className="sp-sk" aria-hidden="true">
-        <i />
-        <i />
-      </div>
-      <div className="sp-qres">
-        <span className="mono">Result</span>
-        <span className={`sp-chip${quote.result ? "" : " ph"}`}>{quote.result || "[Result]"}</span>
-      </div>
+      {quote.result ? (
+        <div className="sp-qres">
+          <span className="mono">Result</span>
+          <span className="sp-chip">{quote.result}</span>
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -39,8 +36,7 @@ export function QuoteMarquee() {
     <section className="sp-sec" aria-labelledby="quotes-title">
       <div className="sp-sh">
         <span className="lab">In their words</span>
-        <h2 id="quotes-title">Clients, in their own words.</h2>
-        <span className="mono sp-note">Placeholders — paste real client quotes from Senja</span>
+        <h2 id="quotes-title">Clients in their own words</h2>
       </div>
       <div className="sp-marq">
         <div className="sp-track">

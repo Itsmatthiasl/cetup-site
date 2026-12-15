@@ -20,7 +20,7 @@
 export const placeholders = {
   vslUrl: "" as string,
   founderPhoto: "/images/matthias.jpg" as string,
-  bookingUrl: "" as string,
+  bookingUrl: "https://calendly.com/matthias-consult/cetup-demo-meeting",
 };
 
 export const site = {
@@ -88,64 +88,70 @@ export const clientFaces = [
 ] as const;
 
 /**
- * Quote marquee. Paste real Senja quotes and roles here.
- * Leave the bracketed placeholders until the real line exists.
+ * Quote marquee. Verbatim Senja testimonials.
+ * Leave result empty. Do not invent a figure.
  */
 export const quotes = [
   {
-    name: "Jacob Klug",
-    role: "[Role]",
-    photo: "/images/clients/jacob-klug.webp",
-    quote: "[Client quote — paste from Senja]",
-    result: "$56K in 2 weeks",
-  },
-  {
-    name: "Client name",
-    role: "[Role]",
-    photo: "",
-    quote: "[Client quote — paste from Senja]",
+    name: "Benny Delemos",
+    role: "COO @contenpreneurs",
+    photo: "/images/clients/senja/benny-delemos.webp",
+    quote:
+      "Within one day he had gotten the right setter for me. As soon as I got him onboarded into the business, we did $20,000 in that 24 hours that he had gotten onboarded.",
     result: "",
   },
   {
     name: "Farhoon Asim",
-    role: "[Role]",
-    photo: "/images/clients/farhoon-asim.webp",
-    quote: "[Client quote — paste from Senja]",
-    result: "$40k recurring",
-  },
-  {
-    name: "Client name",
-    role: "[Role]",
-    photo: "",
-    quote: "[Client quote — paste from Senja]",
+    role: "Founder @UK Jobs Institute",
+    photo: "/images/clients/senja/farhoon-asim.webp",
+    quote:
+      "one of them has actually joined the team. He was great and he's turned out to be an absolute a player. He's been with us for six weeks, seven weeks, and he's probably himself collected close to around 30 to 40,000 in … monthly recurring revenue.",
     result: "",
   },
   {
-    name: "Benny Delemos",
-    role: "[Role]",
-    photo: "/images/clients/benny-delemos.webp",
-    quote: "[Client quote — paste from Senja]",
-    result: "$80K deal value in under 2 days",
-  },
-  {
-    name: "Client name",
-    role: "[Role]",
-    photo: "",
-    quote: "[Client quote — paste from Senja]",
+    name: "Sol Hyde",
+    role: "Founder, Free Thinkers Club",
+    photo: "/images/clients/senja/sol-hyde.webp",
+    quote: "The system we set up has made me directly 27k, like just straight off that system, which is incredible.",
     result: "",
   },
   {
-    name: "Daniel Farrell",
-    role: "[Role]",
-    photo: "/images/daniel.jpg",
-    quote: "[Client quote — paste from Senja]",
-    result: "$42k",
+    name: "Josh Kuhnell",
+    role: "Founder of Omni Haus",
+    photo: "/images/clients/senja/josh-kuhnell.webp",
+    quote:
+      "When I started with Matt I was doing like 0-5k/mo. Completely random and sporadic. Really just getting lucky on if I got a web project referral or not. It was not a business. Now I feel like I have a real offer I have conviction in, and that I can repeat this…",
+    result: "",
   },
   {
-    name: "Client name",
-    role: "[Role]",
-    photo: "",
-    quote: "[Client quote — paste from Senja]",
+    name: "Jared Gisin",
+    role: "Founder of Aurum Alpha LLC",
+    photo: "/images/clients/senja/jared-gisin.webp",
+    quote:
+      "you’re killing it for me today, man! I feel like I’m getting value far beyond what I’m paying you for... don’t stop! Now I need to catch up!",
+    result: "",
+  },
+  {
+    name: "Nur Adem",
+    role: "Somatic Practitioner",
+    photo: "/images/clients/senja/nur-adem.webp",
+    quote:
+      "I now have an appointment setter who's doing anywhere between 50 to 100 interactions every day in my inbox, which has helped me get a lot more booked calls…",
+    result: "",
+  },
+  {
+    name: "Diana Cherepkova",
+    role: "Founder of Raise Faster Co AI",
+    photo: "/images/clients/senja/diana-cherepkova.webp",
+    quote: "So getting calls will not be a problem, now need to learn how to convert them",
+    result: "",
+  },
+  {
+    name: "Liam Patel",
+    role: "UGC Creator",
+    photo: "/images/clients/senja/liam-patel.webp",
+    quote:
+      "First retainer deal within ugc secured bro, and now I’ve got like 3 people I’ve scheduled calls with to help with their ugc journey as beta clients with a possible 2 more",
     result: "",
   },
 ] as const;

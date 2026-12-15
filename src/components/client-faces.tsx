@@ -13,13 +13,20 @@ export function ClientFaces() {
     <section className="sp-sec" ref={ref} aria-labelledby="faces-title">
       <div className="sp-sh">
         <span className="lab">Results</span>
-        <h2 id="faces-title">The clients behind the numbers.</h2>
+        <h2 id="faces-title">The clients behind the numbers</h2>
       </div>
       <div className="sp-in">
         <div className="sp-faces">
           {clientFaces.map((person) => (
             <article key={person.name} className="sp-pc">
-              <Image src={person.photo} alt={person.name} width={800} height={1000} />
+              <div className="sp-photo">
+                <Image
+                  src={person.photo}
+                  alt={person.name}
+                  fill
+                  sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 25vw"
+                />
+              </div>
               <div className="sp-cp">
                 <b>{person.name}</b>
                 <small>{person.company}</small>
