@@ -19,7 +19,7 @@ function QuoteCard({ quote }: { quote: (typeof quotes)[number] }) {
           <span className="rl">{quote.role}</span>
         </div>
       </header>
-      <p className="sp-qt">{quote.quote}</p>
+      <p className="sp-qt">“{quote.quote}”</p>
       {quote.result ? (
         <div className="sp-qres">
           <span className="mono">Result</span>

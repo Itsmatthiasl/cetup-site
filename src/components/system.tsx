@@ -7,7 +7,6 @@ import {
   exampleContent,
   exampleIncoming,
   exampleInbox,
-  exampleThread,
   systemTabs,
   type ExamplePerson,
 } from "@/config/site";
@@ -25,7 +24,9 @@ export function System() {
   const { ref, shown } = useRevealed<HTMLDivElement>(0.25);
   const [tab, setTab] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inboxHold, setInboxHold] = useState(false);
   const [epoch, setEpoch] = useState(0);
+  const hold = paused || inboxHold;
 
   const select = (index: number) => {
     setTab(index);
@@ -33,13 +34,13 @@ export function System() {
   };
 
   useEffect(() => {
-    if (!shown || paused || reduced) return;
+    if (!shown || hold || reduced) return;
     const id = window.setTimeout(() => {
       setTab((current) => (current + 1) % systemTabs.length);
       setEpoch((value) => value + 1);
     }, 6000);
     return () => window.clearTimeout(id);
-  }, [shown, paused, reduced, tab, epoch]);
+  }, [shown, hold, reduced, tab, epoch]);
 
   return (
     <section id="system" aria-labelledby="system-title">
@@ -80,7 +81,7 @@ export function System() {
           ))}
         </div>
         <div className="stage">
-          <Inbox active={shown && tab === 0} on={tab === 0} />
+          <Inbox active={shown && tab === 0} on={tab === 0} onEngage={() => setInboxHold(true)} />
           <Board active={shown && tab === 1} on={tab === 1} />
           <Campaigns on={tab === 2} />
           <Content on={tab === 3} />
@@ -133,31 +134,59 @@ function Window({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-function Inbox({ active, on }: { active: boolean; on: boolean }) {
+const leadRoster: ExamplePerson[] = [...exampleInbox, ...exampleIncoming];
+
+function Inbox({ active, on, onEngage }: { active: boolean; on: boolean; onEngage: () => void }) {
   const reduced = usePrefersReducedMotion();
-  const [items, setItems] = useState<ExamplePerson[]>(exampleInbox);
+  const [items, setItems] = useState<ExamplePerson[]>(leadRoster);
+  const [selectedId, setSelectedId] = useState(leadRoster[0].id);
+  const [locked, setLocked] = useState(false);
   const [count, setCount] = useState(24);
   const cursor = useRef(0);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!active || reduced) return;
+    if (!active || reduced || locked) return;
     const id = window.setInterval(() => {
       const next = exampleIncoming[cursor.current % exampleIncoming.length];
       cursor.current += 1;
-      const incoming: ExamplePerson = { ...next, id: `${next.id}-${cursor.current}` };
       setItems((prev) => {
-        const rest = prev.filter((person) => person.name !== next.name);
-        const head = rest[0];
-        return [head, incoming, ...rest.slice(1)].filter(Boolean).slice(0, 6);
+        const rest = prev.filter((person) => person.id !== next.id);
+        return [{ ...next, time: "now" }, ...rest];
       });
       setCount((value) => value + 1);
     }, 3200);
     return () => window.clearInterval(id);
-  }, [active, reduced]);
+  }, [active, reduced, locked]);
+
+  const selected = items.find((person) => person.id === selectedId) ?? leadRoster[0];
+  const position = leadRoster.findIndex((person) => person.id === selected.id);
+
+  const pick = (id: string) => {
+    setLocked(true);
+    setSelectedId(id);
+    onEngage();
+  };
+
+  const step = (delta: number) => {
+    const index = Math.max(0, position);
+    const next = leadRoster[(index + delta + leadRoster.length) % leadRoster.length];
+    pick(next.id);
+  };
+
+  useEffect(() => {
+    const list = listRef.current;
+    const row = list?.querySelector<HTMLElement>(".it.sel");
+    if (!list || !row) return;
+    const top = row.offsetTop;
+    const bottom = top + row.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }, [selectedId]);
 
   return (
     <Panel on={on} id="panel-0" labelledBy="tab-0">
-      <Window title="Cetup workspace · Inbox">
+      <Window title="Cetup Workspace · Inbox">
         <div className="wb">
           <div className="side">
             <div className="on">
@@ -176,9 +205,14 @@ function Inbox({ active, on }: { active: boolean; on: boolean }) {
             <div>LinkedIn</div>
             <div>X</div>
           </div>
-          <div className="list">
-            {items.map((person, index) => (
-              <div key={person.id} className={`it${index === 0 ? " sel" : ""}${person.time === "now" ? " new" : ""}`}>
+          <div className="list" ref={listRef}>
+            {items.map((person) => (
+              <button
+                key={person.id}
+                type="button"
+                className={`it${person.id === selected.id ? " sel" : ""}${person.time === "now" ? " new" : ""}`}
+                onClick={() => pick(person.id)}
+              >
                 <span className="av" style={{ background: person.color }}>
                   {person.initials}
                 </span>
@@ -193,28 +227,39 @@ function Inbox({ active, on }: { active: boolean; on: boolean }) {
                   <p>{person.preview}</p>
                   <Channel kind={person.channel} label={person.org} />
                 </div>
-              </div>
+              </button>
             ))}
           </div>
           <div className="thread">
             <div className="hd">
-              <span className="av" style={{ background: exampleThread.color }}>
-                {exampleThread.initials}
+              <span className="av" style={{ background: selected.color }}>
+                {selected.initials}
               </span>
-              <div>
-                <b>{exampleThread.name}</b>
+              <div className="who">
+                <b>{selected.name}</b>
                 <br />
-                <span>{exampleThread.meta}</span>
+                <span>{selected.meta}</span>
+              </div>
+              <div className="lead-nav">
+                <button type="button" aria-label="Previous lead" onClick={() => step(-1)}>
+                  <Arrow dir="prev" />
+                </button>
+                <span>
+                  {position + 1} / {leadRoster.length}
+                </span>
+                <button type="button" aria-label="Next lead" onClick={() => step(1)}>
+                  <Arrow dir="next" />
+                </button>
               </div>
             </div>
-            {exampleThread.messages.map((message) => (
-              <div key={message.text} className={`bub ${message.from}`}>
+            {selected.messages.map((message, index) => (
+              <div key={`${selected.id}-${index}`} className={`bub ${message.from}`}>
                 {message.text}
               </div>
             ))}
             <div className="evt">
               <i />
-              {exampleThread.event}
+              {selected.event}
             </div>
             <div className="typing" aria-hidden="true">
               <i />
@@ -225,6 +270,21 @@ function Inbox({ active, on }: { active: boolean; on: boolean }) {
         </div>
       </Window>
     </Panel>
+  );
+}
+
+function Arrow({ dir }: { dir: "prev" | "next" }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path
+        d={dir === "prev" ? "M8.5 2.5 L4.5 7 L8.5 11.5" : "M5.5 2.5 L9.5 7 L5.5 11.5"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

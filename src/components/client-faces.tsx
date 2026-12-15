@@ -20,12 +20,7 @@ export function ClientFaces() {
           {clientFaces.map((person) => (
             <article key={person.name} className="sp-pc">
               <div className="sp-photo">
-                <Image
-                  src={person.photo}
-                  alt={person.name}
-                  fill
-                  sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 25vw"
-                />
+                <Image src={person.photo} alt={person.name} width={136} height={136} sizes="136px" />
               </div>
               <div className="sp-cp">
                 <b>{person.name}</b>

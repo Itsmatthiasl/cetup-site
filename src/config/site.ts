@@ -51,7 +51,7 @@ export const trust: {
 export const clientFaces = [
   {
     name: "Jacob Klug",
-    company: "Creme Digital",
+    company: "Former co-founder of Creme Digital",
     photo: "/images/clients/jacob-klug.webp",
     value: 56,
     prefix: "$",
@@ -69,7 +69,7 @@ export const clientFaces = [
   },
   {
     name: "Farhoon Asim",
-    company: "Client",
+    company: "Founder of Inter International & UK Jobs Institute",
     photo: "/images/clients/farhoon-asim.webp",
     value: 40,
     prefix: "$",
@@ -78,8 +78,8 @@ export const clientFaces = [
   },
   {
     name: "Daniel Farrell",
-    company: "Client",
-    photo: "/images/daniel.jpg",
+    company: "Founder of Te Dua Media",
+    photo: "/images/clients/daniel-farrell.webp",
     value: 42,
     prefix: "$",
     suffix: "k",
@@ -117,41 +117,34 @@ export const quotes = [
     result: "",
   },
   {
-    name: "Josh Kuhnell",
-    role: "Founder of Omni Haus",
-    photo: "/images/clients/senja/josh-kuhnell.webp",
+    name: "Jared Gisin",
+    role: "Founder of Aurum Alpha LLC",
+    photo: "/images/clients/senja/jared-gisin.webp",
     quote:
-      "we’ve come in at $11k rev in the last 4 weeks. Just realized I’ve done my first true 10k month. When I started with Matt I was doing like 0-5k/mo.",
+      "And there it is.... just sold my $5K customer from Jul a $27,500 two-month + $2500 monthly recurring, done-for-you web app build/operate offer I'm moving into! He had no objections...",
     result: "",
   },
   {
     name: "Jared Gisin",
     role: "Founder of Aurum Alpha LLC",
     photo: "/images/clients/senja/jared-gisin.webp",
-    quote: "Cash in hand- he paid me $5k today",
+    quote: "And I collected $10,000 cash from my original customer.... It almost a 20k day today between those two things",
     result: "",
   },
   {
-    name: "Diana Cherepkova",
-    role: "Founder of Raise Faster Co AI",
-    photo: "/images/clients/senja/diana-cherepkova.webp",
-    quote: "Just signed a new client for $2K/month for 3 months (done for them service mainly)",
-    result: "",
-  },
-  {
-    name: "Cameron Carnegie-Brown",
-    role: "Actor and Filmmaker",
-    photo: "/images/clients/senja/cameron-carnegie-brown.webp",
+    name: "Josh Kuhnell",
+    role: "Founder of Omni Haus",
+    photo: "/images/clients/senja/josh-kuhnell.webp",
     quote:
-      "Got another client closed on a high ticket sale and one down sold to a community!!! That’s up to two clients in just a month and a half",
+      "yet another win, 3 new clients in one day, thats a record! new offer is crushing, thank you Matthias for the tips to optimize this baby. Were goin all the way to the top with this 🔥",
     result: "",
   },
   {
-    name: "Mathias Meberg",
-    role: "Business Owner",
-    photo: "/images/clients/senja/mathias-meberg.webp",
+    name: "Daniel Farrell",
+    role: "Founder of Te Dua Media",
+    photo: "/images/daniel.jpg",
     quote:
-      "…it turned out to be a lot more than 1k, which I expected. … then it was a bit more than 3k. So I just said, like, okay, let's run it down to 3K.",
+      "Quick update: 4 calls booked straight from LinkedIn DMs in the last 48 hours, and we just closed our biggest deal yet, a 45k launch commercial with antimattr (YC F26). The best part is the founders told me on the call that the only reason they reached out was the LinkedIn content and the authority it built. The system is working. Huge thanks Matt, Q and Rudy, onwards and upwards 🔥",
     result: "",
   },
 ] as const;
@@ -425,6 +418,8 @@ export const systemTabs = [
 
 export type ExampleChannel = "li" | "x";
 
+export type ExampleMessage = { from: "them" | "us"; text: string };
+
 export type ExamplePerson = {
   id: string;
   name: string;
@@ -434,7 +429,10 @@ export type ExamplePerson = {
   preview: string;
   channel: ExampleChannel;
   org: string;
+  meta: string;
   qualified?: boolean;
+  messages: ExampleMessage[];
+  event: string;
 };
 
 /** Fictional names. Shown only inside windows marked Example data. */
@@ -445,10 +443,19 @@ export const exampleInbox: ExamplePerson[] = [
     initials: "SM",
     color: "#6a5acd",
     time: "2m",
-    preview: "Makes sense. Thursday works, send a link?",
+    preview: "just booked thursday, looking forward to it",
     channel: "li",
     org: "LinkedIn · Northwind Labs",
+    meta: "Founder, Northwind Labs · via LinkedIn",
     qualified: true,
+    messages: [
+      { from: "them", text: "hey, saw your post on founder-led sales. that's basically us rn, getting engagement but not really turning it into calls" },
+      { from: "us", text: "haha dude, attention's the easy part, it's what happens after that makes the money tbf. curious btw, is it more that the right people aren't seeing you, or they see it but it doesn't turn into convos?" },
+      { from: "them", text: "the second one. would be keen to hear how you set it up" },
+      { from: "us", text: "let's run it then, here's my cal, grab whatever works. lmk once you've picked a time and I'll confirm on my end" },
+      { from: "them", text: "just booked thursday, looking forward to it" },
+    ],
+    event: "Call booked · Thu 14:00 CET · added to your calendar",
   },
   {
     id: "james",
@@ -456,9 +463,18 @@ export const exampleInbox: ExamplePerson[] = [
     initials: "JO",
     color: "#d97706",
     time: "18m",
-    preview: "Saw your post on founder-led sales, curious how…",
+    preview: "here's my cal, grab whatever works",
     channel: "x",
     org: "X · Halcyon Studio",
+    meta: "Halcyon Studio · via X",
+    messages: [
+      { from: "them", text: "saw your post on founder-led sales, curious how you run the DM side" },
+      { from: "us", text: "hey hey, good question. content gets the attention, the DMs turn it into calls" },
+      { from: "us", text: "happy to walk you through how I'd set it up for you on a quick call. no pressure, just an intro + connect" },
+      { from: "them", text: "sure, send it over" },
+      { from: "us", text: "here's my cal, grab whatever works" },
+    ],
+    event: "Call booked",
   },
   {
     id: "lena",
@@ -466,9 +482,18 @@ export const exampleInbox: ExamplePerson[] = [
     initials: "LB",
     color: "#0f766e",
     time: "1h",
-    preview: "We tried an agency last year. What's different?",
+    preview: "here's my cal:",
     channel: "li",
     org: "LinkedIn · Kestrel Advisory",
+    meta: "Kestrel Advisory · via LinkedIn",
+    messages: [
+      { from: "them", text: "we tried an agency last year. what's different?" },
+      { from: "us", text: "totally fair, a lot of agencies post for you and stop there" },
+      { from: "us", text: "we run the content and the conversations, so replies actually turn into booked calls. easiest is a quick call where I get a sense of where you're at. no pressure at all" },
+      { from: "them", text: "ok, send me the link" },
+      { from: "us", text: "here's my cal:" },
+    ],
+    event: "Call booked",
   },
   {
     id: "ravi",
@@ -476,9 +501,18 @@ export const exampleInbox: ExamplePerson[] = [
     initials: "RT",
     color: "#be185d",
     time: "3h",
-    preview: "Happy to chat next week.",
+    preview: "booked for tuesday",
     channel: "li",
     org: "LinkedIn · Ordinal GTM",
+    meta: "Ordinal GTM · via LinkedIn",
+    messages: [
+      { from: "them", text: "happy to chat next week" },
+      { from: "us", text: "love that dude" },
+      { from: "us", text: "here's my cal, grab whatever works" },
+      { from: "us", text: "lmk once it's in and I'll confirm on my end" },
+      { from: "them", text: "booked for tuesday" },
+    ],
+    event: "Call booked",
   },
   {
     id: "amelie",
@@ -486,9 +520,18 @@ export const exampleInbox: ExamplePerson[] = [
     initials: "AC",
     color: "#334155",
     time: "5h",
-    preview: "Thanks for the breakdown, sharing with my co-founder.",
+    preview: "let's run it then, here's my cal:",
     channel: "x",
     org: "X · Fable & Co",
+    meta: "Fable & Co · via X",
+    messages: [
+      { from: "them", text: "thanks for the breakdown, sharing with my co-founder" },
+      { from: "us", text: "love that, take your time" },
+      { from: "us", text: "if it's easier once you've both had a look, happy to hop on a quick call with you both. no pressure" },
+      { from: "them", text: "we'd be keen" },
+      { from: "us", text: "let's run it then, here's my cal:" },
+    ],
+    event: "Call booked",
   },
 ];
 
@@ -498,41 +541,39 @@ export const exampleIncoming: ExamplePerson[] = [
     name: "Noah Fischer",
     initials: "NF",
     color: "#0891b2",
-    time: "now",
-    preview: "Open to a call. What does onboarding look like?",
+    time: "6h",
+    preview: "here's my cal, grab whatever works",
     channel: "li",
     org: "LinkedIn · Palisade Capital",
+    meta: "Palisade Capital · via LinkedIn",
+    messages: [
+      { from: "them", text: "open to a call. what does onboarding look like?" },
+      { from: "us", text: "hey hey, pretty light on your side tbh. you give us the stories and approve the direction, our team runs the rest" },
+      { from: "us", text: "happy to walk you through it properly on a quick call" },
+      { from: "them", text: "sounds good" },
+      { from: "us", text: "here's my cal, grab whatever works" },
+    ],
+    event: "Call booked",
   },
   {
     id: "grace",
     name: "Grace Liu",
     initials: "GL",
     color: "#7c3aed",
-    time: "now",
-    preview: "This is timely. Can you share times?",
+    time: "8h",
+    preview: "lmk once you've picked a time and I'll confirm on my end",
     channel: "x",
     org: "X · Meridian Labs",
+    meta: "Meridian Labs · via X",
+    messages: [
+      { from: "them", text: "this is timely. can you share times?" },
+      { from: "us", text: "for sure" },
+      { from: "us", text: "here's my cal, grab whatever works" },
+      { from: "us", text: "lmk once you've picked a time and I'll confirm on my end" },
+    ],
+    event: "Call booked",
   },
 ];
-
-export const exampleThread = {
-  name: "Sofia Marin",
-  initials: "SM",
-  color: "#6a5acd",
-  meta: "Founder, Northwind Labs · via LinkedIn",
-  messages: [
-    {
-      from: "them" as const,
-      text: "Loved your post about running sales without a sales team. That's exactly where we are.",
-    },
-    {
-      from: "us" as const,
-      text: "Thanks Sofia. Most founders we work with hit that wall around the first hire. Want to compare notes on a short call?",
-    },
-    { from: "them" as const, text: "Makes sense. Thursday works, send a link?" },
-  ],
-  event: "Call booked · Thu 14:00 CET · added to your calendar",
-};
 
 export const exampleBoard = {
   columns: [
