@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BookLink } from "@/components/book-link";
 import {
   presaleMeta,
   presaleNav,
@@ -40,11 +39,6 @@ export default function PresalePage() {
             <span className="line promise">{presaleHero.titleRest}</span>
           </h1>
           <p className="sub">{presaleHero.sub}</p>
-          <div className="ctas">
-            <BookLink className="btn pri lg">
-              {presaleHero.primary} <span className="k">B</span>
-            </BookLink>
-          </div>
           <div className="micro">{presaleHero.micro}</div>
           <FlowStrip />
         </section>
@@ -78,7 +72,18 @@ export default function PresalePage() {
                   )}
                   <div>
                     <b>{c.name}</b>
-                    <small>{c.company}</small>
+                    <small className="ps-co">
+                      {c.logo ? (
+                        <Image
+                          src={c.logo.src}
+                          alt={c.logo.alt}
+                          width={c.logo.wide ? 120 : 32}
+                          height={32}
+                          className={c.logo.wide ? "wide" : "sq"}
+                        />
+                      ) : null}
+                      {c.company}
+                    </small>
                   </div>
                 </div>
                 <p className="ps-result">{c.result}</p>
@@ -315,9 +320,6 @@ export default function PresalePage() {
                   </div>
                 ))}
               </div>
-              <BookLink className="btn pri lg ps-deliver-cta">
-                {delivered.cta} <span className="k">B</span>
-              </BookLink>
             </div>
             <figure className="ps-visual" aria-hidden="true">
               <DeliveryVisual />
@@ -389,13 +391,60 @@ export default function PresalePage() {
                 </li>
               ))}
             </ol>
-            <BookLink className="btn pri lg">
-              {nextSteps.cta} <span className="k">B</span>
-            </BookLink>
           </div>
         </section>
       </div>
     </main>
+  );
+}
+
+const toolLogos: Record<(typeof toolStack)[number], { src: string; className: string }> = {
+  Traxy: { src: "/logos/traxy.svg", className: "edge" },
+  Kondo: { src: "/logos/kondo.svg", className: "edge contain" },
+  LinkNinja: { src: "/logos/linkninja.svg", className: "" },
+  Blitz: { src: "/logos/blitz.png", className: "" },
+  Treg: { src: "/logos/treg.svg", className: "" },
+  Apify: { src: "/logos/apify.svg", className: "tile contain" },
+};
+
+function ToolPills() {
+  return (
+    <ul className="ps-tools">
+      {toolStack.map((name) => (
+        <li key={name}>
+          <Image src={toolLogos[name].src} alt="" width={22} height={22} className={toolLogos[name].className} />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const channelMarks = [
+  { name: "Slack", color: "#4A154B", src: "/logos/slack.svg" },
+  { name: "WhatsApp", color: "#25D366", src: "/logos/whatsapp.svg" },
+  { name: "LinkedIn", color: "#0A66C2", src: "/logos/linkedin.svg" },
+] as const;
+
+function ChannelMarks() {
+  return (
+    <div className="ps-channels">
+      {channelMarks.map((mark) => (
+        <span key={mark.name} className="ps-channel">
+          <span className="ps-si-tile">
+            <span
+              className="ps-si"
+              style={{
+                backgroundColor: mark.color,
+                WebkitMaskImage: `url(${mark.src})`,
+                maskImage: `url(${mark.src})`,
+              }}
+            />
+          </span>
+          {mark.name}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -426,11 +475,7 @@ function SetupVisual() {
       </ol>
       <div className="pv-stack">
         <div className="pv-stack-h mono">Paid for by us</div>
-        <div className="pv-chips pv-chips-2">
-          {toolStack.map((tool) => (
-            <span key={tool}>{tool}</span>
-          ))}
-        </div>
+        <ToolPills />
       </div>
     </div>
   );
@@ -506,11 +551,7 @@ function StackVisual() {
             </div>
           ))}
         </div>
-        <div className="pv-chips pv-chips-2">
-          {toolStack.map((tool) => (
-            <span key={tool}>{tool}</span>
-          ))}
-        </div>
+        <ToolPills />
         <p className="pv-sub">We cover the tool costs</p>
       </div>
       <div className="pv-skip-wrap">
@@ -576,6 +617,7 @@ function DeliveryVisual() {
   return (
     <div className="pv">
       <div className="pv-cap mono">A day in your channel</div>
+      <ChannelMarks />
       <div className="pv-chat">
         {delivered.chat.map((msg) => (
           <div key={msg.time} className={"pv-bubble " + msg.who}>
@@ -593,7 +635,6 @@ function DeliveryVisual() {
           <b>17:35 · End-of-day report</b>
           <span>On KPI. Sent, replies, conversations, calls booked.</span>
         </div>
-        <div className="pv-node lime">Book a call with your account manager</div>
       </div>
       <div className="pv-launch">
         <b>Launch support</b>

@@ -29,7 +29,6 @@ export const presaleHero = {
   title: "Your LinkedIn pipeline,",
   titleRest: "built and run for you.",
   sub: "We write and publish your content, reach the buyers already showing intent, and book qualified calls on your calendar. Our in-house team does the work. You take the calls.",
-  primary: "Book a call",
   micro: "For founders, GTM leads and fractional execs. About a 4 minute read.",
   flow: ["Content", "Outreach", "Call booked"],
 } as const;
@@ -37,6 +36,8 @@ export const presaleHero = {
 export type CaseLink = { label: string; href: string };
 
 export type CaseShot = { src: string; width: number; height: number; alt: string };
+
+export type CaseLogo = { src: string; alt: string; wide?: boolean };
 
 export type CaseStudy = {
   name: string;
@@ -46,6 +47,7 @@ export type CaseStudy = {
   photo: string;
   initials: string;
   shot?: CaseShot;
+  logo?: CaseLogo;
   links: CaseLink[];
 };
 
@@ -64,6 +66,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "$27K in direct revenue generated through our automated sales processes.",
       photo: "/images/clients/senja/sol-hyde.webp",
       initials: "SH",
+      logo: { src: "/logos/free-thinkers-club.jpg", alt: "The Free Thinkers Club", wide: true },
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/db38cd1a-56a4-4bdd-a2f7-0dea4db14008" },
         { label: "Case study", href: "https://www.youtube.com/watch?v=SM99roEBK2Q&t=62s" },
@@ -96,6 +99,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "From $0 to $11K in cash collected on a completely new offer.",
       photo: "/images/clients/senja/josh-kuhnell.webp",
       initials: "JK",
+      logo: { src: "/logos/omni-haus.png", alt: "Omni Haus" },
       shot: {
         src: "/images/clients/proof/josh-stripe.jpg",
         width: 909,
@@ -115,6 +119,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "$80K in deal value booked in less than 2 days.",
       photo: "/images/clients/benny-delemos.webp",
       initials: "BD",
+      logo: { src: "/logos/optins.png", alt: "Optins" },
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/1831aebb-9937-4b1a-ac2c-a025f6bad305" },
         { label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDDKMltRCz/" },
@@ -128,6 +133,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "Over $32.5K in revenue closed from the offer we helped him create.",
       photo: "/images/clients/senja/jared-gisin.webp",
       initials: "JG",
+      logo: { src: "/logos/aurum-alpha.png", alt: "Aurum Alpha" },
       shot: {
         src: "/images/clients/proof/jared-5k.jpg",
         width: 956,
@@ -408,7 +414,6 @@ export const delivered = {
     { who: "you", time: "22:40", text: "Can we push the Friday post?", tag: "Open any time" },
     { who: "us", time: "09:12", text: "Done. New slot is Monday 9:00.", tag: "Replied in working hours" },
   ],
-  cta: "Book a call with your account manager",
 };
 
 export const proof = {
@@ -518,5 +523,4 @@ export const nextSteps = {
     "Be ready to talk through your ICP, where pipeline comes from today, your monthly booked-call target, what you've tried, and your average deal size.",
     "On the call, we decide if it's a fit and agree a start date.",
   ],
-  cta: "Book a call",
 } as const;
