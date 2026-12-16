@@ -38,8 +38,6 @@ export const presaleHero = {
 
 export type CaseLink = { label: string; href: string };
 
-export type CaseShot = { src: string; width: number; height: number; alt: string };
-
 export type CaseLogo = { src: string; alt: string; wide?: boolean };
 
 export type CaseStudy = {
@@ -49,7 +47,6 @@ export type CaseStudy = {
   result: string;
   photo: string;
   initials: string;
-  shot?: CaseShot;
   logo?: CaseLogo;
   profile?: string;
   size?: "feat" | "med";
@@ -133,12 +130,6 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       size: "feat",
       logo: { src: "/logos/aurum-alpha.png", alt: "Aurum Alpha" },
       profile: "https://www.linkedin.com/in/jaredgisin",
-      shot: {
-        src: "/images/clients/proof/jared-27500.webp",
-        width: 600,
-        height: 302,
-        alt: "Message from Jared about selling a $27,500 offer to a customer from July",
-      },
       links: [
         { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/fd07306c-2077-4c6b-847b-d4c26ad94085" },
         { label: "Profile", href: "https://www.linkedin.com/in/jaredgisin" },

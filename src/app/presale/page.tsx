@@ -94,15 +94,6 @@ export default function PresalePage() {
                 </div>
                 <p className="ps-result">{c.result}</p>
                 <p className="ps-about">{c.about}</p>
-                {c.shot ? (
-                  <Image
-                    src={c.shot.src}
-                    alt={c.shot.alt}
-                    width={c.shot.width}
-                    height={c.shot.height}
-                    className="ps-shot"
-                  />
-                ) : null}
                 {c.links.length > 0 ? (
                   <div className="ps-links">
                     {c.links.map((link) => (

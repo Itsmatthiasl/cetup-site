@@ -200,19 +200,6 @@
   margin-bottom: 12px;
 }
 .ps-about { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--tx2); }
-.ps-shot {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 720px;
-  object-fit: contain;
-  object-position: center top;
-  border-radius: 12px;
-  border: 1px solid var(--line2);
-  background: var(--bg2);
-}
-[data-theme="light"] .ps-shot { background: #ececeb; }
 .ps-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .ps-links a {
   font-size: 13px;
