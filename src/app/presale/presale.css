@@ -74,8 +74,10 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  min-height: min-content;
   overflow: visible;
 }
+.ps-tile > * { flex: 0 0 auto; }
 .ps-tile .ps-about { font-size: 13.5px; }
 .ps-tile .ps-result { font-size: 18px; }
 .ps-shot-link { display: block; border-radius: 12px; min-height: 0; }
@@ -88,13 +90,17 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 132px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 200px;
+  min-height: 0;
+  flex: 0 0 auto;
   border-radius: 12px;
   overflow: hidden;
   color: #f4f4f2;
   font-weight: 600;
   background: #161617;
-  flex: 1 1 auto;
 }
 .ps-play-img {
   position: absolute;
@@ -112,7 +118,9 @@
 }
 .ps-play-btn, .ps-play-label { position: relative; z-index: 1; }
 .ps-play.compact {
-  flex: none;
+  flex: 0 0 auto;
+  aspect-ratio: auto;
+  width: 100%;
   min-height: 0;
   height: auto;
   justify-content: flex-start;
@@ -176,7 +184,6 @@
     background: #121214;
     flex: none;
   }
-  .tile-jared .ps-links { margin-top: 0; }
   .tile-jared .ps-shot, .tile-josh .ps-shot {
     width: 100%;
     height: auto;
@@ -354,6 +361,7 @@
   background: var(--bg2);
 }
 .ps-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.ps-tile .ps-links { margin-top: 0; }
 .ps-links a {
   font-size: 13px;
   font-weight: 600;
