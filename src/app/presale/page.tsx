@@ -3,15 +3,22 @@ import Image from "next/image";
 import { BookLink } from "@/components/book-link";
 import {
   presaleMeta,
+  presaleNav,
   presaleHero,
   caseStudies,
   presaleIntro,
   howWeHelp,
+  setupPhase,
+  contentPhase,
+  toolStack,
+  outreach,
+  runningPhase,
   yourPart,
+  delivered,
   proof,
   presalePricing,
+  questions,
   nextSteps,
-  type PhaseVisual,
 } from "@/config/presale";
 import "./presale.css";
 
@@ -39,14 +46,24 @@ export default function PresalePage() {
             </BookLink>
           </div>
           <div className="micro">{presaleHero.micro}</div>
+          <FlowStrip />
         </section>
 
-        <section className="ps-sec" aria-labelledby="ps-cases">
+        <nav className="ps-nav" aria-label="On this page">
+          {presaleNav.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <section className="ps-sec" id="results" aria-labelledby="ps-cases">
           <div className="sh">
             <span className="lab">{caseStudies.kicker}</span>
             <h2 id="ps-cases">
               {caseStudies.title} <span className="g">{caseStudies.titleRest}</span>
             </h2>
+            <p className="ps-lead">{caseStudies.intro}</p>
           </div>
           <div className="ps-cases">
             {caseStudies.items.map((c) => (
@@ -66,12 +83,29 @@ export default function PresalePage() {
                 </div>
                 <p className="ps-result">{c.result}</p>
                 <p className="ps-about">{c.about}</p>
+                {c.shot ? (
+                  <Image
+                    src={c.shot.src}
+                    alt={c.shot.alt}
+                    width={c.shot.width}
+                    height={c.shot.height}
+                    className="ps-shot"
+                  />
+                ) : null}
+                <div className="ps-links">
+                  {c.links.map((link) => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
+          <p className="ps-note">{caseStudies.close}</p>
         </section>
 
-        <section className="ps-sec ps-intro" aria-labelledby="ps-who">
+        <section className="ps-sec ps-intro" id="who" aria-labelledby="ps-who">
           <div className="sh">
             <span className="lab">{presaleIntro.kicker}</span>
             <h2 id="ps-who">
@@ -81,7 +115,7 @@ export default function PresalePage() {
           </div>
         </section>
 
-        <section className="ps-sec" aria-labelledby="ps-how">
+        <section className="ps-sec" id="how" aria-labelledby="ps-how">
           <div className="sh">
             <span className="lab">{howWeHelp.kicker}</span>
             <h2 id="ps-how">
@@ -89,24 +123,134 @@ export default function PresalePage() {
             </h2>
           </div>
           <ol className="ps-timeline" aria-label="Phases">
-            {howWeHelp.phases.map((p, i) => (
-              <li key={p.id}>
-                <a href={"#" + p.id}>
-                  <span className="ps-dot">{i + 1}</span>
-                  <span className="mono">{p.step}</span>
-                  <b>{p.title}</b>
-                  <small>{p.short}</small>
-                </a>
-              </li>
-            ))}
+            <li>
+              <a href="#setup">
+                <span className="ps-dot">1</span>
+                <span className="mono">{setupPhase.step}</span>
+                <b>{setupPhase.title}</b>
+                <small>{setupPhase.short}</small>
+              </a>
+            </li>
+            <li>
+              <a href="#founder-content">
+                <span className="ps-dot">2</span>
+                <span className="mono">{contentPhase.step}</span>
+                <b>{contentPhase.title}</b>
+                <small>{contentPhase.short}</small>
+              </a>
+            </li>
+            <li>
+              <a href="#outreach">
+                <span className="ps-dot">3</span>
+                <span className="mono">{outreach.step}</span>
+                <b>{outreach.title}</b>
+                <small>{outreach.short}</small>
+              </a>
+            </li>
+            <li>
+              <a href="#running">
+                <span className="ps-dot">4</span>
+                <span className="mono">{runningPhase.step}</span>
+                <b>{runningPhase.title}</b>
+                <small>{runningPhase.short}</small>
+              </a>
+            </li>
           </ol>
-          {howWeHelp.phases.map((p, i) => (
-            <div key={p.id} id={p.id} className={"ps-phase" + (i % 2 ? " flip" : "")}>
+
+          <div id="setup" className="ps-phase">
+            <div className="ps-phase-copy">
+              <span className="mono">{setupPhase.step}</span>
+              <h3>{setupPhase.title}</h3>
+              <div className="ps-items">
+                {setupPhase.items.map((d) => (
+                  <div key={d.title} className="ps-item">
+                    <h4>{d.title}</h4>
+                    <p>{d.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className="ps-visual" aria-hidden="true">
+              <SetupVisual />
+            </figure>
+          </div>
+
+          <div id="founder-content" className="ps-phase flip">
+            <div className="ps-phase-copy">
+              <span className="mono">{contentPhase.step}</span>
+              <h3>{contentPhase.titleRest}</h3>
+              <p className="ps-lead ps-lead-tight">{contentPhase.lead}</p>
+              <div className="ps-gap">
+                <span className="mono">{contentPhase.gap.kicker}</span>
+                <p>{contentPhase.gap.body}</p>
+                {contentPhase.gap.kinds.map((kind) => (
+                  <div key={kind.key} className={"ps-gap-row " + kind.key.toLowerCase()}>
+                    <b>{kind.key}</b>
+                    <div>
+                      <strong>{kind.name}</strong>
+                      <span>{kind.body}</span>
+                    </div>
+                  </div>
+                ))}
+                <p className="ps-gap-close">{contentPhase.gap.close}</p>
+              </div>
+              <div className="ps-items">
+                {contentPhase.items.map((d) => (
+                  <div key={d.title} className="ps-item">
+                    <h4>{d.title}</h4>
+                    <p>{d.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className="ps-visual" aria-hidden="true">
+              <GapVisual />
+            </figure>
+          </div>
+
+          <div id="outreach" className="ps-outreach">
+            <div className="sh ps-sh-tight">
+              <span className="mono">{outreach.step}</span>
+              <h3>
+                {outreach.titleRest} <span className="g">{outreach.short}.</span>
+              </h3>
+            </div>
+
+            <div className="ps-phase">
               <div className="ps-phase-copy">
-                <span className="mono">{p.step}</span>
-                <h3>{p.title}</h3>
+                <h3>{outreach.noHire.title}</h3>
+                <p className="ps-lead ps-lead-tight">{outreach.noHire.body}</p>
+              </div>
+              <figure className="ps-visual" aria-hidden="true">
+                <NoHireVisual />
+              </figure>
+            </div>
+
+            <div className="ps-phase flip">
+              <div className="ps-phase-copy">
+                <h3>{outreach.stack.title}</h3>
+                <p className="ps-lead ps-lead-tight">{outreach.stack.body}</p>
+                <p className="ps-lead ps-lead-tight">{outreach.stack.note}</p>
+              </div>
+              <figure className="ps-visual" aria-hidden="true">
+                <StackVisual />
+              </figure>
+            </div>
+
+            <div className="ps-phase">
+              <div className="ps-phase-copy">
+                <h3>{outreach.intent.title}</h3>
+                <p className="ps-lead ps-lead-tight">{outreach.intent.body}</p>
+                <ul className="ps-intent-list">
+                  {outreach.intent.inputs.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <p className="ps-stat">{outreach.intent.stat}</p>
+                <p className="ps-stat-note">{outreach.intent.statNote}</p>
+                <p className="ps-lead ps-lead-tight">{outreach.intent.close}</p>
                 <div className="ps-items">
-                  {p.items.map((d) => (
+                  {outreach.intent.items.map((d) => (
                     <div key={d.title} className="ps-item">
                       <h4>{d.title}</h4>
                       <p>{d.body}</p>
@@ -115,13 +259,31 @@ export default function PresalePage() {
                 </div>
               </div>
               <figure className="ps-visual" aria-hidden="true">
-                <Visual kind={p.visual} />
+                <IntentVisual />
               </figure>
             </div>
-          ))}
+          </div>
+
+          <div id="running" className="ps-phase flip">
+            <div className="ps-phase-copy">
+              <span className="mono">{runningPhase.step}</span>
+              <h3>{runningPhase.titleRest}</h3>
+              <div className="ps-items">
+                {runningPhase.items.map((d) => (
+                  <div key={d.title} className="ps-item">
+                    <h4>{d.title}</h4>
+                    <p>{d.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className="ps-visual" aria-hidden="true">
+              <ReportVisual />
+            </figure>
+          </div>
         </section>
 
-        <section className="ps-sec" aria-labelledby="ps-you">
+        <section className="ps-sec" id="you" aria-labelledby="ps-you">
           <div className="sh">
             <span className="lab">{yourPart.kicker}</span>
             <h2 id="ps-you">
@@ -138,7 +300,32 @@ export default function PresalePage() {
           </div>
         </section>
 
-        <section className="ps-sec" aria-labelledby="ps-proof">
+        <section className="ps-sec" id="delivered" aria-labelledby="ps-delivered">
+          <div className="ps-phase">
+            <div className="ps-phase-copy">
+              <span className="lab">{delivered.kicker}</span>
+              <h2 id="ps-delivered">
+                {delivered.title} <span className="g">{delivered.titleRest}</span>
+              </h2>
+              <div className="ps-items">
+                {delivered.items.map((d) => (
+                  <div key={d.title} className="ps-item">
+                    <h4>{d.title}</h4>
+                    <p>{d.body}</p>
+                  </div>
+                ))}
+              </div>
+              <BookLink className="btn pri lg ps-deliver-cta">
+                {delivered.cta} <span className="k">B</span>
+              </BookLink>
+            </div>
+            <figure className="ps-visual" aria-hidden="true">
+              <DeliveryVisual />
+            </figure>
+          </div>
+        </section>
+
+        <section className="ps-sec" id="proof" aria-labelledby="ps-proof">
           <div className="sh">
             <span className="lab">{proof.kicker}</span>
             <h2 id="ps-proof">{proof.title}</h2>
@@ -153,7 +340,7 @@ export default function PresalePage() {
           </div>
         </section>
 
-        <section className="ps-sec" aria-labelledby="ps-pricing">
+        <section className="ps-sec" id="pricing" aria-labelledby="ps-pricing">
           <div className="sh">
             <span className="lab">{presalePricing.kicker}</span>
             <h2 id="ps-pricing">
@@ -175,13 +362,28 @@ export default function PresalePage() {
           <p className="ps-note">{presalePricing.note}</p>
         </section>
 
-        <section className="ps-sec ps-next" aria-labelledby="ps-nextt">
+        <section className="ps-sec" id="questions" aria-labelledby="ps-questions">
+          <div className="sh">
+            <span className="lab">{questions.kicker}</span>
+            <h2 id="ps-questions">{questions.title}</h2>
+          </div>
+          <div className="ps-faq">
+            {questions.items.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="ps-sec ps-next" id="next" aria-labelledby="ps-nextt">
           <div className="sh">
             <span className="lab">{nextSteps.kicker}</span>
             <h2 id="ps-nextt">{nextSteps.title}</h2>
             <ol className="ps-steps">
               {nextSteps.items.map((s, i) => (
-                <li key={i}>
+                <li key={s}>
                   <span className="ps-dot">{i + 1}</span>
                   <p>{s}</p>
                 </li>
@@ -197,124 +399,206 @@ export default function PresalePage() {
   );
 }
 
-function Visual({ kind }: { kind: PhaseVisual }) {
-  if (kind === "signals") return <SignalsVisual />;
-  if (kind === "content") return <ContentVisual />;
-  if (kind === "outbound") return <OutboundVisual />;
-  return <ReportVisual />;
-}
-
-function Arrow() {
+function FlowStrip() {
   return (
-    <svg className="ps-arrow" width="16" height="28" viewBox="0 0 16 28" fill="none">
-      <path d="M8 1v24M2 19l6 7 6-7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div className="ps-flow">
+      {presaleHero.flow.map((label, i) => (
+        <span key={label} className={i === presaleHero.flow.length - 1 ? "lime" : ""}>
+          {i > 0 ? <i className="ps-flow-line" /> : null}
+          {label}
+        </span>
+      ))}
+    </div>
   );
 }
 
-function SignalsVisual() {
+function SetupVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">Lead sourcing</div>
-      <div className="pv-chips">
-        <span>Engaged with relevant posts</span>
-        <span>Viewed your profile</span>
-        <span>Funding, launches, hiring</span>
-      </div>
-      <svg className="pv-merge" viewBox="0 0 300 40" preserveAspectRatio="none" fill="none">
-        <path d="M50 0 C50 24 150 16 150 40 M150 0 V40 M250 0 C250 24 150 16 150 40" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-      <div className="pv-node">Matched to your ICP</div>
-      <Arrow />
-      <div className="pv-list">
-        <div className="pv-list-h mono">Lead list</div>
-        {[0.9, 0.75, 0.84, 0.66].map((w, i) => (
-          <div key={i} className="pv-row">
-            <span className="pv-av" />
-            <span className="pv-bar" style={{ width: w * 100 + "%" }} />
-          </div>
+      <div className="pv-cap mono">Built around your needs</div>
+      <ol className="pv-rows">
+        {setupPhase.rows.map((row, i) => (
+          <li key={row} style={{ animationDelay: i * 0.35 + "s" }}>
+            <span className="pv-tick" />
+            {row}
+          </li>
         ))}
+      </ol>
+      <div className="pv-stack">
+        <div className="pv-stack-h mono">Paid for by us</div>
+        <div className="pv-chips pv-chips-2">
+          {toolStack.map((tool) => (
+            <span key={tool}>{tool}</span>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-function ContentVisual() {
+function GapVisual() {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
   return (
     <div className="pv">
-      <div className="pv-cap mono">Content to conversation</div>
-      <div className="pv-node">Interview, 45 min every two weeks</div>
-      <Arrow />
+      <div className="pv-cap mono">GAP calendar</div>
       <div className="pv-week">
-        {days.map((d) => (
-          <div key={d}>
-            <span className="mono">{d}</span>
-            <i />
-            <i />
-            <i className="s" />
+        {contentPhase.posts.map((post, i) => (
+          <div key={days[i] + post.title} className={"tag-" + post.tag.toLowerCase()} style={{ animationDelay: i * 0.25 + "s" }}>
+            <span className="mono">{days[i]}</span>
+            <b>{post.tag}</b>
+            <small>{post.title}</small>
           </div>
         ))}
       </div>
-      <div className="pv-sub mono">5 posts a week, in your voice</div>
-      <Arrow />
-      <div className="pv-node">Engagement on your posts</div>
-      <Arrow />
-      <div className="pv-node lime">Outreach by your GTM lead</div>
+      <div className="pv-engagers">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="pv-node">People who engaged</div>
+      <div className="pv-sub mono">Next: outreach list</div>
     </div>
   );
 }
 
-function OutboundVisual() {
-  const steps = [
-    ["Connection request", 100],
-    ["Opener", 86],
-    ["Reply", 66],
-    ["Qualified", 48],
-    ["Booked call", 32],
-  ] as const;
+function NoHireVisual() {
+  return (
+    <div className="pv pv-duo">
+      <div className="pv-panel dim">
+        <div className="pv-cap mono">Hire it yourself</div>
+        <div className="pv-node">You</div>
+        <div className="pv-fan">
+          {outreach.noHire.yours.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+        </div>
+        <p className="pv-sub">{outreach.noHire.burden.join(" · ")}</p>
+      </div>
+      <div className="pv-panel on">
+        <div className="pv-cap mono">With Cetup</div>
+        <div className="pv-node">You</div>
+        <span className="pv-stem" />
+        <div className="pv-node lime">Your account manager</div>
+        <div className="pv-umbrella">
+          <b>Run by Cetup</b>
+          {outreach.noHire.carried.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StackVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">Outbound and booking</div>
-      <div className="pv-funnel">
-        {steps.map(([label, w], i) => (
-          <div key={label} className={"pv-step" + (i === steps.length - 1 ? " lime" : "")} style={{ width: w + "%" }}>
-            {label}
-          </div>
+      <div className="pv-cap mono">All carried by Cetup</div>
+      <div className="pv-org">
+        <div className="pv-node lime">Cetup</div>
+        <span className="pv-stem" />
+        <div className="pv-org-grid">
+          {outreach.stack.nodes.map((node) => (
+            <div key={node.title}>
+              <b>{node.title}</b>
+              <small>{node.detail}</small>
+            </div>
+          ))}
+        </div>
+        <div className="pv-chips pv-chips-2">
+          {toolStack.map((tool) => (
+            <span key={tool}>{tool}</span>
+          ))}
+        </div>
+        <p className="pv-sub">We cover the tool costs</p>
+      </div>
+      <div className="pv-skip-wrap">
+        <div className="pv-stack-h mono">What you skip</div>
+        <ul className="pv-skip">
+          {outreach.stack.skip.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function IntentVisual() {
+  return (
+    <div className="pv">
+      <div className="pv-cap mono">Intent, not lists</div>
+      <div className="pv-not">Bought list</div>
+      <div className="pv-chips">
+        {outreach.intent.inputs.map((line) => (
+          <span key={line}>{line}</span>
         ))}
       </div>
-      <div className="pv-sub mono">Run by your GTM lead</div>
+      <svg className="pv-merge" viewBox="0 0 300 36" preserveAspectRatio="none" fill="none">
+        <path d="M70 0 C70 22 150 14 150 36 M230 0 C230 22 150 14 150 36" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+      <div className="pv-node">Scraped in real time</div>
+      <div className="pv-sample">{outreach.intent.sample}</div>
+      <div className="pv-node">Personalised campaign</div>
+      <div className="pv-node">Reply</div>
+      <div className="pv-node lime">Call booked</div>
+      <div className="pv-sub mono">{outreach.intent.stat}</div>
     </div>
   );
 }
 
 function ReportVisual() {
-  const rows = [
-    ["Conversations", 0.82],
-    ["Replies", 0.56],
-    ["Calls booked", 0.3],
-  ] as const;
   return (
     <div className="pv">
-      <div className="pv-cap mono">Weekly report</div>
+      <div className="pv-cap mono">End-of-day report</div>
       <div className="pv-report">
         <div className="pv-report-h">
-          <b>This week</b>
-          <span className="mono">Example layout</span>
+          <b>Today</b>
+          <span className="mono">Example data</span>
         </div>
-        {rows.map(([label, w], i) => (
-          <div key={label} className="pv-rrow">
-            <span>{label}</span>
+        {runningPhase.rows.map((row, i) => (
+          <div key={row.label} className="pv-rrow">
+            <span>{row.label}</span>
             <span className="pv-track">
-              <span className={"pv-fill" + (i === 2 ? " lime" : "")} style={{ width: w * 100 + "%" }} />
+              <span className={"pv-fill" + (i === runningPhase.rows.length - 1 ? " lime" : "")} style={{ width: row.width * 100 + "%" }} />
+              <i className="pv-target" />
             </span>
+            <em>On KPI</em>
           </div>
         ))}
-        <div className="pv-spark">
-          {[3, 5, 4, 6, 5, 7, 8].map((h, i) => (
-            <i key={i} style={{ height: h * 7 + "px" }} />
-          ))}
+      </div>
+    </div>
+  );
+}
+
+function DeliveryVisual() {
+  return (
+    <div className="pv">
+      <div className="pv-cap mono">A day in your channel</div>
+      <div className="pv-chat">
+        {delivered.chat.map((msg) => (
+          <div key={msg.time} className={"pv-bubble " + msg.who}>
+            <p>{msg.text}</p>
+            <small>
+              {msg.time} · {msg.tag}
+            </small>
+          </div>
+        ))}
+        <div className="pv-cardlet">
+          <b>17:30 · End-of-day update</b>
+          <span>Post moved. Two replies waiting. One call booked. Next: follow the warm thread.</span>
         </div>
+        <div className="pv-cardlet">
+          <b>17:35 · End-of-day report</b>
+          <span>On KPI. Sent, replies, conversations, calls booked.</span>
+        </div>
+        <div className="pv-node lime">Book a call with your account manager</div>
+      </div>
+      <div className="pv-launch">
+        <b>Launch support</b>
+        <span>A feature, a campaign, or a push at a YC batch. We run a custom campaign around it.</span>
+        <i />
       </div>
     </div>
   );

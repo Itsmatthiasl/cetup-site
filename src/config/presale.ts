@@ -2,24 +2,41 @@
  * Pre-sale page (/presale). Unlisted and noindex.
  * Sent to leads before their call. All copy lives here.
  *
- * Case studies are the ones from the original Cetup offer doc (Gamma).
- * Published figures only. No MRR claims. Do not add Daniel Farrell or
- * Antimatter figures without Daniel's approval.
+ * Result lines are the approved figures already on the page.
+ * Do not swap in a rewritten figure. No MRR. No Daniel Farrell
+ * or Antimatter. No "one million" client-results claim.
+ * Links are only ones confirmed opened or returned by the Senja API.
+ * Search-only profiles and unconfirmed Instagram handles stay off.
  */
 
 export const presaleMeta = {
-  title: "How Cetup builds your LinkedIn pipeline",
+  title: "Your LinkedIn pipeline, built and run for you",
   description: "What we do, what you get, and what we need from you, before our call.",
 } as const;
 
+export const presaleNav = [
+  { href: "#results", label: "Results" },
+  { href: "#how", label: "How we help" },
+  { href: "#outreach", label: "Outreach" },
+  { href: "#founder-content", label: "Content" },
+  { href: "#delivered", label: "How it is delivered" },
+  { href: "#pricing", label: "Price" },
+  { href: "#questions", label: "Questions" },
+] as const;
+
 export const presaleHero = {
   pill: "Read before our call",
-  title: "How Cetup builds your",
-  titleRest: "LinkedIn pipeline.",
-  sub: "Cetup builds LinkedIn brand authority and pipeline for founders. We write and publish your content, find the right buyers, and run outreach that books qualified calls. Our in-house team does the work. You take the calls.",
+  title: "Your LinkedIn pipeline,",
+  titleRest: "built and run for you.",
+  sub: "We write and publish your content, reach the buyers already showing intent, and book qualified calls on your calendar. Our in-house team does the work. You take the calls.",
   primary: "Book a call",
-  micro: "For founders, GTM leads and fractional execs",
+  micro: "For founders, GTM leads and fractional execs. About a 4 minute read.",
+  flow: ["Content", "Outreach", "Call booked"],
 } as const;
+
+export type CaseLink = { label: string; href: string };
+
+export type CaseShot = { src: string; width: number; height: number; alt: string };
 
 export type CaseStudy = {
   name: string;
@@ -28,12 +45,16 @@ export type CaseStudy = {
   result: string;
   photo: string;
   initials: string;
+  shot?: CaseShot;
+  links: CaseLink[];
 };
 
-export const caseStudies: { kicker: string; title: string; titleRest: string; items: CaseStudy[] } = {
+export const caseStudies: { kicker: string; title: string; titleRest: string; intro: string; close: string; items: CaseStudy[] } = {
   kicker: "Case studies",
   title: "Results from our clients.",
   titleRest: "In their own businesses.",
+  intro: "Click through. Each card links to a video, a screenshot, or the client's own page where we have one.",
+  close: "Results vary. These are published client results.",
   items: [
     {
       name: "Sol Hyde",
@@ -43,6 +64,11 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "$27K in direct revenue generated through our automated sales processes.",
       photo: "/images/clients/senja/sol-hyde.webp",
       initials: "SH",
+      links: [
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/db38cd1a-56a4-4bdd-a2f7-0dea4db14008" },
+        { label: "Case study", href: "https://www.youtube.com/watch?v=SM99roEBK2Q&t=62s" },
+        { label: "Profile", href: "https://www.instagram.com/sol.hyde/" },
+      ],
     },
     {
       name: "Jacob Klug",
@@ -52,6 +78,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "$56K generated in 2 weeks for their cohort offer.",
       photo: "/images/clients/jacob-klug.webp",
       initials: "JK",
+      links: [{ label: "Case study", href: "https://www.youtube.com/watch?v=ytaUBnrqwOY" }],
     },
     {
       name: "Farhoon Asim",
@@ -60,6 +87,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "Over $40K in sales in our first month working together.",
       photo: "/images/clients/farhoon-asim.webp",
       initials: "FA",
+      links: [{ label: "Watch", href: "https://senja.io/p/instagram-q44/t/6c1457cc-73d0-4880-888d-0717f6982166" }],
     },
     {
       name: "Josh Kuhnell",
@@ -68,6 +96,17 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "From $0 to $11K in cash collected on a completely new offer.",
       photo: "/images/clients/senja/josh-kuhnell.webp",
       initials: "JK",
+      shot: {
+        src: "/images/clients/proof/josh-stripe.jpg",
+        width: 909,
+        height: 1144,
+        alt: "Stripe overview for Josh Kuhnell, $11,038 succeeded in the last four weeks",
+      },
+      links: [
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/cb76d626-e5da-4d4a-b18d-cdaa94418436" },
+        { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/8b4efc7b-9bd3-452c-beab-6882b3cc6398" },
+        { label: "Profile", href: "https://www.instagram.com/iamjoshkuhnell/" },
+      ],
     },
     {
       name: "Benny Delemos",
@@ -76,6 +115,10 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "$80K in deal value booked in less than 2 days.",
       photo: "/images/clients/benny-delemos.webp",
       initials: "BD",
+      links: [
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/1831aebb-9937-4b1a-ac2c-a025f6bad305" },
+        { label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDDKMltRCz/" },
+      ],
     },
     {
       name: "Jared Gisin",
@@ -85,6 +128,13 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "Over $32.5K in revenue closed from the offer we helped him create.",
       photo: "/images/clients/senja/jared-gisin.webp",
       initials: "JG",
+      shot: {
+        src: "/images/clients/proof/jared-5k.jpg",
+        width: 956,
+        height: 452,
+        alt: "Message from Jared: cash in hand, he paid me $5k today",
+      },
+      links: [{ label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/fd07306c-2077-4c6b-847b-d4c26ad94085" }],
     },
     {
       name: "Sebastian Tostmann",
@@ -95,6 +145,10 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
         "Scaled to £15,000 and a remote team of 8 with cold outbound and inbound referral systems, hitting up to 20 B2B sales calls booked per week.",
       photo: "",
       initials: "ST",
+      links: [
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/075de0cd-c053-44d7-8bfe-1ec2615365a2" },
+        { label: "Case study", href: "https://www.youtube.com/watch?v=kcVE0Du-m00&t=41s" },
+      ],
     },
     {
       name: "Victoria",
@@ -105,6 +159,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
         "From 0 to 3 sales calls a week to an average of 3 sales calls a day, with her operations built out and an A-player sales rep hired.",
       photo: "",
       initials: "VT",
+      links: [{ label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDCh5TNvXP/" }],
     },
     {
       name: "Cameron",
@@ -113,6 +168,17 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; it
       result: "First £6K sale within three days of joining.",
       photo: "/images/clients/senja/cameron-carnegie-brown.webp",
       initials: "C",
+      shot: {
+        src: "/images/clients/proof/cameron-6k.jpg",
+        width: 1100,
+        height: 409,
+        alt: "Messages from Cameron: first sale on the new offer, a £6k program with a £500 deposit",
+      },
+      links: [
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/cdf5b7c4-7d09-474b-ab94-234ffd095d26" },
+        { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/af2ec392-1585-4c89-a961-970d719c40ac" },
+        { label: "Profile", href: "https://www.instagram.com/camtholomew_the_first/" },
+      ],
     },
   ],
 };
@@ -125,124 +191,172 @@ export const presaleIntro = {
 } as const;
 
 export type Deliverable = { title: string; body: string };
-export type PhaseVisual = "signals" | "content" | "outbound" | "report";
 
-export type Phase = {
-  id: string;
-  step: string;
-  title: string;
-  short: string;
-  visual: PhaseVisual;
-  items: Deliverable[];
+export const setupPhase = {
+  id: "setup",
+  step: "Phase 1",
+  title: "Setup",
+  short: "Plan, tooling, lead lists, positioning",
+  rows: ["Roadmap", "Tool stack", "Lead lists", "Voice and positioning", "Account safety"],
+  items: [
+    {
+      title: "Roadmap and plan",
+      body: "We map your current situation, ICP and booked-call goal, and set out what gets built and in what order.",
+    },
+    {
+      title: "Tool stack",
+      body: "We choose, set up and pay for the tools your campaigns run on. You make no software decisions.",
+    },
+    {
+      title: "Lead sourcing from intent",
+      body: "We build lists from people who engaged with competitor posts, people looking for what you sell, and signals such as funding, launches and hiring.",
+    },
+    {
+      title: "Positioning and voice",
+      body: "We interview you, set your positioning, and rebuild your profile so the writing sounds like you.",
+    },
+    {
+      title: "Account safety",
+      body: "We run outreach inside LinkedIn's limits and agree tooling and access with you at setup.",
+    },
+  ] satisfies Deliverable[],
 };
 
-export const howWeHelp: { kicker: string; title: string; titleRest: string; phases: Phase[] } = {
+export const contentPhase = {
+  id: "content",
+  step: "Phase 2",
+  title: "Founder-led content",
+  titleRest: "Content that makes the outreach land.",
+  short: "5 posts a week in your voice",
+  lead: "Every post is unique to you and written to build your authority, so prospects are bullish when the DM arrives.",
+  gap: {
+    kicker: "The GAP framework",
+    body: "Every client's content runs on it. Three kinds of post, mixed through the week.",
+    kinds: [
+      { key: "G", name: "Growth", body: "Lead magnet posts that put you in front of new buyers." },
+      { key: "A", name: "Authority", body: "Posts that prove your expertise: results, case studies, how you work." },
+      { key: "P", name: "Personal", body: "Storytelling posts that make you relatable." },
+    ],
+    close: "GAP is the framework behind the client results: $860K+ across about 40 clients.",
+  },
+  posts: [
+    { tag: "G", title: "Lead magnet post" },
+    { tag: "A", title: "Client result" },
+    { tag: "P", title: "Why I started" },
+    { tag: "G", title: "Lead magnet post" },
+    { tag: "A", title: "How you work" },
+  ],
+  items: [
+    {
+      title: "Written and published for you",
+      body: "We write and publish 5 posts a week in your voice, from one 45-minute interview every two weeks.",
+    },
+    {
+      title: "You review the first weeks",
+      body: "You review the first one to two weeks and tell us what does not sound like you. After that, we publish for you.",
+    },
+    {
+      title: "Authority, lead magnets, and stories",
+      body: "Authority posts, lead magnet posts, and personal storytelling posts. Not a feed of sales posts.",
+    },
+    {
+      title: "From engagement to conversations",
+      body: "Our team tracks who engages with your posts and uses that as a signal for outreach.",
+    },
+  ] satisfies Deliverable[],
+};
+
+export const toolStack = ["Traxy", "Kondo", "LinkNinja", "Blitz", "Treg", "Apify"] as const;
+
+export const outreach = {
+  id: "outreach",
+  step: "Phase 3",
+  title: "Outreach and booked calls",
+  titleRest: "A GTM lead, hired and run by us.",
+  short: "Your only direct report is your account manager",
+  noHire: {
+    title: "You do not hire a sales rep. You do not manage one.",
+    body: "Your only direct report is your account manager. Hiring, ramp, management, DM review, tracking and tooling sit with us.",
+    yours: ["BDR", "GTM expert", "Tool admin", "DM reviewer", "Reporting"],
+    burden: ["Hiring", "Ramp", "1:1s", "DM review", "Tracking", "Tooling"],
+    carried: ["GTM lead", "DM review", "Tracking", "Tool stack", "Reporting"],
+  },
+  stack: {
+    title: "We carry the whole stack.",
+    body: "We place and manage your GTM lead, and we build the tool stack around what you need. We cover the tool costs.",
+    nodes: [
+      { title: "Account manager", detail: "Your only contact" },
+      { title: "GTM lead", detail: "Placed, ramped and managed by us" },
+      { title: "Tool stack", detail: "Built around your needs" },
+      { title: "Content team", detail: "Writes and publishes" },
+    ],
+    underLead: ["Hiring", "Ramp", "DM review"],
+    skip: ["Hiring", "Ramp-up", "Management", "DM review", "Tracking", "Tooling"],
+    note: "The hiring, the management, the ramp and the tools are our job. You see the pipeline, not the admin.",
+  },
+  intent: {
+    title: "We do not run traditional outbound.",
+    body: "No bought lists. No blasting a job title. We reach people already showing intent, scraped in real time, with a personalised campaign for each signal.",
+    inputs: ["Engaged with a competitor's post", "Looking for a service or tool like yours"],
+    sample: "Saw you commented on a competitor's post about onboarding.",
+    stat: "30 to 50% connection and reply rates",
+    statNote: "Healthy conversion to a call. Across our intent-based campaigns.",
+    close: "We do the setup, the campaigns and the management, so the person working the DMs is strong.",
+    items: [
+      {
+        title: "Replies and booking",
+        body: "Your GTM lead manages replies, follows up, qualifies interest and books calls on your calendar.",
+      },
+      {
+        title: "Human-led conversations",
+        body: "Automation supports the volume. A person from our in-house team runs every conversation.",
+      },
+      {
+        title: "Your time back",
+        body: "Your GTM lead handles connection requests, openers and follow-ups. You take the calls.",
+      },
+    ] satisfies Deliverable[],
+  },
+};
+
+export const runningPhase = {
+  id: "running",
+  step: "Phase 4",
+  title: "Running and improving",
+  titleRest: "See what went out and what it booked, every day.",
+  short: "Daily reporting, tracking, ownership",
+  rows: [
+    { label: "Sent", width: 0.86 },
+    { label: "Connections", width: 0.7 },
+    { label: "Replies", width: 0.48 },
+    { label: "Conversations", width: 0.36 },
+    { label: "Calls booked", width: 0.22 },
+  ],
+  items: [
+    {
+      title: "Daily reporting",
+      body: "An end-of-day update: what went out, replies, conversations and calls booked.",
+    },
+    {
+      title: "Tracking",
+      body: "We build the tracking so we stay on your KPIs. You see the same numbers we do.",
+    },
+    {
+      title: "Quality and continuity",
+      body: "We review conversations and keep the work moving. We've hired 100+ reps and cut rep churn from about 80% to under 30%.",
+    },
+    {
+      title: "Ownership",
+      body: "The content and go-to-market infrastructure are built for you and owned by you.",
+    },
+  ] satisfies Deliverable[],
+};
+
+export const howWeHelp = {
   kicker: "How we help",
   title: "Four phases.",
   titleRest: "Run by our in-house team.",
-  phases: [
-    {
-      id: "setup",
-      step: "Phase 1",
-      title: "Setup",
-      short: "Plan, tooling, lead lists, positioning",
-      visual: "signals",
-      items: [
-        {
-          title: "Roadmap and plan",
-          body: "We map your current situation, ICP and booked-call goal, and set out what gets built and in what order.",
-        },
-        {
-          title: "Tooling",
-          body: "We install our in-house GTM stack for content scheduling, lead sourcing and inbox management, and cover the software costs.",
-        },
-        {
-          title: "Lead sourcing",
-          body: "We build lead lists in-house from buying signals: engagement on relevant posts, profile viewers, and signals such as funding, launches and hiring.",
-        },
-        {
-          title: "Positioning and voice",
-          body: "We interview you about your stories, opinions and wins, set your positioning, and rebuild your profile around them.",
-        },
-        {
-          title: "Account safety",
-          body: "We run outreach within LinkedIn's limits and agree tooling and access with you at setup.",
-        },
-      ],
-    },
-    {
-      id: "content",
-      step: "Phase 2",
-      title: "Founder-led content",
-      short: "5 posts a week in your voice",
-      visual: "content",
-      items: [
-        {
-          title: "Content written and published",
-          body: "We write and publish 5 posts a week in your voice, from a 45-minute interview with you every two weeks.",
-        },
-        {
-          title: "Review at the start",
-          body: "You review the first one to two weeks of content and tell us what doesn't sound like you. After that, we publish for you.",
-        },
-        {
-          title: "Authority, not sales posts",
-          body: "We write from your real opinions, stories and lessons, so buyers see your authority before a conversation starts.",
-        },
-        {
-          title: "From engagement to conversations",
-          body: "Our team tracks who engages with your posts and uses that as a signal for outreach.",
-        },
-      ],
-    },
-    {
-      id: "outbound",
-      step: "Phase 3",
-      title: "Outbound and booked calls",
-      short: "A GTM lead from day one",
-      visual: "outbound",
-      items: [
-        {
-          title: "Outbound",
-          body: "A GTM lead from our in-house team, assigned from day one, sends personal outreach to your lead lists. Every message is personalised.",
-        },
-        {
-          title: "Your time back",
-          body: "Your GTM lead handles connection requests, openers and follow-ups.",
-        },
-        {
-          title: "Replies and booking",
-          body: "We manage replies, follow up, qualify interest and book qualified calls on your calendar.",
-        },
-        {
-          title: "Human-led conversations",
-          body: "We use automation to support volume, and our in-house team manages the conversations.",
-        },
-      ],
-    },
-    {
-      id: "running",
-      step: "Phase 4",
-      title: "Running and improving",
-      short: "Weekly reporting, quality, ownership",
-      visual: "report",
-      items: [
-        {
-          title: "Reporting",
-          body: "We report weekly on what went out and your pipeline numbers: conversations, replies and calls booked.",
-        },
-        {
-          title: "Quality and continuity",
-          body: "We review DM conversations regularly to keep quality up. We've hired 100+ reps and cut rep churn from about 80% to under 30%.",
-        },
-        {
-          title: "Ownership",
-          body: "The content and go-to-market infrastructure are built for you and owned by you.",
-        },
-      ],
-    },
-  ],
-};
+} as const;
 
 export const yourPart = {
   kicker: "What you need to do",
@@ -254,6 +368,48 @@ export const yourPart = {
     { value: "Calls", label: "Take the booked sales calls" },
   ],
 } as const;
+
+export const delivered = {
+  id: "delivered",
+  kicker: "How this is delivered",
+  title: "How we work with you.",
+  titleRest: "One channel. A report every day.",
+  items: [
+    {
+      title: "Your channel",
+      body: "Slack or WhatsApp Business. The team sits in one place.",
+    },
+    {
+      title: "Message any time",
+      body: "Send a note whenever you want. During working hours we reply as fast as we can.",
+    },
+    {
+      title: "End-of-day update",
+      body: "Every day: what went out, what came back, and what is next.",
+    },
+    {
+      title: "End-of-day report",
+      body: "Messages, connections, replies, conversations and calls booked, against your targets.",
+    },
+    {
+      title: "Tracking",
+      body: "Built before we start, so we stay on KPI and you can check it any time.",
+    },
+    {
+      title: "Your account manager",
+      body: "A booking link, so you can call when you want to work through a plan.",
+    },
+    {
+      title: "Launch support",
+      body: "A new feature, a new campaign, or a big push such as a YC batch. We run a custom go-to-market campaign around it.",
+    },
+  ] satisfies Deliverable[],
+  chat: [
+    { who: "you", time: "22:40", text: "Can we push the Friday post?", tag: "Open any time" },
+    { who: "us", time: "09:12", text: "Done. New slot is Monday 9:00.", tag: "Replied in working hours" },
+  ],
+  cta: "Book a call with your account manager",
+};
 
 export const proof = {
   kicker: "Proof",
@@ -277,7 +433,7 @@ export const presalePricing = {
       price: "$4K",
       cadence: "/month",
       featured: false,
-      lead: "5 posts a week, written and published in your voice.",
+      lead: "5 posts a week, written and published in your voice, on the GAP system.",
     },
     {
       id: "outreach",
@@ -297,6 +453,61 @@ export const presalePricing = {
     },
   ],
   note: "You own the content and the go-to-market infrastructure we build.",
+} as const;
+
+export const questions = {
+  kicker: "Questions",
+  title: "Questions founders ask.",
+  items: [
+    {
+      q: "It's out of budget.",
+      a: "The price covers the content, the outreach, the tool stack and the management of the work. You own what we build.",
+    },
+    {
+      q: "I don't have time.",
+      a: "45 minutes every two weeks, then the booked calls. We write, publish, reach out and follow up.",
+    },
+    {
+      q: "I need more meetings, not another plan.",
+      a: "Your GTM lead starts from people already showing intent. Replies and booking are handled for you.",
+    },
+    {
+      q: "Will it sound like me?",
+      a: "You review the first one to two weeks. After that, we publish in the voice you approved.",
+    },
+    {
+      q: "I tried agencies and AI before.",
+      a: "A person runs the conversations. Every campaign starts from a live signal. You get a report every day.",
+    },
+    {
+      q: "I need proof before I start.",
+      a: "Nine client results above, each with its own links, plus 100+ reps hired.",
+    },
+    {
+      q: "I need to pitch my co-founder.",
+      a: "This page is the deliverables, the proof and the price. Forward it, and bring them to the call.",
+    },
+    {
+      q: "I don't know what I need.",
+      a: "We build a roadmap from where you are to your booked-call goal, and tell you what comes first.",
+    },
+    {
+      q: "I don't want to look salesy.",
+      a: "We write from your stories and opinions. Authority first, not pitch posts.",
+    },
+    {
+      q: "LinkedIn will restrict the account.",
+      a: "We run outreach inside LinkedIn's limits and agree tooling and access with you at setup.",
+    },
+    {
+      q: "LinkedIn doesn't work for my space.",
+      a: "On the call we check who engages with your competitors and who is looking for what you sell. If the signal is not there, we say so.",
+    },
+    {
+      q: "Not right now.",
+      a: "Setup runs without you. Booked calls land when the system is ready.",
+    },
+  ],
 } as const;
 
 export const nextSteps = {
