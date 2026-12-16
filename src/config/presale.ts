@@ -336,7 +336,7 @@ export const outreach = {
     },
     stats: [
       { value: "46%", label: "connection rate" },
-      { value: "44%", label: "reply rate from ICP leads" },
+      { value: "40%", label: "reply rate" },
       { value: "3 to 4 messages", label: "to a booked call" },
       { value: "90 days", label: "long-term nurture: follow-ups on a 1-1-3-7 day rhythm, then a reminder every 3 months" },
     ],
@@ -602,7 +602,7 @@ export const questions = {
     },
     {
       q: "I tried agencies and AI before.",
-      a: "Most agencies buy a list and send a template. We start from live intent signals, a person from our team runs every conversation, and you see the numbers every day: 46% connection and 44% reply rates on our intent-based campaigns.",
+      a: "Most agencies buy a list and send a template. We start from live intent signals, a person from our team runs every conversation, and you see the numbers every day: 46% connection and 40% reply rates on our intent-based campaigns.",
     },
     {
       q: "I need proof before I start.",

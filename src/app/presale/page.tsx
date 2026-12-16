@@ -20,6 +20,7 @@ import {
   questions,
   nextSteps,
 } from "@/config/presale";
+import { TeamDiagram } from "./team-diagram";
 import "./presale.css";
 
 export const metadata: Metadata = {
@@ -61,70 +62,63 @@ export default function PresalePage() {
             <p className="ps-lead">{caseStudies.intro}</p>
           </div>
           <div className="ps-bento">
-            {[...caseStudies.items]
-              .sort((a, b) => Number(a.size !== "feat") - Number(b.size !== "feat"))
-              .map((c) => (
-              <article key={c.name} className={"ps-tile" + (c.size === "feat" ? " feat" : " med")}>
-                <div className="ps-case-head">
-                  {c.photo ? (
-                    <Image src={c.photo} alt="" width={44} height={44} className="ps-av" />
-                  ) : (
-                    <span className="ps-av ps-av-i" aria-hidden="true">
-                      {c.initials}
-                    </span>
-                  )}
-                  <div>
-                    {c.profile ? (
-                      <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
+            {caseStudies.items.map((c) => {
+              const tile = tileKey(c.name);
+              const video = c.links.find((link) => link.href.includes("youtube.com"))
+                ?? c.links.find((link) => /^watch/i.test(link.label));
+              const otherLinks = c.links.filter((link) => link !== video);
+              return (
+                <article key={c.name} className={"ps-tile tile-" + tile} data-tile={tile}>
+                  <div className="ps-case-head">
+                    {c.photo ? <Image src={c.photo} alt="" width={40} height={40} className="ps-av" /> : null}
+                    <div>
+                      {c.profile ? (
+                        <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
+                          <b>{c.name}</b>
+                        </a>
+                      ) : (
                         <b>{c.name}</b>
-                      </a>
-                    ) : (
-                      <b>{c.name}</b>
-                    )}
-                    <small className="ps-co">
-                      {c.logo ? (
-                        <Image
-                          src={c.logo.src}
-                          alt={c.logo.alt}
-                          width={c.logo.wide ? 120 : 32}
-                          height={32}
-                          className={c.logo.wide ? "wide" : "sq"}
-                        />
-                      ) : null}
-                      {c.company}
-                    </small>
+                      )}
+                      <small className="ps-co">
+                        {c.logo ? (
+                          <Image src={c.logo.src} alt={c.logo.alt} width={c.logo.wide ? 88 : 22} height={22} className={c.logo.wide ? "wide" : "sq"} />
+                        ) : null}
+                        {c.company}
+                      </small>
+                    </div>
                   </div>
-                </div>
-                <p className="ps-result">{c.result}</p>
-                <p className="ps-about">{c.about}</p>
-                {c.shot ? (
-                  <a className="ps-shot-link" href={c.shot.src} target="_blank" rel="noopener noreferrer">
-                    <Image
-                      src={c.shot.src}
-                      alt={c.shot.alt}
-                      width={c.shot.width}
-                      height={c.shot.height}
-                      className="ps-shot"
-                    />
-                  </a>
-                ) : null}
-                {c.links.length > 0 ? (
-                  <div className="ps-links">
-                    {c.links.map((link) => (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
-                {c.note ? (
-                  <p className="ps-tile-note">
-                    <span className="mono">How we did it</span>
-                    {c.note}
-                  </p>
-                ) : null}
-              </article>
-            ))}
+                  <p className="ps-result">{c.result}</p>
+                  <p className="ps-about">{c.about}</p>
+                  {video ? (
+                    <a className="ps-play" href={video.href} target="_blank" rel="noopener noreferrer">
+                      <span className="ps-play-bg" style={c.photo ? { backgroundImage: `url(${c.photo})` } : undefined} />
+                      <span className="ps-play-btn" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 5.2v7.6l6.2-3.8L7 5.2Z" fill="currentColor" /></svg>
+                      </span>
+                      Watch
+                    </a>
+                  ) : null}
+                  {c.shot ? (
+                    <a className="ps-shot-link" href={c.shot.src} target="_blank" rel="noopener noreferrer">
+                      <Image src={c.shot.src} alt={c.shot.alt} width={c.shot.width} height={c.shot.height} className="ps-shot" />
+                    </a>
+                  ) : null}
+                  {otherLinks.length > 0 ? (
+                    <div className="ps-links">
+                      {otherLinks.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                      ))}
+                    </div>
+                  ) : null}
+                  {c.note ? (
+                    <p className="ps-tile-note">
+                      <span className="mono">How we did it</span>
+                      {c.note}
+                    </p>
+                  ) : null}
+                </article>
+              );
+            })}
           </div>
           <p className="ps-note">{caseStudies.close}</p>
         </section>
@@ -492,36 +486,16 @@ function MiniIcon({ name }: { name: string }) {
   return <svg {...common}><circle cx="8" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.4" /><path d="M3.2 13.2c.6-2.3 2.2-3.4 4.8-3.4s4.2 1.1 4.8 3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>;
 }
 
-function TeamDiagram({ title, branches, people }: { title: string; branches: readonly string[]; people: number }) {
-  const mid = Math.ceil(branches.length / 2);
-  const left = branches.slice(0, mid);
-  const right = branches.slice(mid);
-  return (
-    <article className="ps-diagram">
-      <h3>{title}</h3>
-      <div className="ps-orbit">
-        <ul>
-          {left.map((item) => (
-            <li key={item}><MiniIcon name="check" /> {item}</li>
-          ))}
-        </ul>
-        <div className="ps-hub" aria-hidden="true">
-          <MiniIcon name="person" />
-          {people > 1 ? <MiniIcon name="person" /> : null}
-        </div>
-        <ul>
-          {right.map((item) => (
-            <li key={item}><MiniIcon name="check" /> {item}</li>
-          ))}
-        </ul>
-      </div>
-      <ol className="ps-branch">
-        {branches.map((item) => (
-          <li key={item}><MiniIcon name="check" /> {item}</li>
-        ))}
-      </ol>
-    </article>
-  );
+function tileKey(name: string) {
+  if (name.startsWith("Jared")) return "jared";
+  if (name.startsWith("Josh")) return "josh";
+  if (name.startsWith("Jacob")) return "jacob";
+  if (name.startsWith("Benny")) return "benny";
+  if (name.startsWith("Sol")) return "sol";
+  if (name.startsWith("Farhoon")) return "farhoon";
+  if (name.startsWith("Sebastian")) return "seb";
+  if (name.startsWith("Victoria")) return "vic";
+  return "dan";
 }
 
 const toolLogos: Record<(typeof toolStack)[number], { src: string; className: string }> = {
