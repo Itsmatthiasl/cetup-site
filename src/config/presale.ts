@@ -5,7 +5,7 @@
  * Result lines are the approved figures already on the page.
  * Do not swap in a rewritten figure. No MRR. No Antimatter.
  * Daniel Farrell: only "$45K generated in 30 days." is approved.
- * No "one million" client-results claim.
+ * $1M tracked client revenue is approved (16 Dec 2026).
  * Links are only ones confirmed opened or returned by the Senja API.
  * Search-only profiles and unconfirmed Instagram handles stay off.
  */
@@ -20,6 +20,7 @@ export const presaleNav = [
   { href: "#how", label: "How we help" },
   { href: "#outreach", label: "Outreach" },
   { href: "#founder-content", label: "Content" },
+  { href: "#team", label: "Your team" },
   { href: "#delivered", label: "How it is delivered" },
   { href: "#pricing", label: "Price" },
   { href: "#questions", label: "Questions" },
@@ -51,6 +52,7 @@ export type CaseStudy = {
   logo?: CaseLogo;
   profile?: string;
   note?: string;
+  size?: "feat" | "med";
   links: CaseLink[];
 };
 
@@ -85,6 +87,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "$56K generated in 2 weeks for their cohort offer.",
       photo: "/images/clients/jacob-klug.webp",
       initials: "JK",
+      size: "feat",
       note: "A 2-week sales window, from a webinar and a big LinkedIn go-to-market push.",
       links: [{ label: "Case study", href: "https://www.youtube.com/watch?v=ytaUBnrqwOY" }],
     },
@@ -125,6 +128,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "$80K in deal value booked in less than 2 days.",
       photo: "/images/clients/benny-delemos.webp",
       initials: "BD",
+      size: "feat",
       logo: { src: "/logos/optins.png", alt: "Optins" },
       note: "A quick turnaround to build out the SDR team at his business consulting agency, which produced this result.",
       links: [
@@ -140,6 +144,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "Over $32.5K in revenue closed from the offer we helped him create.",
       photo: "/images/clients/senja/jared-gisin.webp",
       initials: "JG",
+      size: "feat",
       logo: { src: "/logos/aurum-alpha.png", alt: "Aurum Alpha" },
       note: "LinkedIn go-to-market as he moved from CTO to a founder-led brand. We ran his go-to-market for him.",
       shot: {
@@ -213,7 +218,7 @@ export const setupPhase = {
     },
     {
       title: "Tool stack",
-      body: "We choose, set up and pay for the tools your campaigns run on. You make no software decisions.",
+      body: "We choose, set up and ==pay for the tools== your campaigns run on. You make no software decisions.",
     },
     {
       title: "Lead sourcing from intent",
@@ -245,7 +250,7 @@ export const contentPhase = {
       { key: "A", name: "Authority", body: "Posts that prove your expertise: results, case studies, how you work." },
       { key: "P", name: "Personal", body: "Storytelling posts that make you relatable." },
     ],
-    close: "GAP is the framework behind the client results: $860K+ across about 40 clients.",
+    close: "GAP is the framework behind how we've helped clients land $50K, $60K, even $90K contracts from LinkedIn outbound alone.",
   },
   posts: [
     { tag: "G", title: "Lead magnet post" },
@@ -257,11 +262,11 @@ export const contentPhase = {
   items: [
     {
       title: "Written and published for you",
-      body: "We write and publish 5 posts a week in your voice, from one 45-minute interview every two weeks.",
+      body: "We write and publish ==5 posts a week in your voice==, from one 45-minute interview every two weeks.",
     },
     {
       title: "You review the first weeks",
-      body: "You review the first one to two weeks and tell us what does not sound like you. After that, we publish for you.",
+      body: "You review the first one to two weeks and tell us what does not sound like you. After that, ==we publish for you==.",
     },
     {
       title: "Authority, lead magnets, and stories",
@@ -288,10 +293,29 @@ export const outreach = {
     yours: ["BDR", "GTM expert", "Tool admin", "DM reviewer", "Reporting"],
     burden: ["Hiring", "Ramp", "1:1s", "DM review", "Tracking", "Tooling"],
     carried: ["GTM lead", "DM review", "Tracking", "Tool stack", "Reporting"],
+    compare: {
+      title: "Hire the BDR or GTM expert yourself, or have us run it.",
+      traditional: [
+        { icon: "cash", text: "$80K a year median SDR on-target earnings, about $6.7K a month" },
+        { icon: "clock", text: "3 months average ramp before they are productive" },
+        { icon: "churn", text: "40% median annual SDR attrition" },
+        { icon: "person", text: "$146K a year median SDR manager on-target earnings, if you don't manage them yourself" },
+        { icon: "tools", text: "Plus tools, lead data, and your hours on hiring, 1:1s and DM review" },
+      ],
+      source: "Source: The Bridge Group, SDR Models, Motions and Metrics 2025, 351 B2B companies.",
+      sourceHref: "https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group",
+      withUs: [
+        "From $5,995 a month",
+        "GTM lead hired, ramped and managed by us",
+        "Tool stack set up and paid for by us",
+        "Content team included",
+        "100+ reps hired, churn cut from about 80% to under 30%",
+      ],
+    },
   },
   stack: {
     title: "We carry the whole stack.",
-    body: "We place and manage your GTM lead, and we build the tool stack around what you need. We cover the tool costs.",
+    body: "We place and manage your GTM lead, and we build the tool stack around what you need. ==We cover the tool costs.==",
     nodes: [
       { title: "Account manager", detail: "Your only contact" },
       { title: "GTM lead", detail: "Placed, ramped and managed by us" },
@@ -304,16 +328,25 @@ export const outreach = {
   },
   intent: {
     title: "We do not run traditional outbound.",
-    body: "No bought lists. No blasting a job title. We reach people already showing intent, scraped in real time, with a personalised campaign for each signal.",
-    inputs: ["Engaged with a competitor's post", "Looking for a service or tool like yours"],
-    sample: "Saw you commented on a competitor's post about onboarding.",
-    stat: "30 to 50% connection and reply rates",
-    statNote: "Healthy conversion to a call. Across our intent-based campaigns.",
+    body: "No bought lists. No blasting a job title. Intent lists are ==scraped in real time==, filtered against your ICP criteria, and sent a connection request. Then the outbound campaign begins.",
+    steps: ["Scraped in real time", "Filtered against your ICP", "Connection request", "Campaign begins"],
+    more: {
+      title: "We don't stop at outreach.",
+      body: "We also run campaigns to every lead already in your connections, so you get the full sales potential of your existing audience.",
+    },
+    stats: [
+      { value: "46%", label: "connection rate" },
+      { value: "44%", label: "reply rate from ICP leads" },
+      { value: "3 to 4 messages", label: "to a booked call" },
+      { value: "90 days", label: "long-term nurture: follow-ups on a 1-1-3-7 day rhythm, then a reminder every 3 months" },
+    ],
+    chips: ["Intent campaigns", "Existing-connection campaigns", "Case study campaigns", "Long-term nurture"],
+    statNote: "From our intent-based campaigns.",
     close: "We do the setup, the campaigns and the management, so the person working the DMs is strong.",
     items: [
       {
         title: "Replies and booking",
-        body: "Your GTM lead manages replies, follows up, qualifies interest and books calls on your calendar.",
+        body: "Your GTM lead manages replies, follows up, qualifies interest and ==books calls on your calendar==.",
       },
       {
         title: "Human-led conversations",
@@ -321,7 +354,7 @@ export const outreach = {
       },
       {
         title: "Your time back",
-        body: "Your GTM lead handles connection requests, openers and follow-ups. You take the calls.",
+        body: "Your GTM lead handles connection requests, openers and follow-ups. ==You take the calls.==",
       },
     ] satisfies Deliverable[],
   },
@@ -355,7 +388,7 @@ export const runningPhase = {
     },
     {
       title: "Ownership",
-      body: "The content and go-to-market infrastructure are built for you and owned by you.",
+      body: "The content and go-to-market infrastructure are ==built for you and owned by you==.",
     },
   ] satisfies Deliverable[],
 };
@@ -365,6 +398,46 @@ export const howWeHelp = {
   title: "Four phases.",
   titleRest: "Run by our in-house team.",
 } as const;
+
+export const yourTeam = {
+  id: "team",
+  kicker: "Your team",
+  title: "Two specialists.",
+  titleRest: "Working as one.",
+  close: "One team. Your content warms the buyers your GTM lead is already talking to.",
+  gtm: {
+    title: "Your go-to-market lead",
+    branches: [
+      "Sets up your entire outbound flow",
+      "Creates all your campaigns",
+      "Builds and cleans your lead lists",
+      "Speed to lead: replies to leads as soon as they come in",
+      "Books calls on your calendar",
+      "Handles objections",
+      "Tracks every number",
+      "Manages all go-to-market for you",
+    ],
+  },
+  content: {
+    title: "Your content strategist",
+    branches: [
+      "Writes in your voice",
+      "Applies your feedback",
+      "Builds your personalised format bank",
+      "Researches your market and competitors to see what your buyers are listening to",
+      "Turns the biggest talking points in your niche into content",
+      "Builds your second brain",
+    ],
+  },
+  together: {
+    title: "Together",
+    branches: [
+      "Sales data from your DMs and calls turns into content",
+      "Objections are pre-handled before prospects get on a call",
+      "Intent signals from your content feed the outreach",
+    ],
+  },
+};
 
 export const yourPart = {
   kicker: "What you need to do",
@@ -384,8 +457,8 @@ export const delivered = {
   titleRest: "One channel. A report every day.",
   items: [
     {
-      title: "Your channel",
-      body: "Slack or WhatsApp Business. The team sits in one place.",
+      title: "Your own Slack",
+      body: "A custom Slack workspace where everything lives: the team, the updates, the reports. WhatsApp Business if you prefer.",
     },
     {
       title: "Message any time",
@@ -405,7 +478,7 @@ export const delivered = {
     },
     {
       title: "Your account manager",
-      body: "A booking link, so you can call when you want to work through a plan.",
+      body: "A dedicated booking link. Book time with your account manager any time.",
     },
     {
       title: "Launch support",
@@ -422,9 +495,8 @@ export const proof = {
   kicker: "Proof",
   title: "The numbers so far.",
   stats: [
-    { value: "$860K+", label: "in results across about 40 clients" },
-    { value: "$1M", label: "in tracked revenue before Cetup" },
-    { value: "1,000+", label: "meetings booked" },
+    { value: "$1M", label: "tracked client revenue" },
+    { value: "1,000+", label: "meetings booked for clients" },
     { value: "100+", label: "reps hired, churn cut from about 80% to under 30%" },
   ],
 } as const;
@@ -432,35 +504,73 @@ export const proof = {
 export const presalePricing = {
   kicker: "Pricing",
   title: "Two ways to run it.",
-  titleRest: "Add-ons when you need them.",
+  titleRest: "Or we build it custom.",
   plans: [
     {
       id: "content",
       name: "Content and Personal Branding",
-      price: "$4K",
+      price: "$3,995",
       cadence: "/month",
       featured: false,
-      lead: "5 posts a week, written and published in your voice, on the GAP system.",
+      pill: "",
+      plus: "",
+      includes: [
+        "Roadmap and plan for your booked-call goal",
+        "Positioning, voice and profile rebuild",
+        "Your content strategist",
+        "5 posts a week, written and published in your voice, on the GAP framework",
+        "One 45-minute interview every two weeks",
+        "Your personalised format bank",
+        "Market, competitor and niche talking-point research",
+        "Your second brain",
+        "Engagement tracking, so every post creates warm leads",
+        "Your own Slack, end-of-day updates and account manager booking link",
+        "You own all the content",
+      ],
+      anchor: "",
     },
     {
       id: "outreach",
       name: "Content + Outreach",
-      price: "$6K",
+      price: "$5,995",
       cadence: "/month",
       featured: true,
-      lead: "Everything in Content, plus outreach, reply handling and booked calls.",
+      pill: "Full system",
+      plus: "Everything in Content, plus:",
+      includes: [
+        "Your go-to-market lead, hired, ramped and managed by us",
+        "Full tool stack set up and paid for by us",
+        "Intent lead lists scraped in real time and filtered against your ICP",
+        "Connection requests, openers and follow-ups",
+        "Reply handling, objection handling and speed to lead",
+        "Calls booked on your calendar",
+        "Campaigns to your existing connections",
+        "Case study campaigns and long-term nurture",
+        "Sales data turned into content",
+        "Daily reporting and KPI tracking",
+        "Account safety inside LinkedIn's limits",
+      ],
+      anchor: "Hiring this in-house: an SDR at $80K a year median OTE, plus a manager, tools and a 3-month ramp.",
     },
     {
-      id: "addons",
-      name: "Custom add-ons",
-      price: "",
+      id: "custom",
+      name: "Custom",
+      price: "We can do custom.",
       cadence: "",
       featured: false,
-      lead: "Sales rep hiring, X lead generation, custom GTM setup.",
+      pill: "",
+      plus: "",
+      includes: [
+        "Sales rep hiring",
+        "X lead generation",
+        "Custom GTM setup",
+        "Launch campaigns (new feature, YC batch, big push)",
+      ],
+      anchor: "",
     },
   ],
   note: "You own the content and the go-to-market infrastructure we build.",
-} as const;
+};
 
 export const questions = {
   kicker: "Questions",
@@ -468,39 +578,35 @@ export const questions = {
   items: [
     {
       q: "It's out of budget.",
-      a: "The price covers the content, the outreach, the tool stack and the management of the work. You own what we build.",
+      a: "Compare it to the alternative. A median SDR costs $80K a year in on-target earnings, before tools, a manager and a 3-month ramp. Content + Outreach is $5,995 a month and includes the GTM lead, the content team, the tool stack and the management. Weigh it against what one closed deal is worth to you.",
+    },
+    {
+      q: "We'll hire an SDR in-house first.",
+      a: "You can. Then you recruit, wait about 3 months for ramp, buy the tools, write the playbook and manage the rep, and the median team loses 40% of its SDRs a year. We've hired 100+ reps and cut churn from about 80% to under 30%. Start with a motion that works, and hire against it later if you want.",
+    },
+    {
+      q: "We want to test our own flow first.",
+      a: "Every month spent testing alone is pipeline you don't get back. Setup runs without you: roadmap, tool stack, lead lists and positioning. Booked calls start landing as soon as the system is live.",
     },
     {
       q: "I don't have time.",
-      a: "45 minutes every two weeks, then the booked calls. We write, publish, reach out and follow up.",
-    },
-    {
-      q: "I need more meetings, not another plan.",
-      a: "Your GTM lead starts from people already showing intent. Replies and booking are handled for you.",
+      a: "45 minutes every two weeks, a review of the first one to two weeks of content, then the booked calls. An in-house hire costs you hours of interviews, onboarding and 1:1s every week. Here your only direct report is your account manager.",
     },
     {
       q: "Will it sound like me?",
-      a: "You review the first one to two weeks. After that, we publish in the voice you approved.",
-    },
-    {
-      q: "I tried agencies and AI before.",
-      a: "A person runs the conversations. Every campaign starts from a live signal. You get a report every day.",
-    },
-    {
-      q: "I need proof before I start.",
-      a: "Nine client results above, each with its own links, plus 100+ reps hired.",
-    },
-    {
-      q: "I need to pitch my co-founder.",
-      a: "This page is the deliverables, the proof and the price. Forward it, and bring them to the call.",
-    },
-    {
-      q: "I don't know what I need.",
-      a: "We build a roadmap from where you are to your booked-call goal, and tell you what comes first.",
+      a: "We interview you, build your personalised format bank and write from your stories. You review the first one to two weeks, then we publish in the voice you approved. A ghostwriter gives you posts. We give you posts plus the strategy and pipeline behind them.",
     },
     {
       q: "I don't want to look salesy.",
-      a: "We write from your stories and opinions. Authority first, not pitch posts.",
+      a: "Authority first, not pitch posts. We write from your stories and opinions, and the selling happens in the DMs, run by your GTM lead.",
+    },
+    {
+      q: "I tried agencies and AI before.",
+      a: "Most agencies buy a list and send a template. We start from live intent signals, a person from our team runs every conversation, and you see the numbers every day: 46% connection and 44% reply rates on our intent-based campaigns.",
+    },
+    {
+      q: "I need proof before I start.",
+      a: "The client results above each have their own links. Across clients: $1M in tracked revenue and 1,000+ meetings booked.",
     },
     {
       q: "LinkedIn will restrict the account.",
@@ -511,8 +617,12 @@ export const questions = {
       a: "On the call we check who engages with your competitors and who is looking for what you sell. If the signal is not there, we say so.",
     },
     {
-      q: "Not right now.",
-      a: "Setup runs without you. Booked calls land when the system is ready.",
+      q: "I need to pitch my co-founder.",
+      a: "This page is the deliverables, the proof and the price. Forward it, and bring them to the call.",
+    },
+    {
+      q: "I don't know what I need.",
+      a: "We build a roadmap from where you are to your booked-call goal, and tell you what comes first.",
     },
   ],
 } as const;

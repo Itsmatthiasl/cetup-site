@@ -12,6 +12,7 @@ import {
   toolStack,
   outreach,
   runningPhase,
+  yourTeam,
   yourPart,
   delivered,
   proof,
@@ -59,43 +60,45 @@ export default function PresalePage() {
             </h2>
             <p className="ps-lead">{caseStudies.intro}</p>
           </div>
-          <div className="ps-cases">
-            {caseStudies.items.map((c) => (
-              <div key={c.name} className={"ps-case-row" + (c.note ? "" : " solo")}>
-                <article className="ps-case">
-                  <div className="ps-case-head">
-                    {c.photo ? (
-                      <Image src={c.photo} alt="" width={44} height={44} className="ps-av" />
-                    ) : (
-                      <span className="ps-av ps-av-i" aria-hidden="true">
-                        {c.initials}
-                      </span>
-                    )}
-                    <div>
-                      {c.profile ? (
-                        <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
-                          <b>{c.name}</b>
-                        </a>
-                      ) : (
+          <div className="ps-bento">
+            {[...caseStudies.items]
+              .sort((a, b) => Number(a.size !== "feat") - Number(b.size !== "feat"))
+              .map((c) => (
+              <article key={c.name} className={"ps-tile" + (c.size === "feat" ? " feat" : " med")}>
+                <div className="ps-case-head">
+                  {c.photo ? (
+                    <Image src={c.photo} alt="" width={44} height={44} className="ps-av" />
+                  ) : (
+                    <span className="ps-av ps-av-i" aria-hidden="true">
+                      {c.initials}
+                    </span>
+                  )}
+                  <div>
+                    {c.profile ? (
+                      <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
                         <b>{c.name}</b>
-                      )}
-                      <small className="ps-co">
-                        {c.logo ? (
-                          <Image
-                            src={c.logo.src}
-                            alt={c.logo.alt}
-                            width={c.logo.wide ? 120 : 32}
-                            height={32}
-                            className={c.logo.wide ? "wide" : "sq"}
-                          />
-                        ) : null}
-                        {c.company}
-                      </small>
-                    </div>
+                      </a>
+                    ) : (
+                      <b>{c.name}</b>
+                    )}
+                    <small className="ps-co">
+                      {c.logo ? (
+                        <Image
+                          src={c.logo.src}
+                          alt={c.logo.alt}
+                          width={c.logo.wide ? 120 : 32}
+                          height={32}
+                          className={c.logo.wide ? "wide" : "sq"}
+                        />
+                      ) : null}
+                      {c.company}
+                    </small>
                   </div>
-                  <p className="ps-result">{c.result}</p>
-                  <p className="ps-about">{c.about}</p>
-                  {c.shot ? (
+                </div>
+                <p className="ps-result">{c.result}</p>
+                <p className="ps-about">{c.about}</p>
+                {c.shot ? (
+                  <a className="ps-shot-link" href={c.shot.src} target="_blank" rel="noopener noreferrer">
                     <Image
                       src={c.shot.src}
                       alt={c.shot.alt}
@@ -103,24 +106,24 @@ export default function PresalePage() {
                       height={c.shot.height}
                       className="ps-shot"
                     />
-                  ) : null}
-                  {c.links.length > 0 ? (
-                    <div className="ps-links">
-                      {c.links.map((link) => (
-                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </article>
-                {c.note ? (
-                  <aside className="ps-note-side">
-                    <span className="mono">How we did it</span>
-                    <p>{c.note}</p>
-                  </aside>
+                  </a>
                 ) : null}
-              </div>
+                {c.links.length > 0 ? (
+                  <div className="ps-links">
+                    {c.links.map((link) => (
+                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+                {c.note ? (
+                  <p className="ps-tile-note">
+                    <span className="mono">How we did it</span>
+                    {c.note}
+                  </p>
+                ) : null}
+              </article>
             ))}
           </div>
           <p className="ps-note">{caseStudies.close}</p>
@@ -186,7 +189,7 @@ export default function PresalePage() {
                 {setupPhase.items.map((d) => (
                   <div key={d.title} className="ps-item">
                     <h4>{d.title}</h4>
-                    <p>{d.body}</p>
+                    <p><Marked text={d.body} /></p>
                   </div>
                 ))}
               </div>
@@ -213,13 +216,13 @@ export default function PresalePage() {
                     </div>
                   </div>
                 ))}
-                <p className="ps-gap-close">{contentPhase.gap.close}</p>
+                <p className="ps-gap-close"><Marked text={contentPhase.gap.close} /></p>
               </div>
               <div className="ps-items">
                 {contentPhase.items.map((d) => (
                   <div key={d.title} className="ps-item">
                     <h4>{d.title}</h4>
-                    <p>{d.body}</p>
+                    <p><Marked text={d.body} /></p>
                   </div>
                 ))}
               </div>
@@ -246,11 +249,12 @@ export default function PresalePage() {
                 <NoHireVisual />
               </figure>
             </div>
+            <CompareCard />
 
             <div className="ps-phase flip">
               <div className="ps-phase-copy">
                 <h3>{outreach.stack.title}</h3>
-                <p className="ps-lead ps-lead-tight">{outreach.stack.body}</p>
+                <p className="ps-lead ps-lead-tight"><Marked text={outreach.stack.body} /></p>
                 <p className="ps-lead ps-lead-tight">{outreach.stack.note}</p>
               </div>
               <figure className="ps-visual" aria-hidden="true">
@@ -261,20 +265,29 @@ export default function PresalePage() {
             <div className="ps-phase">
               <div className="ps-phase-copy">
                 <h3>{outreach.intent.title}</h3>
-                <p className="ps-lead ps-lead-tight">{outreach.intent.body}</p>
-                <ul className="ps-intent-list">
-                  {outreach.intent.inputs.map((line) => (
-                    <li key={line}>{line}</li>
+                <p className="ps-lead ps-lead-tight"><Marked text={outreach.intent.body} /></p>
+                <h4 className="ps-more">{outreach.intent.more.title}</h4>
+                <p className="ps-lead ps-lead-tight">{outreach.intent.more.body}</p>
+                <div className="ps-istat">
+                  {outreach.intent.stats.map((s) => (
+                    <div key={s.value}>
+                      <b>{s.value}</b>
+                      <span>{s.label}</span>
+                    </div>
                   ))}
-                </ul>
-                <p className="ps-stat">{outreach.intent.stat}</p>
+                </div>
                 <p className="ps-stat-note">{outreach.intent.statNote}</p>
+                <div className="ps-links">
+                  {outreach.intent.chips.map((chip) => (
+                    <span key={chip} className="ps-chip">{chip}</span>
+                  ))}
+                </div>
                 <p className="ps-lead ps-lead-tight">{outreach.intent.close}</p>
                 <div className="ps-items">
                   {outreach.intent.items.map((d) => (
                     <div key={d.title} className="ps-item">
                       <h4>{d.title}</h4>
-                      <p>{d.body}</p>
+                      <p><Marked text={d.body} /></p>
                     </div>
                   ))}
                 </div>
@@ -293,7 +306,7 @@ export default function PresalePage() {
                 {runningPhase.items.map((d) => (
                   <div key={d.title} className="ps-item">
                     <h4>{d.title}</h4>
-                    <p>{d.body}</p>
+                    <p><Marked text={d.body} /></p>
                   </div>
                 ))}
               </div>
@@ -302,6 +315,21 @@ export default function PresalePage() {
               <ReportVisual />
             </figure>
           </div>
+        </section>
+
+        <section className="ps-sec" id="team" aria-labelledby="ps-team">
+          <div className="sh">
+            <span className="lab">{yourTeam.kicker}</span>
+            <h2 id="ps-team">
+              {yourTeam.title} <span className="g">{yourTeam.titleRest}</span>
+            </h2>
+          </div>
+          <div className="ps-team">
+            <TeamDiagram title={yourTeam.gtm.title} branches={yourTeam.gtm.branches} people={1} />
+            <TeamDiagram title={yourTeam.content.title} branches={yourTeam.content.branches} people={1} />
+            <TeamDiagram title={yourTeam.together.title} branches={yourTeam.together.branches} people={2} />
+          </div>
+          <p className="ps-note">{yourTeam.close}</p>
         </section>
 
         <section className="ps-sec" id="you" aria-labelledby="ps-you">
@@ -332,7 +360,7 @@ export default function PresalePage() {
                 {delivered.items.map((d) => (
                   <div key={d.title} className="ps-item">
                     <h4>{d.title}</h4>
-                    <p>{d.body}</p>
+                    <p><Marked text={d.body} /></p>
                   </div>
                 ))}
               </div>
@@ -348,7 +376,7 @@ export default function PresalePage() {
             <span className="lab">{proof.kicker}</span>
             <h2 id="ps-proof">{proof.title}</h2>
           </div>
-          <div className="ps-stats">
+          <div className="ps-stats ps-three">
             {proof.stats.map((s) => (
               <div key={s.label}>
                 <b>{s.value}</b>
@@ -368,12 +396,24 @@ export default function PresalePage() {
           <div className="ps-prices">
             {presalePricing.plans.map((plan) => (
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
+                {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
                 <h3>{plan.name}</h3>
-                <p className="amt">
-                  {plan.price || "Custom"}
-                  <span>{plan.price ? plan.cadence : "Scoped with the team"}</span>
+                <p className={"amt" + (plan.cadence ? "" : " words")}>
+                  {plan.price}
+                  {plan.cadence ? <span>{plan.cadence}</span> : null}
                 </p>
-                <p className="lead">{plan.lead}</p>
+                {plan.plus ? <p className="lead">{plan.plus}</p> : null}
+                <ul className="ps-checks">
+                  {plan.includes.map((item) => (
+                    <li key={item}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {plan.anchor ? <p className="ps-anchor">{plan.anchor}</p> : null}
               </div>
             ))}
           </div>
@@ -411,6 +451,76 @@ export default function PresalePage() {
         </section>
       </div>
     </main>
+  );
+}
+
+function Marked({ text }: { text: string }) {
+  const bits = text.split(/(==.+?==)/g);
+  return (
+    <>
+      {bits.map((bit, i) => {
+        if (bit.startsWith("==") && bit.endsWith("==")) {
+          return (
+            <span className="ps-mark" key={i}>
+              {bit.slice(2, -2)}
+              <svg className="ps-squiggle" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8 C 16 2, 30 11, 46 6 S 74 2, 92 7 S 110 10, 118 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </span>
+          );
+        }
+        return <span key={i}>{bit}</span>;
+      })}
+    </>
+  );
+}
+
+function MiniIcon({ name }: { name: string }) {
+  const common = { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", "aria-hidden": true as const };
+  if (name === "cash") {
+    return <svg {...common}><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.4" /><path d="M8 6.2v3.6M6.4 7.2c.3-.6.9-.9 1.6-.9 1 0 1.6.5 1.6 1.2S9 8.8 8 8.8 6.4 9.3 6.4 10s.7 1.2 1.6 1.2c.7 0 1.3-.3 1.6-.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>;
+  }
+  if (name === "clock") {
+    return <svg {...common}><circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" /><path d="M8 5.2V8l2 1.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>;
+  }
+  if (name === "churn") {
+    return <svg {...common}><path d="M3 11.5 8 5l5 6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M5 11.5h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>;
+  }
+  if (name === "tools" || name === "check") {
+    return <svg {...common}><path d="M3 8.2 6.2 11.5 13 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  }
+  return <svg {...common}><circle cx="8" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.4" /><path d="M3.2 13.2c.6-2.3 2.2-3.4 4.8-3.4s4.2 1.1 4.8 3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>;
+}
+
+function TeamDiagram({ title, branches, people }: { title: string; branches: readonly string[]; people: number }) {
+  const mid = Math.ceil(branches.length / 2);
+  const left = branches.slice(0, mid);
+  const right = branches.slice(mid);
+  return (
+    <article className="ps-diagram">
+      <h3>{title}</h3>
+      <div className="ps-orbit">
+        <ul>
+          {left.map((item) => (
+            <li key={item}><MiniIcon name="check" /> {item}</li>
+          ))}
+        </ul>
+        <div className="ps-hub" aria-hidden="true">
+          <MiniIcon name="person" />
+          {people > 1 ? <MiniIcon name="person" /> : null}
+        </div>
+        <ul>
+          {right.map((item) => (
+            <li key={item}><MiniIcon name="check" /> {item}</li>
+          ))}
+        </ul>
+      </div>
+      <ol className="ps-branch">
+        {branches.map((item) => (
+          <li key={item}><MiniIcon name="check" /> {item}</li>
+        ))}
+      </ol>
+    </article>
   );
 }
 
@@ -528,26 +638,62 @@ function NoHireVisual() {
     <div className="pv pv-duo">
       <div className="pv-panel dim">
         <div className="pv-cap mono">Hire it yourself</div>
-        <div className="pv-node">You</div>
+        <div className="pv-node"><MiniIcon name="person" /> You</div>
         <div className="pv-fan">
           {outreach.noHire.yours.map((name) => (
-            <span key={name}>{name}</span>
+            <span key={name}><MiniIcon name="person" /> {name}</span>
           ))}
         </div>
         <p className="pv-sub">{outreach.noHire.burden.join(" · ")}</p>
       </div>
       <div className="pv-panel on">
         <div className="pv-cap mono">With Cetup</div>
-        <div className="pv-node">You</div>
+        <div className="pv-node"><MiniIcon name="person" /> You</div>
         <span className="pv-stem" />
         <div className="pv-node lime">Your account manager</div>
         <div className="pv-umbrella">
           <b>Run by Cetup</b>
           {outreach.noHire.carried.map((name) => (
-            <span key={name}>{name}</span>
+            <span key={name}><MiniIcon name="tools" /> {name}</span>
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+function CompareCard() {
+  const card = outreach.noHire.compare;
+  return (
+    <div className="ps-compare">
+      <h3>{card.title}</h3>
+      <div className="ps-compare-grid">
+        <div>
+          <span className="mono">Traditional route</span>
+          <ul>
+            {card.traditional.map((row) => (
+              <li key={row.text}>
+                <MiniIcon name={row.icon} />
+                <span>{row.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="us">
+          <span className="mono">With us</span>
+          <ul>
+            {card.withUs.map((row) => (
+              <li key={row}>
+                <MiniIcon name="check" />
+                <span>{row}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="ps-source">
+        <a href={card.sourceHref} target="_blank" rel="noopener noreferrer">{card.source}</a>
+      </p>
     </div>
   );
 }
@@ -585,22 +731,15 @@ function StackVisual() {
 function IntentVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">Intent, not lists</div>
-      <div className="pv-not">Bought list</div>
-      <div className="pv-chips">
-        {outreach.intent.inputs.map((line) => (
-          <span key={line}>{line}</span>
+      <div className="pv-cap mono">Intent flow</div>
+      <ol className="pv-flow">
+        {outreach.intent.steps.map((step, i) => (
+          <li key={step} className={i === outreach.intent.steps.length - 1 ? "lime" : ""}>
+            <span className="ps-dot">{i + 1}</span>
+            {step}
+          </li>
         ))}
-      </div>
-      <svg className="pv-merge" viewBox="0 0 300 36" preserveAspectRatio="none" fill="none">
-        <path d="M70 0 C70 22 150 14 150 36 M230 0 C230 22 150 14 150 36" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-      <div className="pv-node">Scraped in real time</div>
-      <div className="pv-sample">{outreach.intent.sample}</div>
-      <div className="pv-node">Personalised campaign</div>
-      <div className="pv-node">Reply</div>
-      <div className="pv-node lime">Call booked</div>
-      <div className="pv-sub mono">{outreach.intent.stat}</div>
+      </ol>
     </div>
   );
 }
