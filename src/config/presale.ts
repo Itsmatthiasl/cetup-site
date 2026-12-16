@@ -2,9 +2,10 @@
  * Pre-sale page (/presale). Unlisted and noindex.
  * Sent to leads before their call. All copy lives here.
  *
- * Result lines are the approved figures already on the page.
- * Do not swap in a rewritten figure. No MRR. No Antimatter.
- * Daniel Farrell: only "$45K generated in 30 days." is approved.
+ * Case-study figures follow Matt's 16 Dec 2026 copy.
+ * He said "k" without a currency; the page uses $.
+ * Daniel Farrell: "$45K generated in 30 days, then another $50K contract." approved 16 Dec 2026.
+ * No MRR. No Antimatter.
  * $1M tracked client revenue is approved (16 Dec 2026).
  * Links are only ones confirmed opened or returned by the Senja API.
  * Search-only profiles and unconfirmed Instagram handles stay off.
@@ -51,7 +52,6 @@ export type CaseStudy = {
   shot?: CaseShot;
   logo?: CaseLogo;
   profile?: string;
-  note?: string;
   size?: "feat" | "med";
   links: CaseLink[];
 };
@@ -65,14 +65,13 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
   items: [
     {
       name: "Sol Hyde",
-      company: "The Free Thinkers Club",
+      company: "Founder, The Free Thinkers Club",
       about:
-        "Sol is a business coach helping experts in the UK scale their businesses using organic content and sales frameworks. We set up his scaling infrastructure, including emails, tracking systems and sales processes.",
-      result: "$27K in direct revenue generated through our automated sales processes.",
+        "Sol is one of the leading business coaches in the UK and runs an educational business consulting hub for UK-based entrepreneurs. We automated his entire pipeline process using our in-house business management skills, working with his internal SDR team to book and close $32.5K worth of contracts.",
+      result: "$32.5K in contracts booked and closed.",
       photo: "/images/clients/senja/sol-hyde.webp",
       initials: "SH",
       logo: { src: "/logos/free-thinkers-club.jpg", alt: "The Free Thinkers Club", wide: true },
-      note: "A fully automated sales process, run for him on Instagram and on his LinkedIn profile.",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/db38cd1a-56a4-4bdd-a2f7-0dea4db14008" },
         { label: "Case study", href: "https://www.youtube.com/watch?v=SM99roEBK2Q&t=62s" },
@@ -81,56 +80,43 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
     },
     {
       name: "Jacob Klug",
-      company: "Creme Digital",
+      company: "Founder, Creme Digital (exited)",
       about:
-        "Jacob is the founder of Creme Digital, an AI agency based out of Toronto that helps businesses launch their own SaaS products.",
-      result: "$56K generated in 2 weeks for their cohort offer.",
+        "Jacob founded Creme Digital, now exited, an AI agency based out of Toronto that helped businesses launch their own SaaS products. At the time he was launching a done-with-you cohort offer helping non-tech founders launch their first market-ready SaaS. We took care of the entire product build, the funnel and the LinkedIn go-to-market, and we closed $56K, 70% of which came from our LinkedIn work.",
+      result: "$56K in a 2-week sales window.",
       photo: "/images/clients/jacob-klug.webp",
       initials: "JK",
       size: "feat",
-      note: "A 2-week sales window, from a webinar and a big LinkedIn go-to-market push.",
-      links: [{ label: "Case study", href: "https://www.youtube.com/watch?v=ytaUBnrqwOY" }],
+      profile: "https://www.linkedin.com/in/jacob-klug-37b254156",
+      links: [
+        { label: "Case study", href: "https://www.youtube.com/watch?v=ytaUBnrqwOY" },
+        { label: "Profile", href: "https://www.linkedin.com/in/jacob-klug-37b254156" },
+      ],
     },
     {
       name: "Farhoon Asim",
-      company: "UK Jobs Institute",
-      about: "We set Farhoon up with an A-player sales rep.",
+      company: "Founder, UK Jobs Institute",
+      about:
+        "We set Farhoon up with an A-player sales rep. At the time he was running a low-ticket ed-tech community, and we helped him almost triple his pipeline by integrating an A-player sales rep that we recruited, hired and trained.",
       result: "Over $40K in sales in our first month working together.",
       photo: "/images/clients/farhoon-asim.webp",
       initials: "FA",
-      note: "Custom, bespoke hiring, recruitment and onboarding of a highly trained sales rep to manage his pipeline.",
-      links: [{ label: "Watch", href: "https://senja.io/p/instagram-q44/t/6c1457cc-73d0-4880-888d-0717f6982166" }],
-    },
-    {
-      name: "Josh Kuhnell",
-      company: "Omni Haus",
-      about: "Digital marketer and creator turned agency owner.",
-      result: "From $0 to $11K in cash collected on a completely new offer.",
-      photo: "/images/clients/senja/josh-kuhnell.webp",
-      initials: "JK",
-      logo: { src: "/logos/omni-haus.png", alt: "Omni Haus" },
-      shot: {
-        src: "/images/clients/proof/josh-stripe.jpg",
-        width: 909,
-        height: 1144,
-        alt: "Stripe overview for Josh Kuhnell, $11,038 succeeded in the last four weeks",
-      },
+      profile: "https://www.linkedin.com/in/farhoon-asim",
       links: [
-        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/cb76d626-e5da-4d4a-b18d-cdaa94418436" },
-        { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/8b4efc7b-9bd3-452c-beab-6882b3cc6398" },
-        { label: "Profile", href: "https://www.instagram.com/iamjoshkuhnell/" },
+        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/6c1457cc-73d0-4880-888d-0717f6982166" },
+        { label: "Profile", href: "https://www.linkedin.com/in/farhoon-asim" },
       ],
     },
     {
       name: "Benny Delemos",
-      company: "Contentpreneurs, formerly Optins.com",
-      about: "We recruited and placed a GTM lead in Benny's business.",
+      company: "Former Chief Operating Officer, Contentpreneurs (formerly Optins.com)",
+      about:
+        "We recruited and placed a go-to-market lead in Benny's business. A quick turnaround to build out the SDR team at his business consulting agency, which produced this result.",
       result: "$80K in deal value booked in less than 2 days.",
       photo: "/images/clients/benny-delemos.webp",
       initials: "BD",
       size: "feat",
       logo: { src: "/logos/optins.png", alt: "Optins" },
-      note: "A quick turnaround to build out the SDR team at his business consulting agency, which produced this result.",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/1831aebb-9937-4b1a-ac2c-a025f6bad305" },
         { label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDDKMltRCz/" },
@@ -138,60 +124,65 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
     },
     {
       name: "Jared Gisin",
-      company: "Aurum Alpha",
+      company: "Founder and CEO, Aurum Alpha",
       about:
-        "Jared is a former CTO and AWS engineering manager who came to us to build his own consultancy.",
-      result: "Over $32.5K in revenue closed from the offer we helped him create.",
+        "Jared is a former CTO and AWS engineering manager who came to us from a consultancy. We helped him build his LinkedIn from scratch and build out his business development systems, and we helped him close a $27.5K deal. He is now building a repeatable pipeline on LinkedIn.",
+      result: "$27.5K deal closed.",
       photo: "/images/clients/senja/jared-gisin.webp",
       initials: "JG",
       size: "feat",
       logo: { src: "/logos/aurum-alpha.png", alt: "Aurum Alpha" },
-      note: "LinkedIn go-to-market as he moved from CTO to a founder-led brand. We ran his go-to-market for him.",
+      profile: "https://www.linkedin.com/in/jaredgisin",
       shot: {
         src: "/images/clients/proof/jared-27500.webp",
         width: 600,
         height: 302,
         alt: "Message from Jared about selling a $27,500 offer to a customer from July",
       },
-      links: [{ label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/fd07306c-2077-4c6b-847b-d4c26ad94085" }],
+      links: [
+        { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/fd07306c-2077-4c6b-847b-d4c26ad94085" },
+        { label: "Profile", href: "https://www.linkedin.com/in/jaredgisin" },
+      ],
     },
     {
       name: "Sebastian Tostmann",
-      company: "Socialoop",
+      company: "Founder, Socialloop",
       about:
-        "Sebastian runs an agency building websites, platforms and back-end AI systems for SMBs in the UK and enterprise clients.",
-      result:
-        "Scaled to £15,000 and a remote team of 8 with cold outbound and inbound referral systems, hitting up to 20 B2B sales calls booked per week.",
+        "We built Sebastian a remote team of 8 and ran his entire business development process, including cold email and cold LinkedIn, booking around 20 B2B sales calls per week. He is now building frontier AI.",
+      result: "Around 20 B2B sales calls booked per week.",
       photo: "/images/clients/sebastian-tostmann.webp",
       initials: "ST",
       profile: "https://www.linkedin.com/in/sebastiantostmann/",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/075de0cd-c053-44d7-8bfe-1ec2615365a2" },
         { label: "Watch his case study", href: "https://www.youtube.com/watch?v=kcVE0Du-m00&t=47s" },
+        { label: "Profile", href: "https://www.linkedin.com/in/sebastiantostmann/" },
       ],
     },
     {
       name: "Victoria",
-      company: "DetoxTori",
+      company: "Founder, DetoxTori",
       about:
-        "Tori is a health practitioner who sells a high-ticket detox service and helps other practitioners grow their personal brands and sales.",
-      result:
-        "From 0 to 3 sales calls a week to an average of 3 sales calls a day, with her operations built out and an A-player sales rep hired.",
+        "Tori is a health practitioner who sells a high-ticket detox service and helps other practitioners grow their personal brands and sales. We built her entire backend sales system: a CRM, an SDR flow and sales strategies. We handled all of the custom onboarding management and built it to $45K.",
+      result: "$45K built with a custom backend sales system.",
       photo: "/images/clients/victoria-detoxtori.webp",
       initials: "VT",
       profile: "https://www.instagram.com/detoxtori/",
-      note: "A custom backend and sales system, with in-house management of a sales rep.",
-      links: [{ label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDCh5TNvXP/" }],
+      links: [
+        { label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDCh5TNvXP/" },
+        { label: "Profile", href: "https://www.instagram.com/detoxtori/" },
+      ],
     },
     {
       name: "Daniel Farrell",
-      company: "Te Dua",
-      about: "Daniel runs Te Dua, a media production agency in San Francisco.",
-      result: "$45K generated in 30 days.",
+      company: "Founder, Te Dua",
+      about:
+        "Daniel runs Te Dua, a media production agency in San Francisco. We positioned him as a strong authority through his content and ran his entire business development team with a go-to-market lead who handled everything. He closed $45K within 30 days and another $50K contract shortly after, all from our work on LinkedIn.",
+      result: "$45K generated in 30 days, then another $50K contract.",
       photo: "/images/clients/daniel-farrell-profile.webp",
       initials: "DF",
       profile: "https://www.linkedin.com/in/danielxfarrell",
-      links: [],
+      links: [{ label: "Profile", href: "https://www.linkedin.com/in/danielxfarrell" }],
     },
   ],
 };
