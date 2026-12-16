@@ -290,7 +290,7 @@ export const pricing = {
     {
       id: "content",
       name: "Content & Personal Branding",
-      price: "$4K",
+      price: "$3,995",
       cadence: "/month",
       featured: false,
       badge: "",
@@ -306,14 +306,14 @@ export const pricing = {
     {
       id: "outreach",
       name: "Content + Outreach",
-      price: "$6K",
+      price: "$5,995",
       cadence: "/month, recurring",
       featured: true,
       badge: "Most popular",
       cta: "Book a call with the team",
       lead: "Everything in Content, plus outreach that books the calls.",
       items: [
-        "Everything in the $4K plan",
+        "Everything in the $3,995 plan",
         "Personal outreach to ideal buyers",
         "Replies managed and qualified",
         "Booked calls on your calendar",

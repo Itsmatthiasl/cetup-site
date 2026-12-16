@@ -1125,6 +1125,7 @@ footer { border-top: 1px solid var(--line); }
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1;
+  white-space: nowrap;
 }
 .price .amt span {
   display: block;
