@@ -243,6 +243,16 @@ function PostCard({ post, originalLabel }: { post: ProposalPost; originalLabel: 
         </span>
       </header>
       <Excerpt excerpt={post.excerpt} />
+      {post.image ? (
+        <Image
+          src={post.image.src}
+          alt={post.image.alt}
+          width={post.image.width}
+          height={post.image.height}
+          className={"pr-shot" + (post.image.height > post.image.width ? " tall" : "")}
+          loading="lazy"
+        />
+      ) : null}
       <footer className="pr-foot">
         <span className="pr-metrics">
           {post.metrics.map((metric) => (
@@ -293,7 +303,9 @@ function Excerpt({ excerpt }: { excerpt: ProposalExcerpt }) {
     <div className="pr-body pr-lines">
       {excerpt.lines.map((line, index) =>
         line ? (
-          <p key={index}>{line}</p>
+          <p key={index} className={line === "..." ? "pr-ellip" : undefined}>
+            {line}
+          </p>
         ) : (
           <span key={index} className="pr-gap" aria-hidden="true" />
         ),

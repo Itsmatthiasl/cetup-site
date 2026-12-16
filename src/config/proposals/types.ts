@@ -61,6 +61,13 @@ export type ProposalExcerpt =
 
 export type ProposalPostSize = "xl" | "lg" | "md" | "sm";
 
+export type ProposalPostImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 export type ProposalPost = {
   id: string;
   author: string;
@@ -73,6 +80,7 @@ export type ProposalPost = {
   span: 2 | 3 | 4;
   size: ProposalPostSize;
   excerpt: ProposalExcerpt;
+  image?: ProposalPostImage;
   metrics: ProposalMetric[];
 };
 
