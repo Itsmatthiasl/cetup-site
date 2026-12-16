@@ -65,7 +65,8 @@ export const luisProposal = {
     ],
   },
   video: {
-    label: "Video",
+    loomId: "574480d6dad6474ca9eb2c256e39e408",
+    title: "Custom LinkedIn Content and Pipeline Proposal",
     caption: "A quick walkthrough from me.",
   },
   understood: {

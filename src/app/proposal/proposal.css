@@ -35,59 +35,36 @@
 .pr-jumps a:hover { color: var(--tx); border-color: var(--lime); }
 
 .pr-video-sec { padding: 8px var(--pr-gutter) 72px; }
-.pr-poster {
+.pr-loom {
   position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: 560px;
-  border-radius: 18px;
-  border: 1px solid var(--line2);
-  background:
-    radial-gradient(ellipse 55% 70% at 50% 42%, rgba(184, 255, 92, 0.16), transparent 62%),
-    var(--card);
-  box-shadow: var(--win-shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 16px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
   overflow: hidden;
-  padding: 28px;
+  border: 1px solid rgba(184, 255, 92, 0.35);
+  background: var(--card);
+  box-shadow: var(--win-shadow);
 }
-.pr-poster::before {
-  content: "";
+.pr-loom iframe {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000, transparent 72%);
-  opacity: 0.55;
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
-.pr-poster > * { position: relative; }
-.pr-poster .mono { position: absolute; top: 18px; left: 18px; }
-.pr-play {
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--lime);
-  background: rgba(11, 11, 12, 0.45);
-  border: 1px solid rgba(184, 255, 92, 0.45);
-  box-shadow: 0 10px 40px -16px rgba(184, 255, 92, 0.7);
+.pr-video-note {
+  margin: 14px 0 0;
+  color: var(--tx3);
+  font-size: 14px;
+  line-height: 1.45;
 }
-.pr-poster p {
-  margin: 0;
-  max-width: 14em;
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  text-wrap: balance;
+.pr-loom-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--tx3);
+  font-size: 13.5px;
 }
+.pr-loom-link:hover { color: var(--lime-ink); }
 
 .pr-sec {
   border-top: 1px solid var(--line);
@@ -677,7 +654,6 @@
   .pr-amt { font-size: 24px; }
   .pr-rates th,
   .pr-rates td { padding: 14px 12px; }
-  .pr-poster { aspect-ratio: 4 / 5; max-height: none; border-radius: 16px; }
   .pr-cols { grid-template-columns: 1fr 1fr; gap: 8px; }
   .pr-col li { font-size: 12.5px; }
   .pr-foot { flex-direction: column; align-items: flex-start; }

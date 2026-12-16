@@ -86,6 +86,13 @@ export type ProposalPost = {
 
 export type ProposalSection = { id: string; index: string; title: string };
 
+/** When omitted, the proposal renders no video slot. */
+export type ProposalVideo = {
+  loomId: string;
+  title: string;
+  caption?: string;
+};
+
 export type Proposal = {
   meta: { title: string; description: string; path: string };
   hero: {
@@ -94,7 +101,7 @@ export type Proposal = {
     sub: string;
     jumps: ProposalJump[];
   };
-  video: { label: string; caption: string };
+  video?: ProposalVideo;
   understood: ProposalSection & {
     points: ProposalPoint[];
     closer: string;

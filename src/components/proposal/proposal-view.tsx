@@ -18,15 +18,28 @@ export function ProposalView({ proposal }: { proposal: Proposal }) {
           </nav>
         </section>
 
-        <section className="pr-video-sec" aria-labelledby="pr-video-caption">
-          <div className="pr-poster">
-            <span className="mono">{proposal.video.label}</span>
-            <span className="pr-play" aria-hidden="true">
-              <PlayIcon />
-            </span>
-            <p id="pr-video-caption">{proposal.video.caption}</p>
-          </div>
-        </section>
+        {proposal.video ? (
+          <section className="pr-video-sec" aria-label={proposal.video.title}>
+            <div className="pr-loom">
+              <iframe
+                src={"https://www.loom.com/embed/" + proposal.video.loomId}
+                allowFullScreen
+                allow="fullscreen; autoplay"
+                loading="lazy"
+                title={proposal.video.title}
+              />
+            </div>
+            {proposal.video.caption ? <p className="pr-video-note">{proposal.video.caption}</p> : null}
+            <a
+              className="pr-loom-link"
+              href={"https://www.loom.com/share/" + proposal.video.loomId}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Watch on Loom
+            </a>
+          </section>
+        ) : null}
 
         <Section {...proposal.understood}>
           <div className="pr-points">
@@ -311,14 +324,6 @@ function Excerpt({ excerpt }: { excerpt: ProposalExcerpt }) {
         ),
       )}
     </div>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-      <path d="M8.2 6.2v9.6L16.4 11 8.2 6.2z" fill="currentColor" />
-    </svg>
   );
 }
 
