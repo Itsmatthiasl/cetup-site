@@ -74,6 +74,7 @@ export function ProposalView({ proposal }: { proposal: Proposal }) {
         </Section>
 
         <Section {...proposal.copywriting}>
+          {proposal.copywriting.listNote ? <p className="pr-list-note">{proposal.copywriting.listNote}</p> : null}
           <div className="pr-rates">
             <table>
               <caption className="pr-sr">Copywriting prices</caption>
@@ -90,8 +91,13 @@ export function ProposalView({ proposal }: { proposal: Proposal }) {
                       <span className="pr-vol">{row.postsPerWeek}</span>
                     </th>
                     <td>
+                      {row.listPrice ? (
+                        <s className="pr-was">
+                          <span className="pr-sr">List </span>
+                          {row.listPrice}
+                        </s>
+                      ) : null}
                       <span className="pr-amt">{row.monthly}</span>
-                      {row.firstMonth ? <span className="pr-deal">{row.firstMonth}</span> : null}
                     </td>
                   </tr>
                 ))}

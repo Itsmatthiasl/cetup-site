@@ -26,8 +26,8 @@ export type ProposalStep = {
 export type ProposalPriceRow = {
   postsPerWeek: number;
   monthly: string;
-  /** Full phrase, only on the row that has a first-month concession. */
-  firstMonth?: string;
+  /** Struck list price, when this row is priced below list. */
+  listPrice?: string;
   featured?: boolean;
 };
 
@@ -96,6 +96,7 @@ export type Proposal = {
   copywriting: ProposalSection & {
     volumeLabel: string;
     priceLabel: string;
+    listNote?: string;
     rows: ProposalPriceRow[];
     includesLabel: string;
     includes: string[];

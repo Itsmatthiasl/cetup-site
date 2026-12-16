@@ -6,11 +6,11 @@ import type { Proposal } from "@/config/proposals/types";
  * Metrics and posts are only those in the 16 Dec 2026 proof notes.
  * Excerpts are the real posts, cut short where the post is long.
  * Daniel's "I'm 20" post is shown in full. His bloodline post is not here.
- * Jacob's posts are his. This page does not say Cetup wrote them.
+ * Jacob's cards are his September and October 2025 posts, which we wrote.
  * No MRR. No Daniel or Antimatter revenue or fundraising figures.
  *
  * Luis-specific: hero, video, what I understood, why I like this,
- * the first-month price, the bento order, and the follow-up time.
+ * his copywriting price, the bento order, and the follow-up time.
  * The price ladder, included list, pipeline offers, proof stats,
  * and section order are the reusable offer.
  */
@@ -91,7 +91,7 @@ export const luisProposal = {
       {
         kicker: "Step 1",
         title: "One week of content, free.",
-        body: "A short interview, then we write a week of posts for you. You see how we write, how we work and how it performs. No cost, no commitment.",
+        body: "A short interview, then we write 4 posts for you. You see how we write, how we work and how it performs. No cost, no commitment.",
       },
       {
         kicker: "Step 2",
@@ -112,11 +112,11 @@ export const luisProposal = {
     title: "Copywriting",
     volumeLabel: "Posts a week",
     priceLabel: "Per month",
+    listNote: "List price is $4,000 a month for 4 to 5 posts a week.",
     rows: [
-      { postsPerWeek: 5, monthly: "$4,000", firstMonth: "Your first month: $3,000", featured: true },
-      { postsPerWeek: 4, monthly: "$3,500" },
-      { postsPerWeek: 3, monthly: "$2,750" },
-      { postsPerWeek: 2, monthly: "$2,000" },
+      { postsPerWeek: 4, listPrice: "$4,000", monthly: "$3,000", featured: true },
+      { postsPerWeek: 3, monthly: "$2,250" },
+      { postsPerWeek: 2, monthly: "$1,500" },
     ],
     includesLabel: "Every volume includes:",
     includes: [
@@ -129,7 +129,7 @@ export const luisProposal = {
     ],
     yourPartLabel: "Your part",
     yourPart: "45 minutes with us every two weeks. Weekly is even better.",
-    close: "Five a week is where I'd start. It's the fastest way to find your voice and what lands.",
+    close: "Four a week is where I'd start. It's the fastest way to find your voice and what lands.",
   },
   pipeline: {
     id: "pipeline",
@@ -138,7 +138,7 @@ export const luisProposal = {
     offers: [
       {
         name: "Outbound",
-        price: "$4,000",
+        price: "$5,000",
         cadence: "a month",
         body: "A GTM lead runs outbound for you and books calls with everyone who comes in from the campaigns, straight to your closers. Your existing audience is not included.",
       },
@@ -182,7 +182,7 @@ export const luisProposal = {
     index: "07",
     title: "How we write",
     intro:
-      "A few formats that have worked really well, and some of mine. Have a look at how they read. Short lines, one sharp idea, a real story behind it.",
+      "A few posts we've written that worked, and some of mine. Have a look at how they read. Short lines, one sharp idea, a real story behind it.",
     originalLabel: "Original post",
     posts: [
       {

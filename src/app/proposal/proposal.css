@@ -244,24 +244,27 @@
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
+.pr-list-note {
+  margin: 0 0 14px;
+  color: var(--tx2);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.pr-was {
+  margin-right: 12px;
+  color: var(--tx3);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 2px;
+}
 .pr-amt {
-  display: block;
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-.pr-deal {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--lime);
-  color: #111;
-  font-size: 13.5px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
+.pr-rates tr.hot .pr-amt { color: var(--lime); }
 .pr-subh { margin: 28px 0 0; font-size: 15px; }
 .pr-includes {
   list-style: none;
@@ -649,6 +652,7 @@
   .pr-stats b { font-size: 26px; }
   .pr-stats span { font-size: 12.5px; }
   .pr-vol { font-size: 28px; }
+  .pr-was { font-size: 16px; margin-right: 8px; }
   .pr-amt { font-size: 24px; }
   .pr-rates th,
   .pr-rates td { padding: 14px 12px; }
