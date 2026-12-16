@@ -26,9 +26,9 @@ export const placeholders = {
 export const site = {
   name: "Cetup",
   url: "https://cetup.io",
-  title: "Cetup · 9 more contracts in 90 days",
-  description: "Cetup builds LinkedIn brand authority and pipeline for ambitious founders.",
-  ogTitle: "9 more contracts in 90 days. Or you don’t pay.",
+  title: "Cetup · Your outreach and your marketing, run by one team.",
+  description: "More booked calls and more authority, without you running either.",
+  ogTitle: "Your outreach and your marketing, run by one team.",
   locale: "en_US",
 } as const;
 
@@ -151,9 +151,9 @@ export const quotes = [
 
 export const hero = {
   pill: "Trusted by 50+ teams across the world",
-  titleLead: "9 more contracts in 90 days.",
-  titleRest: "Or you don’t pay.",
-  sub: "Cetup builds LinkedIn brand authority and pipeline for ambitious founders.",
+  titleLead: "Your outreach and your marketing,",
+  titleRest: "run by one team.",
+  sub: "More booked calls and more authority, without you running either.",
   primary: "Book a call",
   micro: "Intro call · For founders, GTM leads and fractional execs",
 } as const;

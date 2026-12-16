@@ -80,6 +80,7 @@ export function SectionNav() {
 
   return (
     <nav className="secnav" aria-label="On this page">
+      <div className="frame in">
       <div className="secnav-scroll" ref={trackRef}>
         <span
           className="secnav-pill"
@@ -97,6 +98,7 @@ export function SectionNav() {
             {link.label}
           </a>
         ))}
+      </div>
       </div>
       <div className="secnav-progress" aria-hidden="true">
         <span ref={barRef} />
