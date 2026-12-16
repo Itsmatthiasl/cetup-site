@@ -340,20 +340,15 @@ export const pricing = {
 
 export const founder = {
   name: "Matthias Laroche",
-  kicker: "Behind Cetup",
-  title: "Matthias.",
-  titleRest: "Founder of Cetup.",
+  kicker: "Founder's note",
+  title: "Founder's note",
+  titleRest: "",
   paragraphs: [
-    "I spent the last year trying every growth strategy I could: ads, content, cold outbound, cold email. The strongest results came from two things working together: content that tells your real story, and personal outreach led by a human who listens.",
-    "Sales conversations feel easier because people already understand who you are and why they’re talking to you. That’s what we build and run at Cetup.",
+    "We're living in an amazing time for go-to-market, where software can now amplify taste, empathy, and also understanding of lead psychology to bonkers levels of volume.",
+    "All people need now are the right information and infrastructure, as well as a strong go-to-market lead running their outbound to be able to book in loads of calls at a high volume. At the same time they can position themselves as a strong authority through their founder-led content to build trust. Both of the processes work together and my goal is to enable that for every client that we work with.",
   ],
-  emphasis:
-    "The strongest results came from two things working together:",
-  stats: [
-    { value: "45 min", label: "of your time, every two weeks" },
-    { value: "In-house", label: "a GTM lead from day one" },
-    { value: "Yours", label: "the content and the system" },
-  ],
+  emphasis: "",
+  stats: [],
 } as const;
 
 export const faqs = [

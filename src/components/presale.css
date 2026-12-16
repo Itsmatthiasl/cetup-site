@@ -515,6 +515,7 @@
 .ps-price h3 { margin: 0; font-size: 16px; font-weight: 600; }
 .ps-price .amt { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; margin: 16px 0 8px; white-space: nowrap; }
 .ps-price .cta { margin-top: 18px; width: 100%; }
+.ps-cta-row { padding: 8px 56px 56px; }
 .ps-price .amt span { font-size: 14px; font-weight: 400; color: var(--tx3); margin-left: 6px; letter-spacing: 0; }
 .ps-price .lead { margin: 0; color: var(--tx2); font-size: 15px; line-height: 1.55; }
 .ps-note { padding: 24px 56px 72px; margin: 0; color: var(--tx2); font-size: 15px; }
@@ -553,6 +554,7 @@
   .ps-stats div { border-bottom: 1px solid var(--line); padding: 24px 20px 28px; }
   .ps-stats div:nth-child(2n) { border-right: 0; }
   .ps-prices { grid-template-columns: 1fr; padding: 0 20px; }
+  .ps-cta-row { padding: 8px 20px 40px; }
   .ps-note, .ps-faq { padding-left: 20px; padding-right: 20px; }
   .ps-week, .pv-week { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .pv { max-height: none; }

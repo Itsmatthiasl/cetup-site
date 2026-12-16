@@ -1,7 +1,5 @@
 import Image from "next/image";
 import {
-  presaleHero,
-  caseStudies,
   presaleIntro,
   howWeHelp,
   setupPhase,
@@ -15,7 +13,6 @@ import {
   proof,
   presalePricing,
   questions,
-  nextSteps,
 } from "@/config/presale";
 import { TeamDiagram } from "@/components/team-diagram";
 import { BookLink } from "@/components/book-link";
@@ -24,73 +21,6 @@ import "@/components/presale.css";
 export function PresaleBody() {
   return (
     <>
-        <section className="hero ps-hero" aria-labelledby="ps-title">
-          <span className="tag">{presaleHero.pill}</span>
-          <h1 id="ps-title">
-            <span className="line">{presaleHero.title}</span>
-            <span className="line promise">{presaleHero.titleRest}</span>
-          </h1>
-          <p className="sub">{presaleHero.sub}</p>
-          <div className="micro">{presaleHero.micro}</div>
-          <FlowStrip />
-        </section>
-
-        <section className="ps-sec" id="results" aria-labelledby="ps-cases">
-          <div className="sh">
-            <span className="lab">{caseStudies.kicker}</span>
-            <h2 id="ps-cases">
-              {caseStudies.title} <span className="g">{caseStudies.titleRest}</span>
-            </h2>
-            <p className="ps-lead">{caseStudies.intro}</p>
-          </div>
-          <div className="ps-cases">
-            {caseStudies.items.map((c) => (
-              <article key={c.name} className="ps-case">
-                <div className="ps-case-head">
-                  {c.photo ? (
-                    <Image src={c.photo} alt="" width={44} height={44} className="ps-av" />
-                  ) : (
-                    <span className="ps-av ps-av-i" aria-hidden="true">{c.initials}</span>
-                  )}
-                  <div>
-                    {c.profile ? (
-                      <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
-                        <b>{c.name}</b>
-                      </a>
-                    ) : (
-                      <b>{c.name}</b>
-                    )}
-                    <small className="ps-co">
-                      {c.logo ? (
-                        <Image
-                          src={c.logo.src}
-                          alt={c.logo.alt}
-                          width={c.logo.wide ? 120 : 32}
-                          height={32}
-                          className={c.logo.wide ? "wide" : "sq"}
-                        />
-                      ) : null}
-                      {c.company}
-                    </small>
-                  </div>
-                </div>
-                <p className="ps-result">{c.result}</p>
-                <p className="ps-about">{c.about}</p>
-                {c.links.length > 0 ? (
-                  <div className="ps-links">
-                    {c.links.map((link) => (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
-              </article>
-            ))}
-          </div>
-          <p className="ps-note">{caseStudies.close}</p>
-        </section>
-
         <section className="ps-sec ps-intro" id="who" aria-labelledby="ps-who">
           <div className="sh">
             <span className="lab">{presaleIntro.kicker}</span>
@@ -258,6 +188,9 @@ export function PresaleBody() {
                 <IntentVisual />
               </figure>
             </div>
+            <div className="ps-cta-row">
+              <BookLink className="btn pri lg">Book a call</BookLink>
+            </div>
           </div>
 
           <div id="running" className="ps-phase flip">
@@ -292,6 +225,9 @@ export function PresaleBody() {
             <TeamDiagram title={yourTeam.together.title} branches={yourTeam.together.branches} people={2} />
           </div>
           <p className="ps-note">{yourTeam.close}</p>
+          <div className="ps-cta-row">
+            <BookLink className="btn pri lg">Book a call</BookLink>
+          </div>
         </section>
 
         <section className="ps-sec" id="you" aria-labelledby="ps-you">
@@ -382,37 +318,29 @@ export function PresaleBody() {
           </div>
           <p className="ps-note">{presalePricing.note}</p>
         </section>
-
-        <section className="ps-sec" id="questions" aria-labelledby="ps-questions">
-          <div className="sh">
-            <span className="lab">{questions.kicker}</span>
-            <h2 id="ps-questions">{questions.title}</h2>
-          </div>
-          <div className="ps-faq">
-            {questions.items.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="ps-sec ps-next" id="next" aria-labelledby="ps-nextt">
-          <div className="sh">
-            <span className="lab">{nextSteps.kicker}</span>
-            <h2 id="ps-nextt">{nextSteps.title}</h2>
-            <ol className="ps-steps">
-              {nextSteps.items.map((s, i) => (
-                <li key={s}>
-                  <span className="ps-dot">{i + 1}</span>
-                  <p>{s}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
     </>
+  );
+}
+
+const duplicateQuestions = new Set(["Will it sound like me?", "I don't have time."]);
+
+export function PresaleObjections() {
+  const items = questions.items.filter((item) => !duplicateQuestions.has(item.q));
+  return (
+    <section className="ps-sec" id="questions" aria-labelledby="ps-questions">
+      <div className="sh">
+        <span className="lab">{questions.kicker}</span>
+        <h2 id="ps-questions">{questions.title}</h2>
+      </div>
+      <div className="ps-faq">
+        {items.map((item) => (
+          <details key={item.q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -498,19 +426,6 @@ function ChannelMarks() {
             />
           </span>
           {mark.name}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function FlowStrip() {
-  return (
-    <div className="ps-flow">
-      {presaleHero.flow.map((label, i) => (
-        <span key={label} className={i === presaleHero.flow.length - 1 ? "lime" : ""}>
-          {i > 0 ? <i className="ps-flow-line" /> : null}
-          {label}
         </span>
       ))}
     </div>
