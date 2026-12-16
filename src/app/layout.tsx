@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/site-header";
@@ -66,6 +67,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="dark" className={`${geist.variable} ${geistMono.variable}`}>
       <body id="top">
+        <Script id="presale-theme" strategy="beforeInteractive">
+          {`(function(){try{var path=location.pathname.replace(/\\/index\\.html$/,"").replace(/\\.html$/,"").replace(/\\/$/,"")||"/";if(path!=="/presale")return;var theme=localStorage.getItem("cetup-presale-theme");if(theme==="light"||theme==="dark")document.documentElement.setAttribute("data-theme",theme);}catch(e){}})();`}
+        </Script>
         <a className="skip" href="#content">
           Skip to content
         </a>
