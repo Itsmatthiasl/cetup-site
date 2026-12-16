@@ -154,8 +154,8 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       name: "Victoria",
       company: "Founder, DetoxTori",
       about:
-        "Tori is a health practitioner who sells a high-ticket detox service and helps other practitioners grow their personal brands and sales. We built her entire backend sales system: a CRM, an SDR flow and sales strategies. We handled all of the custom onboarding management and built it to $45K.",
-      result: "$45K built with a custom backend sales system.",
+        "Tori is a health practitioner who sells a high-ticket detox service and helps other practitioners grow their personal brands and sales. We built her entire backend sales system: a CRM, an SDR flow and sales strategies. We handled all of the custom onboarding management and booked over 7 demos daily.",
+      result: "Over 7 demos booked daily.",
       photo: "/images/clients/victoria-detoxtori.webp",
       initials: "VT",
       profile: "https://www.instagram.com/detoxtori/",
