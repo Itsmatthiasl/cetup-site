@@ -269,9 +269,10 @@ img { display: block; max-width: 100%; }
 .hero .sub {
   font-size: clamp(17px, 1.45vw, 20px);
   color: var(--tx2);
-  max-width: 600px;
+  max-width: 640px;
   margin: 22px auto 0;
   line-height: 1.5;
+  text-wrap: balance;
 }
 .hero .ctas, .final .ctas { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 .final .ctas { justify-content: flex-start; margin-top: 28px; }
