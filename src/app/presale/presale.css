@@ -60,20 +60,36 @@
 }
 
 /* Case studies */
-.ps-cases {
+.ps-cases { border-top: 1px solid var(--line); }
+.ps-case-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+  border-bottom: 1px solid var(--line);
 }
+.ps-case-row.solo { grid-template-columns: 1fr; }
 .ps-case {
   padding: 28px 32px 32px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
-.ps-case:nth-child(3n) { border-right: 0; }
+.ps-note-side {
+  padding: 32px 32px 32px 28px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.ps-note-side p { margin: 0; color: var(--tx2); font-size: 15.5px; line-height: 1.55; }
+.ps-name { display: inline-flex; }
+.ps-name:focus-visible,
+.ps-links a:focus-visible {
+  outline: 2px solid var(--lime-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
 .ps-case-head { display: flex; align-items: center; gap: 12px; }
 .ps-case-head b { display: block; font-size: 15px; font-weight: 600; }
 .ps-case-head small { display: block; font-size: 13px; color: var(--tx3); margin-top: 2px; }
@@ -106,8 +122,8 @@
 .ps-shot {
   width: 100%;
   height: auto;
-  max-height: 280px;
-  object-fit: cover;
+  max-height: 360px;
+  object-fit: contain;
   object-position: top;
   border-radius: 12px;
   border: 1px solid var(--line2);
@@ -449,8 +465,9 @@
 
 @media (max-width: 860px) {
   .ps-nav { top: 64px; padding: 10px 16px; }
-  .ps-cases { grid-template-columns: 1fr; }
-  .ps-case { border-right: 0; padding: 24px 20px; }
+  .ps-case-row, .ps-case-row.solo { grid-template-columns: 1fr; }
+  .ps-case { padding: 24px 20px; }
+  .ps-note-side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 20px 28px; }
   .ps-timeline { grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 20px 40px; }
   .ps-timeline::before { display: none; }
   .ps-phase, .ps-phase.flip { grid-template-columns: 1fr; gap: 28px; padding: 40px 20px; }

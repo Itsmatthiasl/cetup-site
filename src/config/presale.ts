@@ -3,8 +3,9 @@
  * Sent to leads before their call. All copy lives here.
  *
  * Result lines are the approved figures already on the page.
- * Do not swap in a rewritten figure. No MRR. No Daniel Farrell
- * or Antimatter. No "one million" client-results claim.
+ * Do not swap in a rewritten figure. No MRR. No Antimatter.
+ * Daniel Farrell: only "$45K generated in 30 days." is approved.
+ * No "one million" client-results claim.
  * Links are only ones confirmed opened or returned by the Senja API.
  * Search-only profiles and unconfirmed Instagram handles stay off.
  */
@@ -48,6 +49,8 @@ export type CaseStudy = {
   initials: string;
   shot?: CaseShot;
   logo?: CaseLogo;
+  profile?: string;
+  note?: string;
   links: CaseLink[];
 };
 
@@ -67,6 +70,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       photo: "/images/clients/senja/sol-hyde.webp",
       initials: "SH",
       logo: { src: "/logos/free-thinkers-club.jpg", alt: "The Free Thinkers Club", wide: true },
+      note: "A fully automated sales process, run for him on Instagram and on his LinkedIn profile.",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/db38cd1a-56a4-4bdd-a2f7-0dea4db14008" },
         { label: "Case study", href: "https://www.youtube.com/watch?v=SM99roEBK2Q&t=62s" },
@@ -81,6 +85,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "$56K generated in 2 weeks for their cohort offer.",
       photo: "/images/clients/jacob-klug.webp",
       initials: "JK",
+      note: "A 2-week sales window, from a webinar and a big LinkedIn go-to-market push.",
       links: [{ label: "Case study", href: "https://www.youtube.com/watch?v=ytaUBnrqwOY" }],
     },
     {
@@ -90,6 +95,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       result: "Over $40K in sales in our first month working together.",
       photo: "/images/clients/farhoon-asim.webp",
       initials: "FA",
+      note: "Custom, bespoke hiring, recruitment and onboarding of a highly trained sales rep to manage his pipeline.",
       links: [{ label: "Watch", href: "https://senja.io/p/instagram-q44/t/6c1457cc-73d0-4880-888d-0717f6982166" }],
     },
     {
@@ -120,6 +126,7 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       photo: "/images/clients/benny-delemos.webp",
       initials: "BD",
       logo: { src: "/logos/optins.png", alt: "Optins" },
+      note: "A quick turnaround to build out the SDR team at his business consulting agency, which produced this result.",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/1831aebb-9937-4b1a-ac2c-a025f6bad305" },
         { label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDDKMltRCz/" },
@@ -134,11 +141,12 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
       photo: "/images/clients/senja/jared-gisin.webp",
       initials: "JG",
       logo: { src: "/logos/aurum-alpha.png", alt: "Aurum Alpha" },
+      note: "LinkedIn go-to-market as he moved from CTO to a founder-led brand. We ran his go-to-market for him.",
       shot: {
-        src: "/images/clients/proof/jared-5k.jpg",
-        width: 956,
-        height: 452,
-        alt: "Message from Jared: cash in hand, he paid me $5k today",
+        src: "/images/clients/proof/jared-27500.webp",
+        width: 600,
+        height: 302,
+        alt: "Message from Jared about selling a $27,500 offer to a customer from July",
       },
       links: [{ label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/fd07306c-2077-4c6b-847b-d4c26ad94085" }],
     },
@@ -149,11 +157,12 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
         "Sebastian runs an agency building websites, platforms and back-end AI systems for SMBs in the UK and enterprise clients.",
       result:
         "Scaled to £15,000 and a remote team of 8 with cold outbound and inbound referral systems, hitting up to 20 B2B sales calls booked per week.",
-      photo: "",
+      photo: "/images/clients/sebastian-tostmann.webp",
       initials: "ST",
+      profile: "https://www.linkedin.com/in/sebastiantostmann/",
       links: [
         { label: "Watch", href: "https://senja.io/p/instagram-q44/t/075de0cd-c053-44d7-8bfe-1ec2615365a2" },
-        { label: "Case study", href: "https://www.youtube.com/watch?v=kcVE0Du-m00&t=41s" },
+        { label: "Watch his case study", href: "https://www.youtube.com/watch?v=kcVE0Du-m00&t=47s" },
       ],
     },
     {
@@ -163,28 +172,21 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
         "Tori is a health practitioner who sells a high-ticket detox service and helps other practitioners grow their personal brands and sales.",
       result:
         "From 0 to 3 sales calls a week to an average of 3 sales calls a day, with her operations built out and an A-player sales rep hired.",
-      photo: "",
+      photo: "/images/clients/victoria-detoxtori.webp",
       initials: "VT",
+      profile: "https://www.instagram.com/detoxtori/",
+      note: "A custom backend and sales system, with in-house management of a sales rep.",
       links: [{ label: "Post", href: "https://www.instagram.com/cetup.consulting/p/DKDCh5TNvXP/" }],
     },
     {
-      name: "Cameron",
-      company: "Artist and creator, 200K+ followers",
-      about: "Cam came to us to launch a mentoring offer helping artists launch and monetise a personal brand.",
-      result: "First £6K sale within three days of joining.",
-      photo: "/images/clients/senja/cameron-carnegie-brown.webp",
-      initials: "C",
-      shot: {
-        src: "/images/clients/proof/cameron-6k.jpg",
-        width: 1100,
-        height: 409,
-        alt: "Messages from Cameron: first sale on the new offer, a £6k program with a £500 deposit",
-      },
-      links: [
-        { label: "Watch", href: "https://senja.io/p/instagram-q44/t/cdf5b7c4-7d09-474b-ab94-234ffd095d26" },
-        { label: "Screenshot", href: "https://senja.io/p/instagram-q44/t/af2ec392-1585-4c89-a961-970d719c40ac" },
-        { label: "Profile", href: "https://www.instagram.com/camtholomew_the_first/" },
-      ],
+      name: "Daniel Farrell",
+      company: "Te Dua",
+      about: "Daniel runs Te Dua, a media production agency in San Francisco.",
+      result: "$45K generated in 30 days.",
+      photo: "/images/clients/daniel-farrell-profile.webp",
+      initials: "DF",
+      profile: "https://www.linkedin.com/in/danielxfarrell",
+      links: [],
     },
   ],
 };

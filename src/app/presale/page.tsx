@@ -61,50 +61,66 @@ export default function PresalePage() {
           </div>
           <div className="ps-cases">
             {caseStudies.items.map((c) => (
-              <article key={c.name} className="ps-case">
-                <div className="ps-case-head">
-                  {c.photo ? (
-                    <Image src={c.photo} alt={c.name} width={44} height={44} className="ps-av" />
-                  ) : (
-                    <span className="ps-av ps-av-i" aria-hidden="true">
-                      {c.initials}
-                    </span>
-                  )}
-                  <div>
-                    <b>{c.name}</b>
-                    <small className="ps-co">
-                      {c.logo ? (
-                        <Image
-                          src={c.logo.src}
-                          alt={c.logo.alt}
-                          width={c.logo.wide ? 120 : 32}
-                          height={32}
-                          className={c.logo.wide ? "wide" : "sq"}
-                        />
-                      ) : null}
-                      {c.company}
-                    </small>
+              <div key={c.name} className={"ps-case-row" + (c.note ? "" : " solo")}>
+                <article className="ps-case">
+                  <div className="ps-case-head">
+                    {c.photo ? (
+                      <Image src={c.photo} alt="" width={44} height={44} className="ps-av" />
+                    ) : (
+                      <span className="ps-av ps-av-i" aria-hidden="true">
+                        {c.initials}
+                      </span>
+                    )}
+                    <div>
+                      {c.profile ? (
+                        <a className="ps-name" href={c.profile} target="_blank" rel="noopener noreferrer">
+                          <b>{c.name}</b>
+                        </a>
+                      ) : (
+                        <b>{c.name}</b>
+                      )}
+                      <small className="ps-co">
+                        {c.logo ? (
+                          <Image
+                            src={c.logo.src}
+                            alt={c.logo.alt}
+                            width={c.logo.wide ? 120 : 32}
+                            height={32}
+                            className={c.logo.wide ? "wide" : "sq"}
+                          />
+                        ) : null}
+                        {c.company}
+                      </small>
+                    </div>
                   </div>
-                </div>
-                <p className="ps-result">{c.result}</p>
-                <p className="ps-about">{c.about}</p>
-                {c.shot ? (
-                  <Image
-                    src={c.shot.src}
-                    alt={c.shot.alt}
-                    width={c.shot.width}
-                    height={c.shot.height}
-                    className="ps-shot"
-                  />
+                  <p className="ps-result">{c.result}</p>
+                  <p className="ps-about">{c.about}</p>
+                  {c.shot ? (
+                    <Image
+                      src={c.shot.src}
+                      alt={c.shot.alt}
+                      width={c.shot.width}
+                      height={c.shot.height}
+                      className="ps-shot"
+                    />
+                  ) : null}
+                  {c.links.length > 0 ? (
+                    <div className="ps-links">
+                      {c.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+                {c.note ? (
+                  <aside className="ps-note-side">
+                    <span className="mono">How we did it</span>
+                    <p>{c.note}</p>
+                  </aside>
                 ) : null}
-                <div className="ps-links">
-                  {c.links.map((link) => (
-                    <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </article>
+              </div>
             ))}
           </div>
           <p className="ps-note">{caseStudies.close}</p>
