@@ -67,6 +67,7 @@ export default function PresalePage() {
               const video = c.links.find((link) => link.href.includes("youtube.com"))
                 ?? c.links.find((link) => /^watch/i.test(link.label));
               const otherLinks = c.links.filter((link) => link !== video);
+              const thumb = thumbs[tile];
               return (
                 <article key={c.name} className={"ps-tile tile-" + tile} data-tile={tile}>
                   <div className="ps-case-head">
@@ -89,13 +90,13 @@ export default function PresalePage() {
                   </div>
                   <p className="ps-result">{c.result}</p>
                   <p className="ps-about">{c.about}</p>
-                  {video ? (
-                    <a className="ps-play" href={video.href} target="_blank" rel="noopener noreferrer">
-                      <span className="ps-play-bg" style={c.photo ? { backgroundImage: `url(${c.photo})` } : undefined} />
+                  {video && thumb ? (
+                    <a className={"ps-play" + (tile === "josh" ? " compact" : "")} href={video.href} target="_blank" rel="noopener noreferrer">
+                      <Image className={tile === "josh" ? "ps-play-thumb" : "ps-play-img"} src={thumb} alt="" width={640} height={360} />
                       <span className="ps-play-btn" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 5.2v7.6l6.2-3.8L7 5.2Z" fill="currentColor" /></svg>
                       </span>
-                      Watch
+                      <span className="ps-play-label">Watch</span>
                     </a>
                   ) : null}
                   {c.shot ? (
@@ -485,6 +486,14 @@ function MiniIcon({ name }: { name: string }) {
   }
   return <svg {...common}><circle cx="8" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.4" /><path d="M3.2 13.2c.6-2.3 2.2-3.4 4.8-3.4s4.2 1.1 4.8 3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>;
 }
+
+const thumbs: Record<string, string> = {
+  sol: "/images/clients/thumbs/sol.jpg",
+  farhoon: "/images/clients/thumbs/farhoon.jpg",
+  benny: "/images/clients/thumbs/benny.jpg",
+  josh: "/images/clients/thumbs/josh.jpg",
+  seb: "/images/clients/thumbs/sebastian.jpg",
+};
 
 function tileKey(name: string) {
   if (name.startsWith("Jared")) return "jared";
