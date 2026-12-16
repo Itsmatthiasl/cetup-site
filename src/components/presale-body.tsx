@@ -7,14 +7,9 @@ import {
   toolStack,
   outreach,
   runningPhase,
-  yourTeam,
   yourPart,
-  delivered,
-  proof,
   presalePricing,
-  questions,
 } from "@/config/presale";
-import { TeamDiagram } from "@/components/team-diagram";
 import { BookLink } from "@/components/book-link";
 import "@/components/presale.css";
 
@@ -212,24 +207,6 @@ export function PresaleBody() {
           </div>
         </section>
 
-        <section className="ps-sec" id="team" aria-labelledby="ps-team">
-          <div className="sh">
-            <span className="lab">{yourTeam.kicker}</span>
-            <h2 id="ps-team">
-              {yourTeam.title} <span className="g">{yourTeam.titleRest}</span>
-            </h2>
-          </div>
-          <div className="ps-team">
-            <TeamDiagram title={yourTeam.gtm.title} branches={yourTeam.gtm.branches} people={1} />
-            <TeamDiagram title={yourTeam.content.title} branches={yourTeam.content.branches} people={1} />
-            <TeamDiagram title={yourTeam.together.title} branches={yourTeam.together.branches} people={2} />
-          </div>
-          <p className="ps-note">{yourTeam.close}</p>
-          <div className="ps-cta-row">
-            <BookLink className="btn pri lg">Book a call</BookLink>
-          </div>
-        </section>
-
         <section className="ps-sec" id="you" aria-labelledby="ps-you">
           <div className="sh">
             <span className="lab">{yourPart.kicker}</span>
@@ -239,43 +216,6 @@ export function PresaleBody() {
           </div>
           <div className="ps-stats ps-three">
             {yourPart.items.map((s) => (
-              <div key={s.label}>
-                <b>{s.value}</b>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="ps-sec" id="delivered" aria-labelledby="ps-delivered">
-          <div className="ps-phase">
-            <div className="ps-phase-copy">
-              <span className="lab">{delivered.kicker}</span>
-              <h2 id="ps-delivered">
-                {delivered.title} <span className="g">{delivered.titleRest}</span>
-              </h2>
-              <div className="ps-items">
-                {delivered.items.map((d) => (
-                  <div key={d.title} className="ps-item">
-                    <h4>{d.title}</h4>
-                    <p><Marked text={d.body} /></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <figure className="ps-visual" aria-hidden="true">
-              <DeliveryVisual />
-            </figure>
-          </div>
-        </section>
-
-        <section className="ps-sec" id="proof" aria-labelledby="ps-proof">
-          <div className="sh">
-            <span className="lab">{proof.kicker}</span>
-            <h2 id="ps-proof">{proof.title}</h2>
-          </div>
-          <div className="ps-stats ps-three">
-            {proof.stats.map((s) => (
               <div key={s.label}>
                 <b>{s.value}</b>
                 <span>{s.label}</span>
@@ -319,28 +259,6 @@ export function PresaleBody() {
           <p className="ps-note">{presalePricing.note}</p>
         </section>
     </>
-  );
-}
-
-const duplicateQuestions = new Set(["Will it sound like me?", "I don't have time."]);
-
-export function PresaleObjections() {
-  const items = questions.items.filter((item) => !duplicateQuestions.has(item.q));
-  return (
-    <section className="ps-sec" id="questions" aria-labelledby="ps-questions">
-      <div className="sh">
-        <span className="lab">{questions.kicker}</span>
-        <h2 id="ps-questions">{questions.title}</h2>
-      </div>
-      <div className="ps-faq">
-        {items.map((item) => (
-          <details key={item.q}>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -401,34 +319,6 @@ function ToolPills() {
         </li>
       ))}
     </ul>
-  );
-}
-
-const channelMarks = [
-  { name: "Slack", color: "#4A154B", src: "/logos/slack.svg" },
-  { name: "WhatsApp", color: "#25D366", src: "/logos/whatsapp.svg" },
-  { name: "LinkedIn", color: "#0A66C2", src: "/logos/linkedin.svg" },
-] as const;
-
-function ChannelMarks() {
-  return (
-    <div className="ps-channels">
-      {channelMarks.map((mark) => (
-        <span key={mark.name} className="ps-channel">
-          <span className="ps-si-tile">
-            <span
-              className="ps-si"
-              style={{
-                backgroundColor: mark.color,
-                WebkitMaskImage: `url(${mark.src})`,
-                maskImage: `url(${mark.src})`,
-              }}
-            />
-          </span>
-          {mark.name}
-        </span>
-      ))}
-    </div>
   );
 }
 
@@ -608,38 +498,6 @@ function ReportVisual() {
             <em>On KPI</em>
           </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function DeliveryVisual() {
-  return (
-    <div className="pv">
-      <div className="pv-cap mono">A day in your channel</div>
-      <ChannelMarks />
-      <div className="pv-chat">
-        {delivered.chat.map((msg) => (
-          <div key={msg.time} className={"pv-bubble " + msg.who}>
-            <p>{msg.text}</p>
-            <small>
-              {msg.time} · {msg.tag}
-            </small>
-          </div>
-        ))}
-        <div className="pv-cardlet">
-          <b>17:30 · End-of-day update</b>
-          <span>Post moved. Two replies waiting. One call booked. Next: follow the warm thread.</span>
-        </div>
-        <div className="pv-cardlet">
-          <b>17:35 · End-of-day report</b>
-          <span>On KPI. Sent, replies, conversations, calls booked.</span>
-        </div>
-      </div>
-      <div className="pv-launch">
-        <b>Launch support</b>
-        <span>A feature, a campaign, or a push at a YC batch. We run a custom campaign around it.</span>
-        <i />
       </div>
     </div>
   );
