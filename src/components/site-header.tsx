@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { BookLink } from "@/components/book-link";
 import { useBooking } from "@/components/booking-modal";
+import { SectionNav } from "@/components/section-nav";
 import { Wordmark } from "@/components/wordmark";
 
 function BookHotkey() {
@@ -32,6 +33,7 @@ export function SiteHeader() {
           </a>
           <BookLink className="btn pri">Book a call</BookLink>
         </div>
+        <SectionNav />
       </header>
       <BookHotkey />
     </>

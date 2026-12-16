@@ -1,11 +1,11 @@
 /* /presale. Uses the site tokens from globals.css. */
 
 .ps-hero .sub { max-width: 680px; }
-.ps-sec { border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+.ps-sec { border-top: 1px solid var(--line); scroll-margin-top: 128px; }
 .ps-lead { color: var(--tx2); font-size: 17px; line-height: 1.6; max-width: 680px; margin: 18px 0 0; }
 .ps-lead-tight { margin-top: 0; margin-bottom: 16px; }
 .ps-intro .sh { padding-bottom: 72px; }
-.ps-phase, .ps-outreach { scroll-margin-top: 84px; }
+.ps-phase, .ps-outreach { scroll-margin-top: 128px; }
 
 .ps-nav {
   position: sticky;

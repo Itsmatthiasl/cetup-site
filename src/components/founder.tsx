@@ -6,7 +6,7 @@ export function Founder() {
   const photo = placeholders.founderPhoto.trim();
   const remote = photo.startsWith("http");
   return (
-    <section className="fd" aria-labelledby="founder-title">
+    <section className="fd" id="founder" aria-labelledby="founder-title">
       <Reveal className="founder-photo">
         {photo ? (
           remote ? (

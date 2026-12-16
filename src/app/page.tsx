@@ -12,8 +12,10 @@ export default function Page() {
     <main>
       <div className="frame">
         <Hero />
-        <ClientFaces />
-        <QuoteMarquee />
+        <div id="results">
+          <ClientFaces />
+          <QuoteMarquee />
+        </div>
         <System />
         <PresaleBody />
         <Faq />
