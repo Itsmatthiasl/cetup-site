@@ -579,7 +579,7 @@
 .ps-fit .no .mono, .ps-fit .no svg { color: var(--tx3); }
 /* Pricing stamps */
 .ps-price { position: relative; }
-.ps-stamp { display: inline-block; margin-top: 12px; transform: rotate(-6deg); transform-origin: left center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-ink); border: 1.5px solid currentColor; border-radius: 6px; padding: 4px 8px; opacity: 0.9; pointer-events: none; }
+.ps-stamp { display: inline-block; margin: 0 0 12px; transform: rotate(3deg); transform-origin: left center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-ink); border: 1.5px solid currentColor; border-radius: 6px; padding: 4px 8px; opacity: 0.9; pointer-events: none; }
 .ps-price .amt span { white-space: nowrap; }
 @media (max-width: 960px) {
   .ps-fit { grid-template-columns: 1fr; gap: 20px; }

@@ -7,7 +7,6 @@ import {
   toolStack,
   outreach,
   runningPhase,
-  yourPart,
   presalePricing,
 } from "@/config/presale";
 import { BookLink } from "@/components/book-link";
@@ -234,22 +233,6 @@ export function PresaleBody() {
           </div>
         </section>
 
-        <section className="ps-sec" id="you" aria-labelledby="ps-you">
-          <div className="sh">
-            <span className="lab">{yourPart.kicker}</span>
-            <h2 id="ps-you">
-              {yourPart.title} <span className="g">{yourPart.titleRest}</span>
-            </h2>
-          </div>
-          <div className="ps-stats ps-three">
-            {yourPart.items.map((s) => (
-              <div key={s.label}>
-                <b>{s.value}</b>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="ps-sec" id="pricing" aria-labelledby="ps-pricing">
           <div className="sh">
@@ -262,8 +245,8 @@ export function PresaleBody() {
             {presalePricing.plans.map((plan) => (
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
                 {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
-                <h3>{plan.name}</h3>
                 {plan.stamp ? <span className="ps-stamp">{plan.stamp}</span> : null}
+                <h3>{plan.name}</h3>
                 <p className={"amt" + (plan.cadence ? "" : " words")}>
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
