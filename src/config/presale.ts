@@ -525,7 +525,7 @@ export const presalePricing = {
     },
     {
       id: "bd",
-      name: "BD Only",
+      name: "In-house Outreach and GTM",
       price: "$2,995",
       cadence: "/after 15 booked calls",
       starts: "Fewer than 15 in the month: you pay $0",
@@ -558,7 +558,7 @@ export const presalePricing = {
       cta: "Get the full stack",
       featured: true,
       pill: "Full system",
-      plus: "Content and BD Only together, plus:",
+      plus: "Content and In-house Outreach and GTM together, plus:",
       includes: [
         "GTM stack, AI skills and in-house sales team set up for free",
         "Your go-to-market lead, hired, ramped and managed by us",
