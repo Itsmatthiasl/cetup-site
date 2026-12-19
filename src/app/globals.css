@@ -269,9 +269,12 @@ img { display: block; max-width: 100%; }
 .hero .sub {
   font-size: clamp(17px, 1.45vw, 20px);
   color: var(--tx2);
-  max-width: 640px;
+  max-width: 600px;
   margin: 22px auto 0;
   line-height: 1.5;
+}
+main:not(.ps):not(.pr) .hero .sub {
+  max-width: 640px;
   text-wrap: balance;
 }
 .hero .ctas, .final .ctas { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
@@ -1201,7 +1204,8 @@ footer { border-top: 1px solid var(--line); }
 .price li svg { color: var(--lime-ink); flex: none; margin-top: 3px; }
 .price .cta { margin-top: 22px; width: 100%; }
 
-#results, #system, #how, #proof, #pricing, #faq, #founder, #book { scroll-margin-top: 128px; }
+#system, #how, #proof, #pricing, #faq, #book { scroll-margin-top: 84px; }
+main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #founder, #book) { scroll-margin-top: 128px; }
 
 @media (max-width: 960px) {
   .in, .sh, .hero, .final-copy, .founder-copy, .faq-intro, .split-col, .disclaimer, .foot, .foot-note { padding-left: 20px; padding-right: 20px; }
