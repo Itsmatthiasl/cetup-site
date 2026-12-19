@@ -1,0 +1,44 @@
+/* How we get paid (incentive section) */
+.inc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border-top: 1px solid var(--line); }
+.inc-steps { list-style: none; margin: 0; padding: 40px 48px 40px 56px; border-right: 1px solid var(--line); display: grid; gap: 4px; align-content: center; }
+.inc-steps li { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.inc-steps li:last-child { border-bottom: 0; }
+.inc-steps .mono { font-size: 12px; color: var(--lime-ink); padding-top: 4px; min-width: 22px; }
+.inc-steps b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.inc-steps p { margin: 6px 0 0; color: var(--tx2); font-size: 14.5px; line-height: 1.5; }
+.inc-steps .inc-flat .mono { color: var(--tx3); }
+.inc-steps .inc-flat b { color: var(--tx2); font-weight: 500; }
+.inc-stage { background: var(--bg2); padding: 48px; position: relative; overflow: hidden; display: flex; align-items: center; }
+.inc-stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--line2) 1px, transparent 1px); background-size: 18px 18px; opacity: 0.7; }
+.inc-win { position: relative; z-index: 1; width: 100%; }
+.inc-body { padding: 24px; display: grid; gap: 20px; }
+.inc-toggle { display: inline-flex; justify-self: start; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; gap: 3px; background: var(--bg2); }
+.inc-toggle button { font-size: 13px; padding: 6px 12px; border-radius: 7px; color: var(--tx3); transition: background 0.2s, color 0.2s; }
+.inc-toggle button[aria-pressed="true"] { background: var(--card); color: var(--tx); box-shadow: 0 0 0 1px var(--line2); }
+.inc-count { display: flex; align-items: baseline; gap: 10px; }
+.inc-count b { font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.inc-count span { color: var(--tx2); font-size: 15px; }
+.inc-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.inc-slots span { height: 40px; border-radius: 9px; border: 1px dashed var(--line2); display: grid; place-items: center; font-size: 12px; color: var(--tx3); transition: background 0.25s, border-color 0.25s, color 0.25s; }
+.inc-slots span.on { background: var(--lime-bg); border: 1px solid rgba(184, 255, 92, 0.35); color: var(--lime-ink); }
+.inc-invoice { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--line2); border-radius: 12px; padding: 16px 18px; transition: border-color 0.3s, box-shadow 0.3s; }
+.inc-invoice small { display: block; font-size: 12.5px; color: var(--tx3); }
+.inc-invoice b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.inc-invoice.paid { border-color: rgba(184, 255, 92, 0.5); box-shadow: 0 0 0 4px rgba(184, 255, 92, 0.06); }
+.inc-invoice.paid b { color: var(--lime-ink); }
+.inc-status { font-size: 12.5px; color: var(--tx2); text-align: right; }
+.inc-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 56px 96px; border-top: 1px solid var(--line); }
+.inc-cta p { margin: 0; font-size: 13px; color: var(--tx3); text-align: center; }
+@media (max-width: 960px) {
+  .inc { grid-template-columns: 1fr; }
+  .inc-steps { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 20px; }
+  .inc-stage { padding: 16px; }
+  .inc-body { padding: 18px; }
+  .inc-count b { font-size: 44px; }
+  .inc-invoice { flex-direction: column; align-items: flex-start; }
+  .inc-status { text-align: left; }
+  .inc-cta { padding: 36px 20px 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inc-slots span, .inc-invoice { transition: none; }
+}

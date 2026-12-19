@@ -287,7 +287,7 @@ export const outreach = {
       source: "Source: The Bridge Group, SDR Models, Motions and Metrics 2025, 351 B2B companies.",
       sourceHref: "https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group",
       withUs: [
-        "From $5,995 a month",
+        "$2,995, only in months we book 15 qualified calls",
         "GTM lead hired, ramped and managed by us",
         "Tool stack set up and paid for by us",
         "Content team included",
@@ -485,15 +485,15 @@ export const proof = {
 
 export const presalePricing = {
   kicker: "Pricing",
-  title: "Three ways to run it.",
-  titleRest: "Pay after your first 15 calls.",
+  title: "Content is a flat fee.",
+  titleRest: "Outbound is paid on results.",
   plans: [
     {
       id: "content",
       name: "Content and Personal Branding",
       price: "$3,995",
       cadence: "/month",
-      starts: "",
+      starts: "Flat recurring fee, every month",
       featured: false,
       pill: "",
       plus: "",
@@ -517,7 +517,7 @@ export const presalePricing = {
       name: "BD Only",
       price: "$2,995",
       cadence: "/month",
-      starts: "Starts after 15 qualified calls",
+      starts: "Only in months we book 15 qualified calls. Otherwise $0.",
       featured: false,
       pill: "",
       plus: "Outbound only. Our in-house GTM team books the calls for you:",
@@ -538,12 +538,12 @@ export const presalePricing = {
     {
       id: "outreach",
       name: "Full Stack: Content + BD",
-      price: "$5,995",
+      price: "$3,995",
       cadence: "/month",
-      starts: "Starts after 15 qualified calls",
+      starts: "+ $2,995 only in months we book 15 qualified calls",
       featured: true,
       pill: "Full system",
-      plus: "Everything in Content and BD Only, plus:",
+      plus: "Content and BD Only together, plus:",
       includes: [
         "GTM stack, AI skills and in-house sales team set up for free",
         "Your go-to-market lead, hired, ramped and managed by us",
@@ -566,7 +566,7 @@ export const questions = {
   items: [
     {
       q: "It's out of budget.",
-      a: "Compare it to the alternative. A median SDR costs $80K a year in on-target earnings, before tools, a manager and a 3-month ramp. Content + Outreach is $5,995 a month and includes the GTM lead, the content team, the tool stack and the management. Weigh it against what one closed deal is worth to you.",
+      a: "Compare it to the alternative. A median SDR costs $80K a year in on-target earnings, before tools, a manager and a 3-month ramp. Outbound is $2,995, and only in months we book you 15 qualified calls. Miss that and you pay nothing. It includes the GTM lead, the tool stack and the management. Content is a flat $3,995 a month. Weigh it against what one closed deal is worth to you.",
     },
     {
       q: "We'll hire an SDR in-house first.",

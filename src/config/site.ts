@@ -353,6 +353,22 @@ export const founder = {
 
 export const faqs = [
   {
+    q: "What if you don't book 15 qualified calls in a month?",
+    a: "Then you don't pay for outbound that month. The outbound fee is $2,995, and it is only due in months we put 15 qualified calls on your calendar. The count resets every month.",
+  },
+  {
+    q: "What counts as a qualified call?",
+    a: "A decision-maker at a company that fits the ICP we agree with you at setup, who shows up to the call. No-shows and people outside your ICP don't count toward the 15.",
+  },
+  {
+    q: "Do I pay anything up front?",
+    a: "Not for outbound. We set up your GTM stack, AI skills and in-house sales team for free, and we cover all the software costs. If you add content, that is a flat $3,995 a month, because writing is steady work every month.",
+  },
+  {
+    q: "Is there a contract? Can I cancel?",
+    a: "Outbound is month to month on the same deal: 15 qualified calls inside the month, or you pay nothing for it. You can stop at the end of any month.",
+  },
+  {
     q: "How much of my time does it take?",
     a: "You review direction at the beginning so the work sounds like you. After that it’s handed off: the in-house team runs content, outreach, and follow-up, and you take the booked sales calls.",
   },
@@ -390,6 +406,36 @@ export const finalCta = {
   ],
   slots: ["10:00", "11:30", "14:00", "15:30"],
   defaultSlot: "11:30",
+} as const;
+
+/** "How we get paid" section. Replaces the system demo on the homepage. */
+export const incentive = {
+  kicker: "How we get paid",
+  title: "We only get paid when your calendar fills.",
+  titleRest: "Outbound starts every month at $0. Book 15 qualified calls inside the month and we invoice. Miss it and we don't.",
+  steps: [
+    {
+      n: "01",
+      title: "We build it, free",
+      body: "Your GTM stack, AI skills and in-house sales team, set up by us. Every software cost is on us.",
+    },
+    {
+      n: "02",
+      title: "We book the calls",
+      body: "Our in-house GTM experts run outreach, handle every reply and put qualified calls on your calendar.",
+    },
+    {
+      n: "03",
+      title: "We get paid on results",
+      body: "15 qualified calls inside the month: $2,995. Fewer than 15: $0. The same deal, every month.",
+    },
+  ],
+  goal: 15,
+  missAt: 11,
+  fee: "$2,995",
+  content: "Content runs on a flat $3,995 a month. Writing is steady work, so it's a steady fee.",
+  qualified: "Qualified = a decision-maker who fits your ICP and shows up.",
+  cta: "See if you qualify",
 } as const;
 
 export const systemTabs = [
