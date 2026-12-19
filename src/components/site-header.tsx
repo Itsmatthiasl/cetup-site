@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { BookLink } from "@/components/book-link";
 import { useBooking } from "@/components/booking-modal";
+import { SectionNav } from "@/components/section-nav";
 import { Wordmark } from "@/components/wordmark";
 
-function isPresale(path: string) {
-  const bare = path.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  return bare === "/presale";
+function barePath(path: string) {
+  return path.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "") || "/";
 }
 
 function BookHotkey() {
@@ -63,8 +63,9 @@ function ThemeToggle() {
 }
 
 export function SiteHeader() {
-  const path = usePathname() || "";
-  const presale = isPresale(path);
+  const path = barePath(usePathname() || "");
+  const presale = path === "/presale";
+  const home = path === "/";
   return (
     <>
       <header className="nav">
@@ -74,6 +75,7 @@ export function SiteHeader() {
           </a>
           {presale ? <ThemeToggle /> : <BookLink className="btn pri">Book a call</BookLink>}
         </div>
+        {home ? <SectionNav /> : null}
       </header>
       {presale ? null : <BookHotkey />}
     </>

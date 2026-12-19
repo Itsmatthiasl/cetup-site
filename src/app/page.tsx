@@ -1,17 +1,26 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
-};
+import { Hero } from "@/components/hero";
+import { ClientFaces } from "@/components/client-faces";
+import { QuoteMarquee } from "@/components/quote-marquee";
+import { System } from "@/components/system";
+import { PresaleBody } from "@/components/presale-body";
+import { Faq } from "@/components/faq";
+import { Founder } from "@/components/founder";
+import { FinalCta } from "@/components/final-cta";
 
 export default function Page() {
   return (
     <main>
-      <div className="frame" style={{ minHeight: "60vh", display: "grid", placeItems: "center", textAlign: "center", padding: "120px 24px" }}>
-        <div>
-          <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.03em", margin: 0 }}>Cetup</h1>
-          <p style={{ color: "var(--tx2)", marginTop: 12 }}>Content and go-to-market. Handled in-house.</p>
+      <div className="frame">
+        <Hero />
+        <div id="results">
+          <ClientFaces />
+          <QuoteMarquee />
         </div>
+        <System />
+        <PresaleBody />
+        <Faq />
+        <Founder />
+        <FinalCta />
       </div>
     </main>
   );

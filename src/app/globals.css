@@ -157,6 +157,50 @@ img { display: block; max-width: 100%; }
   height: 64px;
   border-color: transparent;
 }
+.secnav { border-top: 1px solid var(--line); }
+.secnav-scroll {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.secnav-scroll::-webkit-scrollbar { display: none; }
+.secnav a {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  color: var(--tx3);
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.secnav a.on { color: var(--tx); }
+.secnav-pill {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease);
+  pointer-events: none;
+}
+.secnav-pill[hidden] { display: none; }
+.secnav-progress { height: 2px; background: var(--line); }
+.secnav-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
 .nav .links { display: flex; gap: 28px; font-size: 14px; color: var(--tx2); }
 .nav .links a:hover { color: var(--tx); }
 .nav .r { display: flex; gap: 10px; align-items: center; }
@@ -228,6 +272,10 @@ img { display: block; max-width: 100%; }
   max-width: 600px;
   margin: 22px auto 0;
   line-height: 1.5;
+}
+main:not(.ps):not(.pr) .hero .sub {
+  max-width: 640px;
+  text-wrap: balance;
 }
 .hero .ctas, .final .ctas { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 .final .ctas { justify-content: flex-start; margin-top: 28px; }
@@ -1125,6 +1173,7 @@ footer { border-top: 1px solid var(--line); }
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1;
+  white-space: nowrap;
 }
 .price .amt span {
   display: block;
@@ -1156,6 +1205,7 @@ footer { border-top: 1px solid var(--line); }
 .price .cta { margin-top: 22px; width: 100%; }
 
 #system, #how, #proof, #pricing, #faq, #book { scroll-margin-top: 84px; }
+main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #founder, #book) { scroll-margin-top: 128px; }
 
 @media (max-width: 960px) {
   .in, .sh, .hero, .final-copy, .founder-copy, .faq-intro, .split-col, .disclaimer, .foot, .foot-note { padding-left: 20px; padding-right: 20px; }
