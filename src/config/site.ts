@@ -150,12 +150,12 @@ export const quotes = [
 ] as const;
 
 export const hero = {
-  pill: "Trusted by 50+ teams across the world",
-  titleLead: "Your outreach and your marketing,",
-  titleRest: "run by one team.",
-  sub: "More booked calls and more authority, without you running either.",
-  primary: "Book a call",
-  micro: "Intro call · For founders, GTM leads and fractional execs",
+  pill: "Agency Owners and B2B Founders",
+  titleLead: "You Only Pay Us After We Book 15",
+  titleRest: "Qualified Calls On Your Calendar",
+  sub: "We set up your GTM stack, AI skills and in‑house sales team, completely done for you, for free.",
+  primary: "See if you qualify",
+  micro: "Qualified call = a decision-maker who fits your ICP and shows up",
 } as const;
 
 export const vsl = {
