@@ -412,7 +412,7 @@ export const finalCta = {
 export const incentive = {
   kicker: "How we get paid",
   title: "We only get paid when your calendar fills.",
-  titleRest: "Outbound starts every month at $0. Book 15 qualified calls inside the month and we invoice. Miss it and we don't.",
+  titleRest: "Book 15 qualified calls inside the month and we invoice for outbound. Miss it and you pay nothing.",
   steps: [
     {
       n: "01",
@@ -427,13 +427,12 @@ export const incentive = {
     {
       n: "03",
       title: "We get paid on results",
-      body: "15 qualified calls inside the month: $2,995. Fewer than 15: $0. The same deal, every month.",
+      body: "15 qualified calls inside the month and we invoice. Fewer than 15 and you pay nothing. The same deal, every month.",
     },
   ],
   goal: 15,
   missAt: 11,
-  fee: "$2,995",
-  content: "Content runs on a flat $3,995 a month. Writing is steady work, so it's a steady fee.",
+  content: "Content runs on a flat monthly fee. Writing is steady work, so it's a steady fee.",
   qualified: "Qualified = a decision-maker who fits your ICP and shows up.",
   cta: "See if you qualify",
 } as const;

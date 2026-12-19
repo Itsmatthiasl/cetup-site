@@ -100,10 +100,10 @@ export function Incentive() {
               <div className={`inc-invoice${paid ? " paid" : ""}`}>
                 <div>
                   <small>Outbound invoice this month</small>
-                  <b>{paid ? incentive.fee : "$0"}</b>
+                  <b>{paid ? "Invoice sent" : done ? "Nothing to pay" : "Nothing due yet"}</b>
                 </div>
                 <span className="inc-status">
-                  {paid ? "Target hit · invoice sent" : done ? "Target missed · you pay nothing" : "Nothing due yet"}
+                  {paid ? "15 of 15 booked · target hit" : done ? "Target missed · you pay nothing" : "Counting qualified calls"}
                 </span>
               </div>
             </div>
