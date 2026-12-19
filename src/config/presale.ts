@@ -515,7 +515,7 @@ export const presalePricing = {
     {
       id: "bd",
       name: "BD Only",
-      price: "$4,995",
+      price: "$2,995",
       cadence: "/month",
       starts: "Starts after 15 qualified calls",
       featured: false,
