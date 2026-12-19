@@ -180,9 +180,21 @@ export const caseStudies: { kicker: string; title: string; titleRest: string; in
 
 export const presaleIntro = {
   kicker: "Who it's for",
-  title: "Founders, GTM leads and fractional execs",
-  titleRest: "at seed to Series A B2B companies.",
-  body: "Usually still doing founder-led sales, and looking for booked calls rather than impressions. It's not for teams that want coaching to run it themselves.",
+  title: "Agency owners, Series A B2B startups",
+  titleRest: "and B2B tech companies with an active audience on LinkedIn.",
+  body: "Founders and CEOs who still sell, want booked calls rather than impressions, and want it run for them rather than coached.",
+  fit: [
+    "You are the founder, CEO or owner",
+    "Your team is 10+ people",
+    "You are based in the US, UK or Canada",
+    "Your buyers are active on LinkedIn",
+  ],
+  notFit: [
+    "Solo freelancers and teams under 10",
+    "Idea-stage or pre-launch companies",
+    "Lead gen, outbound or ghostwriting agencies",
+    "Teams that want coaching to run it themselves",
+  ],
 } as const;
 
 export type Deliverable = { title: string; body: string };
@@ -219,7 +231,7 @@ export const setupPhase = {
 
 export const contentPhase = {
   id: "content",
-  step: "Phase 2",
+  step: "Phase 3",
   title: "Founder-led content",
   titleRest: "Content that makes the outreach land.",
   short: "5 posts a week in your voice",
@@ -265,13 +277,13 @@ export const toolStack = ["Traxy", "Kondo", "LinkNinja", "Blitz", "Treg", "Apify
 
 export const outreach = {
   id: "outreach",
-  step: "Phase 3",
+  step: "Phase 2",
   title: "Outreach and booked calls",
   titleRest: "A GTM lead, hired and run by us.",
   short: "Your only direct report is your account manager",
   noHire: {
-    title: "You do not hire a sales rep. You do not manage one.",
-    body: "Your only direct report is your account manager. Hiring, ramp, management, DM review, tracking and tooling sit with us.",
+    title: "We carry the whole stack and the expense.",
+    body: "You don't hire a BD rep or manage one, and you don't buy the stack. We take care of everything for you, and run the first month completely free on performance, so you see what it looks like before you pay.",
     yours: ["BDR", "GTM expert", "Tool admin", "DM reviewer", "Reporting"],
     burden: ["Hiring", "Ramp", "1:1s", "DM review", "Tracking", "Tooling"],
     carried: ["GTM lead", "DM review", "Tracking", "Tool stack", "Reporting"],
@@ -296,7 +308,7 @@ export const outreach = {
     },
   },
   stack: {
-    title: "We carry the whole stack.",
+    title: "Built around what you need.",
     body: "We place and manage your GTM lead, and we build the tool stack around what you need. ==We cover the tool costs.==",
     nodes: [
       { title: "Account manager", detail: "Your only contact" },
@@ -486,7 +498,7 @@ export const proof = {
 export const presalePricing = {
   kicker: "Pricing",
   title: "Content is a flat fee.",
-  titleRest: "Outbound is paid on results.",
+  titleRest: "Outbound is paid on performance.",
   plans: [
     {
       id: "content",
@@ -494,21 +506,20 @@ export const presalePricing = {
       price: "$3,995",
       cadence: "/month",
       starts: "Flat recurring fee, every month",
+      stamp: "",
+      cta: "Start with content",
       featured: false,
       pill: "",
       plus: "",
       includes: [
-        "Roadmap and plan for your booked-call goal",
+        "Your own dedicated content strategist",
         "Positioning, voice and profile rebuild",
-        "Your content strategist",
         "5 posts a week, written and published in your voice, on the GAP framework",
         "One 45-minute interview every two weeks",
-        "Your personalised format bank",
+        "Content repurposed for the rest of your team",
         "Market, competitor and niche talking-point research",
-        "Your second brain",
+        "Your custom second brain",
         "Engagement tracking, so every post creates warm leads",
-        "Your own Slack, end-of-day updates and account manager booking link",
-        "You own all the content",
       ],
       anchor: "",
     },
@@ -516,8 +527,10 @@ export const presalePricing = {
       id: "bd",
       name: "BD Only",
       price: "$2,995",
-      cadence: "/month",
-      starts: "Only in months we book 15 qualified calls. Otherwise $0.",
+      cadence: "/after 15 booked calls",
+      starts: "Fewer than 15 in the month: you pay $0",
+      stamp: "Performance only",
+      cta: "Get my first 15 calls",
       featured: false,
       pill: "",
       plus: "Outbound only. Our in-house GTM team books the calls for you:",
@@ -540,7 +553,9 @@ export const presalePricing = {
       name: "Full Stack: Content + BD",
       price: "$3,995",
       cadence: "/month",
-      starts: "+ $2,995 only in months we book 15 qualified calls",
+      starts: "+ $2,995 after 15 booked calls",
+      stamp: "Content + performance",
+      cta: "Get the full stack",
       featured: true,
       pill: "Full system",
       plus: "Content and BD Only together, plus:",

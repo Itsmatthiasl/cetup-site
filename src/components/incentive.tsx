@@ -54,13 +54,6 @@ export function Incentive() {
               </div>
             </li>
           ))}
-          <li className="inc-flat">
-            <span className="mono">+</span>
-            <div>
-              <b>Content is flat</b>
-              <p>{incentive.content}</p>
-            </div>
-          </li>
         </ol>
         <div className="inc-stage" ref={ref}>
           <div className="win inc-win">

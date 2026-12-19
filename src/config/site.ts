@@ -416,7 +416,7 @@ export const incentive = {
   steps: [
     {
       n: "01",
-      title: "We build it, free",
+      title: "Our entire GTM stack, free",
       body: "Your GTM stack, AI skills and in-house sales team, set up by us. Every software cost is on us.",
     },
     {
@@ -432,7 +432,6 @@ export const incentive = {
   ],
   goal: 15,
   missAt: 11,
-  content: "Content runs on a flat monthly fee. Writing is steady work, so it's a steady fee.",
   qualified: "Qualified = a decision-maker who fits your ICP and shows up.",
   cta: "See if you qualify",
 } as const;
