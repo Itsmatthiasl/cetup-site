@@ -154,7 +154,7 @@ export const hero = {
   titleLead: "You Only Pay Us After We Book 15",
   titleRest: "Qualified Calls On Your Calendar",
   sub: "We set up your GTM stack, AI skills and in‑house sales team, completely done for you, for free.",
-  primary: "See if you qualify",
+  primary: "Get your first month free",
   micro: "Qualified call = a decision-maker who fits your ICP and shows up",
 } as const;
 
@@ -433,7 +433,7 @@ export const incentive = {
   goal: 15,
   missAt: 11,
   qualified: "Qualified = a decision-maker who fits your ICP and shows up.",
-  cta: "See if you qualify",
+  cta: "Get your first month free",
 } as const;
 
 export const systemTabs = [
