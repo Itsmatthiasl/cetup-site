@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { BookLink } from "@/components/book-link";
 import { useBooking } from "@/components/booking-modal";
 import { SectionNav } from "@/components/section-nav";
 import { Wordmark } from "@/components/wordmark";
+
+function isPresale(path: string) {
+  const bare = path.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  return bare === "/presale";
+}
 
 function BookHotkey() {
   const open = useBooking();
@@ -23,7 +29,43 @@ function BookHotkey() {
   return null;
 }
 
+function ThemeToggle() {
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    button.current?.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  }, []);
+  return (
+    <button
+      ref={button}
+      type="button"
+      className="theme"
+      aria-label="Switch to light mode"
+      onClick={(event) => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("cetup-presale-theme", next);
+        } catch {
+          /* private mode */
+        }
+        event.currentTarget.setAttribute("aria-label", next === "light" ? "Switch to dark mode" : "Switch to light mode");
+      }}
+    >
+      <svg className="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="3.2" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M9 1.6v1.7M9 14.7v1.7M1.6 9h1.7M14.7 9h1.7M3.5 3.5l1.2 1.2M13.3 13.3l1.2 1.2M14.5 3.5l-1.2 1.2M4.7 13.3l-1.2 1.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      <svg className="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M14.6 11.4A6.1 6.1 0 0 1 6.6 3.4 6.1 6.1 0 1 0 14.6 11.4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
 export function SiteHeader() {
+  const path = usePathname() || "";
+  const presale = isPresale(path);
   return (
     <>
       <header className="nav">
@@ -31,11 +73,11 @@ export function SiteHeader() {
           <a className="wm" href="#top" aria-label="Cetup home">
             <Wordmark />
           </a>
-          <BookLink className="btn pri">Book a call</BookLink>
+          {presale ? <ThemeToggle /> : <BookLink className="btn pri">Book a call</BookLink>}
         </div>
         <SectionNav />
       </header>
-      <BookHotkey />
+      {presale ? null : <BookHotkey />}
     </>
   );
 }
