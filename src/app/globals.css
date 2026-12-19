@@ -1260,6 +1260,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
 @media (max-width: 420px) {
   .pc .big { font-size: 34px; }
   .hero h1 { font-size: 34px; }
+  .hero h1 .promise { white-space: normal; }
   .days { gap: 4px; }
 }
 
