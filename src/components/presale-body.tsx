@@ -240,6 +240,7 @@ export function PresaleBody() {
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
                 </p>
+                {plan.starts ? <p className="ps-starts">{plan.starts}</p> : null}
                 {plan.plus ? <p className="lead">{plan.plus}</p> : null}
                 <ul className="ps-checks">
                   {plan.includes.map((item) => (
@@ -252,7 +253,7 @@ export function PresaleBody() {
                   ))}
                 </ul>
                 {plan.anchor ? <p className="ps-anchor">{plan.anchor}</p> : null}
-                <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>Book a call</BookLink>
+                <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>See if you qualify</BookLink>
               </div>
             ))}
           </div>

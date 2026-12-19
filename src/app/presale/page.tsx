@@ -382,6 +382,7 @@ export default function PresalePage() {
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
                 </p>
+                {plan.starts ? <p className="ps-starts">{plan.starts}</p> : null}
                 {plan.plus ? <p className="lead">{plan.plus}</p> : null}
                 <ul className="ps-checks">
                   {plan.includes.map((item) => (

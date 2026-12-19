@@ -149,6 +149,7 @@
 .ps-checks li { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
 .ps-checks svg { flex: none; margin-top: 2px; color: var(--lime-ink); }
 .ps-pill { display: inline-flex; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--lime-ink); background: var(--lime-bg); border-radius: 999px; padding: 3px 8px; }
+.ps-starts { margin: 0 0 10px; font-size: 13px; font-weight: 550; color: var(--lime-ink); }
 .ps-anchor { margin: 12px 0 0; color: var(--tx3); font-size: 13px; line-height: 1.45; }
 .ps-price .amt.words { font-size: 28px; }
 .ps-case {
