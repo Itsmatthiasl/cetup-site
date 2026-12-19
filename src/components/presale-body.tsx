@@ -7,7 +7,6 @@ import {
   toolStack,
   outreach,
   runningPhase,
-  yourPart,
   presalePricing,
 } from "@/config/presale";
 import { BookLink } from "@/components/book-link";
@@ -23,6 +22,34 @@ export function PresaleBody() {
               {presaleIntro.title} <span className="g">{presaleIntro.titleRest}</span>
             </h2>
             <p className="ps-lead">{presaleIntro.body}</p>
+            <div className="ps-fit">
+              <div>
+                <span className="mono">Good fit</span>
+                <ul className="ps-checks">
+                  {presaleIntro.fit.map((item) => (
+                    <li key={item}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="no">
+                <span className="mono">Not a fit</span>
+                <ul className="ps-checks">
+                  {presaleIntro.notFit.map((item) => (
+                    <li key={item}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -43,19 +70,19 @@ export function PresaleBody() {
               </a>
             </li>
             <li>
-              <a href="#founder-content">
-                <span className="ps-dot">2</span>
-                <span className="mono">{contentPhase.step}</span>
-                <b>{contentPhase.title}</b>
-                <small>{contentPhase.short}</small>
-              </a>
-            </li>
-            <li>
               <a href="#outreach">
-                <span className="ps-dot">3</span>
+                <span className="ps-dot">2</span>
                 <span className="mono">{outreach.step}</span>
                 <b>{outreach.title}</b>
                 <small>{outreach.short}</small>
+              </a>
+            </li>
+            <li>
+              <a href="#founder-content">
+                <span className="ps-dot">3</span>
+                <span className="mono">{contentPhase.step}</span>
+                <b>{contentPhase.title}</b>
+                <small>{contentPhase.short}</small>
               </a>
             </li>
             <li>
@@ -86,39 +113,6 @@ export function PresaleBody() {
             </figure>
           </div>
 
-          <div id="founder-content" className="ps-phase flip">
-            <div className="ps-phase-copy">
-              <span className="mono">{contentPhase.step}</span>
-              <h3>{contentPhase.titleRest}</h3>
-              <p className="ps-lead ps-lead-tight">{contentPhase.lead}</p>
-              <div className="ps-gap">
-                <span className="mono">{contentPhase.gap.kicker}</span>
-                <p>{contentPhase.gap.body}</p>
-                {contentPhase.gap.kinds.map((kind) => (
-                  <div key={kind.key} className={"ps-gap-row " + kind.key.toLowerCase()}>
-                    <b>{kind.key}</b>
-                    <div>
-                      <strong>{kind.name}</strong>
-                      <span>{kind.body}</span>
-                    </div>
-                  </div>
-                ))}
-                <p className="ps-gap-close"><Marked text={contentPhase.gap.close} /></p>
-              </div>
-              <div className="ps-items">
-                {contentPhase.items.map((d) => (
-                  <div key={d.title} className="ps-item">
-                    <h4>{d.title}</h4>
-                    <p><Marked text={d.body} /></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <figure className="ps-visual" aria-hidden="true">
-              <GapVisual />
-            </figure>
-          </div>
-
           <div id="outreach" className="ps-outreach">
             <div className="sh ps-sh-tight">
               <span className="mono">{outreach.step}</span>
@@ -136,7 +130,6 @@ export function PresaleBody() {
                 <NoHireVisual />
               </figure>
             </div>
-            <CompareCard />
 
             <div className="ps-phase flip">
               <div className="ps-phase-copy">
@@ -188,7 +181,40 @@ export function PresaleBody() {
             </div>
           </div>
 
-          <div id="running" className="ps-phase flip">
+          <div id="founder-content" className="ps-phase flip">
+            <div className="ps-phase-copy">
+              <span className="mono">{contentPhase.step}</span>
+              <h3>{contentPhase.titleRest}</h3>
+              <p className="ps-lead ps-lead-tight">{contentPhase.lead}</p>
+              <div className="ps-gap">
+                <span className="mono">{contentPhase.gap.kicker}</span>
+                <p>{contentPhase.gap.body}</p>
+                {contentPhase.gap.kinds.map((kind) => (
+                  <div key={kind.key} className={"ps-gap-row " + kind.key.toLowerCase()}>
+                    <b>{kind.key}</b>
+                    <div>
+                      <strong>{kind.name}</strong>
+                      <span>{kind.body}</span>
+                    </div>
+                  </div>
+                ))}
+                <p className="ps-gap-close"><Marked text={contentPhase.gap.close} /></p>
+              </div>
+              <div className="ps-items">
+                {contentPhase.items.map((d) => (
+                  <div key={d.title} className="ps-item">
+                    <h4>{d.title}</h4>
+                    <p><Marked text={d.body} /></p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className="ps-visual" aria-hidden="true">
+              <GapVisual />
+            </figure>
+          </div>
+
+          <div id="running" className="ps-phase">
             <div className="ps-phase-copy">
               <span className="mono">{runningPhase.step}</span>
               <h3>{runningPhase.titleRest}</h3>
@@ -207,22 +233,6 @@ export function PresaleBody() {
           </div>
         </section>
 
-        <section className="ps-sec" id="you" aria-labelledby="ps-you">
-          <div className="sh">
-            <span className="lab">{yourPart.kicker}</span>
-            <h2 id="ps-you">
-              {yourPart.title} <span className="g">{yourPart.titleRest}</span>
-            </h2>
-          </div>
-          <div className="ps-stats ps-three">
-            {yourPart.items.map((s) => (
-              <div key={s.label}>
-                <b>{s.value}</b>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="ps-sec" id="pricing" aria-labelledby="ps-pricing">
           <div className="sh">
@@ -235,11 +245,13 @@ export function PresaleBody() {
             {presalePricing.plans.map((plan) => (
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
                 {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
+                {plan.stamp ? <span className="ps-stamp">{plan.stamp}</span> : null}
                 <h3>{plan.name}</h3>
                 <p className={"amt" + (plan.cadence ? "" : " words")}>
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
                 </p>
+                {plan.starts ? <p className="ps-starts">{plan.starts}</p> : null}
                 {plan.plus ? <p className="lead">{plan.plus}</p> : null}
                 <ul className="ps-checks">
                   {plan.includes.map((item) => (
@@ -252,7 +264,7 @@ export function PresaleBody() {
                   ))}
                 </ul>
                 {plan.anchor ? <p className="ps-anchor">{plan.anchor}</p> : null}
-                <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>Book a call</BookLink>
+                <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>{plan.cta}</BookLink>
               </div>
             ))}
           </div>
@@ -393,42 +405,6 @@ function NoHireVisual() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function CompareCard() {
-  const card = outreach.noHire.compare;
-  return (
-    <div className="ps-compare">
-      <h3>{card.title}</h3>
-      <div className="ps-compare-grid">
-        <div>
-          <span className="mono">Traditional route</span>
-          <ul>
-            {card.traditional.map((row) => (
-              <li key={row.text}>
-                <MiniIcon name={row.icon} />
-                <span>{row.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="us">
-          <span className="mono">With us</span>
-          <ul>
-            {card.withUs.map((row) => (
-              <li key={row}>
-                <MiniIcon name="check" />
-                <span>{row}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <p className="ps-source">
-        <a href={card.sourceHref} target="_blank" rel="noopener noreferrer">{card.source}</a>
-      </p>
     </div>
   );
 }

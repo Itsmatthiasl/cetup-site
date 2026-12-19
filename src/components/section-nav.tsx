@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const links = [
   { href: "#results", id: "results", label: "Results" },
-  { href: "#system", id: "system", label: "System" },
+  { href: "#system", id: "system", label: "How we get paid" },
   { href: "#how", id: "how", label: "How it works" },
   { href: "#pricing", id: "pricing", label: "Pricing" },
   { href: "#faq", id: "faq", label: "FAQ" },

@@ -1,7 +1,7 @@
 import { Hero } from "@/components/hero";
 import { ClientFaces } from "@/components/client-faces";
 import { QuoteMarquee } from "@/components/quote-marquee";
-import { System } from "@/components/system";
+import { Incentive } from "@/components/incentive";
 import { PresaleBody } from "@/components/presale-body";
 import { Faq } from "@/components/faq";
 import { Founder } from "@/components/founder";
@@ -16,7 +16,7 @@ export default function Page() {
           <ClientFaces />
           <QuoteMarquee />
         </div>
-        <System />
+        <Incentive />
         <PresaleBody />
         <Faq />
         <Founder />
