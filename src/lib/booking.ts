@@ -13,7 +13,7 @@ export type BookingGuest = {
 
 /**
  * Inline Calendly URL. Prefills name, email, and the phone on the first
- * custom answer (a1) and the location field. Nothing is sent to Cetup.
+ * custom answer (a1) and the location field. Quiz tracking lives in lib/funnel.ts.
  */
 export function calendlyEmbedUrl(guest: BookingGuest): string | null {
   return calendlyUrl(guest, true);
