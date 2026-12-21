@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { dialCodes } from "@/lib/dial-codes";
 import { calendlyEmbedUrl, calendlyFallbackUrl, type BookingGuest } from "@/lib/booking";
+import { isCalendlyBooking, saveQuizLead, trackFunnel } from "@/lib/funnel";
 
 export const bookingQuestions = [
   {
@@ -138,6 +139,23 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   const [calStatus, setCalStatus] = useState<CalStatus>("loading");
   const [showReload, setShowReload] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const leadId = useRef<string | null>(null);
+  const booked = useRef(false);
+
+  useEffect(() => {
+    if (open) trackFunnel("quiz_start");
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || phase !== "time") return;
+    const onMessage = (event: MessageEvent) => {
+      if (booked.current || !leadId.current || !isCalendlyBooking(event)) return;
+      booked.current = true;
+      trackFunnel("booking_completed", leadId.current);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [open, phase]);
 
   const names = useMemo(() => new Intl.DisplayNames(["en"], { type: "region" }), []);
   const countries = useMemo<Country[]>(() => {
@@ -285,7 +303,10 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
     setAnswers((current) => ({ ...current, [question.id]: optionId }));
     setQuizError(false);
     if (index < bookingQuestions.length - 1) setIndex(index + 1);
-    else setPhase("contact");
+    else {
+      trackFunnel("quiz_qualified");
+      setPhase("contact");
+    }
   };
 
   const onQuizKey = (event: React.KeyboardEvent) => {
@@ -307,11 +328,17 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
       return;
     }
     setContactError("");
-    setGuest({
+    const nextGuest = {
       name: name.trim().replace(/\s+/g, " "),
       email: email.trim().toLowerCase(),
       phone: internationalPhone(phone, selected.dial),
-    });
+    };
+    setGuest(nextGuest);
+    if (!leadId.current) {
+      saveQuizLead({ ...nextGuest, phoneCountry: selected.code, answers }).then((id) => {
+        leadId.current = id;
+      });
+    }
     setCalStatus("loading");
     setShowReload(false);
     setPhase("time");
@@ -537,6 +564,10 @@ export function BookingRoot({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState(0);
   const trigger = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (window.location.pathname === "/") trackFunnel("landing_view");
+  }, []);
 
   const openBooking = () => {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
