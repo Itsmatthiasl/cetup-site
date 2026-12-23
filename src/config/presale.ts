@@ -357,8 +357,8 @@ export const runningPhase = {
   id: "running",
   step: "Phase 4",
   title: "Running and improving",
-  titleRest: "See what went out and what it booked, every day.",
-  short: "Daily reporting, tracking, ownership",
+  titleRest: "See what went out and what it booked, every week.",
+  short: "Weekly reporting, tracking, ownership",
   rows: [
     { label: "Sent", width: 0.86 },
     { label: "Connections", width: 0.7 },
@@ -368,8 +368,8 @@ export const runningPhase = {
   ],
   items: [
     {
-      title: "Daily reporting",
-      body: "An end-of-day update: what went out, replies, conversations and calls booked.",
+      title: "Weekly reporting",
+      body: "A weekly report: what went out, replies, conversations and calls booked.",
     },
     {
       title: "Tracking",
@@ -447,7 +447,7 @@ export const delivered = {
   id: "delivered",
   kicker: "How this is delivered",
   title: "How we work with you.",
-  titleRest: "One channel. A report every day.",
+  titleRest: "One channel. A report every week.",
   items: [
     {
       title: "Your own Slack",
@@ -458,11 +458,11 @@ export const delivered = {
       body: "Send a note whenever you want. During working hours we reply as fast as we can.",
     },
     {
-      title: "End-of-day update",
-      body: "Every day: what went out, what came back, and what is next.",
+      title: "Weekly update",
+      body: "Every week: what went out, what came back, and what is next.",
     },
     {
-      title: "End-of-day report",
+      title: "Weekly report",
       body: "Messages, connections, replies, conversations and calls booked, against your targets.",
     },
     {
@@ -597,7 +597,7 @@ export const questions = {
     },
     {
       q: "I tried agencies and AI before.",
-      a: "Most agencies buy a list and send a template. We start from live intent signals, a person from our team runs every conversation, and you see the numbers every day: 46% connection and 40% reply rates on our intent-based campaigns.",
+      a: "Most agencies buy a list and send a template. We start from live intent signals, a person from our team runs every conversation, and you see the numbers every week: 46% connection and 40% reply rates on our intent-based campaigns.",
     },
     {
       q: "I need proof before I start.",

@@ -458,10 +458,10 @@ function IntentVisual() {
 function ReportVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">End-of-day report</div>
+      <div className="pv-cap mono">Weekly report</div>
       <div className="pv-report">
         <div className="pv-report-h">
-          <b>Today</b>
+          <b>This week</b>
           <span className="mono">Example data</span>
         </div>
         {runningPhase.rows.map((row, i) => (
