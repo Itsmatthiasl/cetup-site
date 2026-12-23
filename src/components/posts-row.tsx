@@ -8,7 +8,7 @@ import "@/components/posts-row.css";
 
 const SPEED = 34; // pixels per second
 const format = (value: number) => value.toLocaleString("en-US");
-const total = (key: "reactions" | "comments") => posts.reduce((sum, post) => sum + post[key], 0);
+const plural = (value: number, word: string) => `${format(value)} ${word}${value === 1 ? "" : "s"}`;
 
 /** Renders the real number, then counts up to it once `run` turns true. */
 function Count({ value, run }: { value: number; run: boolean }) {
@@ -29,28 +29,15 @@ function Count({ value, run }: { value: number; run: boolean }) {
   return <>{format(reduced ? value : current)}</>;
 }
 
-function Thumb() {
+function Globe() {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-      <path d="M6 9h2.2l2.3-5.2c1 0 1.8.8 1.8 1.8V8h3.2c1 0 1.7.9 1.5 1.8l-.9 5c-.1.7-.7 1.2-1.5 1.2H6zM6 9H3.2v7H6" />
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3">
+      <circle cx="8" cy="8" r="6" />
+      <path d="M2 8h12M8 2c2.2 2 2.2 10 0 12M8 2c-2.2 2-2.2 10 0 12" />
     </svg>
   );
 }
-function Bubble() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.500v7a1.500 1.500 0 0 1-1.500 1.500H8l-3.500 3v-3A1.500 1.500 0 0 1 3 12.500v-7A1.500 1.500 0 0 1 4.500 4zM7 9h.01M10 9h.01M13 9h.01" />
-    </svg>
-  );
-}
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 11l6-6M6 5h5v5" />
-    </svg>
-  );
-}
-function Reaction({ kind }: { kind: "like" | "heart" }) {
+function Reaction({ kind }: { kind: "like" | "heart" | "idea" }) {
   return (
     <span className={`po-re ${kind}`}>
       <svg viewBox="0 0 16 16">
@@ -59,7 +46,9 @@ function Reaction({ kind }: { kind: "like" | "heart" }) {
           d={
             kind === "like"
               ? "M4.200 7.200h1.500l2-3.900c.8 0 1.400.6 1.400 1.400v1.900h2.500c.7 0 1.200.6 1.100 1.300l-.6 3.500c-.1.5-.5.9-1.100.9H4.200z"
-              : "M8 12.400 4.300 8.800a2.300 2.300 0 0 1 3.200-3.300l.5.5.5-.5a2.300 2.300 0 0 1 3.200 3.300z"
+              : kind === "heart"
+                ? "M8 12.400 4.300 8.800a2.300 2.300 0 0 1 3.200-3.300l.5.5.5-.5a2.300 2.300 0 0 1 3.200 3.300z"
+                : "M8 3.3a3.3 3.3 0 0 1 1.900 6v1H6.100v-1A3.300 3.300 0 0 1 8 3.300zM6.500 11h3v1.200h-3z"
           }
         />
       </svg>
@@ -68,26 +57,36 @@ function Reaction({ kind }: { kind: "like" | "heart" }) {
 }
 
 function Card({ post, index, run, copy }: { post: Post; index: number; run: boolean; copy: boolean }) {
+  const { author } = post;
+  const tabIndex = copy ? -1 : undefined;
   return (
-    <article className="po-card" aria-hidden={copy || undefined} style={{ "--i": index } as CSSProperties}>
-      <div className="po-head">
-        <a href={post.author.profile} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
-          <Image src={post.author.avatar} alt="" width={36} height={36} />
-          <b>{post.author.name}</b>
-        </a>
-        <small>{post.date}</small>
-      </div>
-      <a
-        className="po-open"
-        href={post.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={copy ? -1 : undefined}
-        aria-label={`${post.what}: read ${post.author.name}'s post on LinkedIn`}
-      />
-      <div className="po-body">
+    <article className="po-item" aria-hidden={copy || undefined} style={{ "--i": index } as CSSProperties}>
+      <h3 className="po-what">{post.format}</h3>
+      <div className="po-card">
+        {author ? (
+          <div className="po-head">
+            <a href={author.profile} target="_blank" rel="noopener noreferrer" tabIndex={tabIndex}>
+              <Image src={author.avatar} alt="" width={48} height={48} />
+              <b>{author.name}</b>
+            </a>
+            <span className="po-bio">{author.headline}</span>
+            <small>
+              {post.date} · <Globe />
+            </small>
+            <i aria-hidden="true">•••</i>
+          </div>
+        ) : (
+          <div className="po-head">
+            <span className="po-bar" role="img" aria-label="Author hidden" />
+            <i aria-hidden="true">•••</i>
+          </div>
+        )}
+        <p className="po-text">
+          {post.text}
+          <span aria-hidden="true">…more</span>
+        </p>
         <div className="po-img">
-          <Image className="po-pic" src={post.image} alt="" fill sizes="340px" />
+          <Image className="po-pic" src={post.image} alt="" fill sizes="380px" />
           {post.impressions ? (
             <span className="po-imp">
               <Count value={post.impressions} run={run} /> impressions
@@ -99,38 +98,31 @@ function Card({ post, index, run, copy }: { post: Post; index: number; run: bool
             <Reaction kind="like" />
           </span>
         </div>
-        <h3 className="po-what">{post.what}</h3>
-        <div className="po-post" aria-hidden="true">
-          <p>
-            {post.text}
-            <span> …more</span>
-          </p>
-          <span className="po-view">
-            View on LinkedIn
-            <Arrow />
+        <div className="po-foot">
+          <span className="po-icons" aria-hidden="true">
+            <Reaction kind="like" />
+            <Reaction kind="heart" />
+            <Reaction kind="idea" />
           </span>
-        </div>
-      </div>
-      <div className="po-foot">
-        <div>
-          <strong>
+          <span>
             <Count value={post.reactions} run={run} />
-          </strong>
-          <span>
-            <Thumb /> reactions
+            <span className="sr-only"> reactions</span>
+          </span>
+          <span className="po-talk">
+            {plural(post.comments, "comment")}
+            {post.reposts ? ` • ${plural(post.reposts, "repost")}` : null}
           </span>
         </div>
-        <div>
-          <strong>
-            <Count value={post.comments} run={run} />
-          </strong>
-          <span>
-            <Bubble /> comments
-          </span>
-        </div>
-        <span className="po-go" aria-hidden="true">
-          <Arrow />
-        </span>
+        {author && post.url ? (
+          <a
+            className="po-open"
+            href={post.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={tabIndex}
+            aria-label={`${post.format}: read ${author.name}'s post on LinkedIn`}
+          />
+        ) : null}
       </div>
     </article>
   );
@@ -185,27 +177,9 @@ export function PostsRow() {
 
   return (
     <section className="sp-sec" ref={ref} aria-labelledby="posts-title">
-      <div className="sp-sh po-sh">
-        <div>
-          <span className="lab">{postsBoard.kicker}</span>
-          <h2 id="posts-title">
-            {postsBoard.title} <span className="g">{postsBoard.titleRest}</span>
-          </h2>
-        </div>
-        <dl className="po-totals">
-          <div>
-            <dd>
-              <Count value={total("reactions")} run={shown} />
-            </dd>
-            <dt>reactions</dt>
-          </div>
-          <div>
-            <dd>
-              <Count value={total("comments")} run={shown} />
-            </dd>
-            <dt>comments</dt>
-          </div>
-        </dl>
+      <div className="sp-sh">
+        <span className="lab">{postsBoard.kicker}</span>
+        <h2 id="posts-title">{postsBoard.title}</h2>
       </div>
       <div className="po-band">
         <div className={`po-track${shown ? " on" : ""}`} ref={track} tabIndex={0} role="region" aria-label="LinkedIn post results">
@@ -218,7 +192,6 @@ export function PostsRow() {
           )}
         </div>
       </div>
-      <p className="po-note">{postsBoard.note}</p>
     </section>
   );
 }
