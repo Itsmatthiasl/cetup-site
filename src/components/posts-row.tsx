@@ -43,6 +43,13 @@ function Bubble() {
     </svg>
   );
 }
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 11l6-6M6 5h5v5" />
+    </svg>
+  );
+}
 function Reaction({ kind }: { kind: "like" | "heart" }) {
   return (
     <span className={`po-re ${kind}`}>
@@ -62,54 +69,70 @@ function Reaction({ kind }: { kind: "like" | "heart" }) {
 
 function Card({ post, index, run, copy }: { post: Post; index: number; run: boolean; copy: boolean }) {
   return (
-    <a
-      className="po-card"
-      href={post.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-hidden={copy || undefined}
-      tabIndex={copy ? -1 : undefined}
-      aria-label={`${post.author}'s post on LinkedIn: ${format(post.reactions)} reactions, ${format(post.comments)} comments`}
-      style={{ "--i": index } as CSSProperties}
-    >
+    <article className="po-card" aria-hidden={copy || undefined} style={{ "--i": index } as CSSProperties}>
       <div className="po-head">
-        <Image src={post.avatar} alt="" width={40} height={40} />
-        <b>{post.author}</b>
-        <span>{post.date}</span>
+        <a href={post.author.profile} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
+          <Image src={post.author.avatar} alt="" width={36} height={36} />
+          <b>{post.author.name}</b>
+        </a>
+        <small>{post.date}</small>
       </div>
-      <div className="po-img">
-        {post.whole ? <Image className="po-blur" src={post.image} alt="" fill sizes="340px" /> : null}
-        <Image
-          className="po-pic"
-          src={post.image}
-          alt={copy ? "" : post.alt}
-          fill
-          sizes="340px"
-          style={{ objectFit: post.whole ? "contain" : "cover", objectPosition: post.position }}
-        />
-        {post.impressions ? (
-          <span className="po-imp">
-            <Count value={post.impressions} run={run} /> impressions
+      <a
+        className="po-open"
+        href={post.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={copy ? -1 : undefined}
+        aria-label={`${post.what}: read ${post.author.name}'s post on LinkedIn`}
+      />
+      <div className="po-body">
+        <div className="po-img">
+          <Image className="po-pic" src={post.image} alt="" fill sizes="340px" />
+          {post.impressions ? (
+            <span className="po-imp">
+              <Count value={post.impressions} run={run} /> impressions
+            </span>
+          ) : null}
+          <span className="po-float" aria-hidden="true">
+            <Reaction kind="like" />
+            <Reaction kind="heart" />
+            <Reaction kind="like" />
           </span>
-        ) : null}
-        <span className="po-float" aria-hidden="true">
-          <Reaction kind="like" />
-          <Reaction kind="heart" />
-          <Reaction kind="like" />
-        </span>
+        </div>
+        <h3 className="po-what">{post.what}</h3>
+        <div className="po-post" aria-hidden="true">
+          <p>
+            {post.text}
+            <span> …more</span>
+          </p>
+          <span className="po-view">
+            View on LinkedIn
+            <Arrow />
+          </span>
+        </div>
       </div>
-      <p className="po-text">{post.text}</p>
       <div className="po-foot">
-        <span>
-          <Thumb />
-          <Count value={post.reactions} run={run} />
-        </span>
-        <span>
-          <Bubble />
-          <Count value={post.comments} run={run} />
+        <div>
+          <strong>
+            <Count value={post.reactions} run={run} />
+          </strong>
+          <span>
+            <Thumb /> reactions
+          </span>
+        </div>
+        <div>
+          <strong>
+            <Count value={post.comments} run={run} />
+          </strong>
+          <span>
+            <Bubble /> comments
+          </span>
+        </div>
+        <span className="po-go" aria-hidden="true">
+          <Arrow />
         </span>
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -134,7 +157,7 @@ export function PostsRow() {
       const step = Math.min(now - last, 50) / 1000;
       last = now;
       const loop = el.scrollWidth / 2;
-      const still = hovered || now - touchedAt < 2500 || el.matches(":focus-within");
+      const still = hovered || now - touchedAt < 2500 || el.matches(":focus-visible, :has(:focus-visible)");
       if (still) {
         position = el.scrollLeft;
       } else {
@@ -185,12 +208,12 @@ export function PostsRow() {
         </dl>
       </div>
       <div className="po-band">
-        <div className={`po-track${shown ? " on" : ""}`} ref={track}>
+        <div className={`po-track${shown ? " on" : ""}`} ref={track} tabIndex={0} role="region" aria-label="LinkedIn post results">
           {[false, true].map((copy) =>
             copy && reduced
               ? null
               : posts.map((post, index) => (
-                  <Card key={`${post.id}-${copy}`} post={post} index={index} run={shown} copy={copy} />
+                  <Card key={`${post.image}-${copy}`} post={post} index={index} run={shown} copy={copy} />
                 )),
           )}
         </div>

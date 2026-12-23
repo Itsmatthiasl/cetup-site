@@ -1,150 +1,114 @@
 /**
- * Results row, most reactions first. Post text is word for word, and counts are LinkedIn's own,
- * read on 23 December 2026. Leave impressions out unless the author shared them.
+ * Results row, most reactions first. Matthias approved naming all three authors.
+ * Counts are LinkedIn's own, read on 23 December 2026.
  */
 const jacob = {
-  author: "Jacob Klug",
+  name: "Jacob Klug",
   avatar: "/images/posts/avatar-jacob.jpg",
+  profile: "https://www.linkedin.com/in/jacob-klug-37b254156",
 };
 const daniel = {
-  author: "Daniel Farrell",
+  name: "Daniel Farrell",
   avatar: "/images/posts/avatar-daniel.jpg",
+  profile: "https://www.linkedin.com/in/danielxfarrell",
 };
 const matthias = {
-  author: "Matthias Laroche",
+  name: "Matthias Laroche",
   avatar: "/images/posts/avatar-matthias.jpg",
+  profile: "https://www.linkedin.com/in/matthias-laroche",
 };
 
 export type Post = {
-  id: string;
-  /** Date posted, shown on the card. */
+  author: { name: string; avatar: string; profile: string };
+  /** The post format, shown as the card's headline. */
+  what: string;
   date: string;
-  author: string;
-  avatar: string;
-  text: string;
   image: string;
-  alt: string;
-  /** Show the whole image, over a blurred copy of itself. For images with text in them. */
-  whole?: boolean;
-  position?: string;
+  url: string;
+  /** Opening lines, word for word. Shown on hover. */
+  text: string;
   reactions: number;
   comments: number;
-  reposts: number;
   impressions?: number;
-  url: string;
 };
 
 export const postsBoard = {
   kicker: "Content",
-  title: "Content that performs.",
+  title: "Formats that perform.",
   titleRest: "Real posts, real numbers.",
   note: "Counts from LinkedIn, 23 December 2026",
 };
 
 export const posts: Post[] = [
   {
-    id: "ai-stack",
-    date: "Nov 20, 2025",
-    whole: true,
-    ...jacob,
-    text: "After building a $2.5M AI software agency, I’ve learned that anyone who says there's a \"magic AI bullet\" is lying to you.",
-    image: "/images/posts/jacob-ai-stack.jpg",
-    alt: "Handwritten notes: 7 AI tools to make $50k a month",
+    author: jacob,
+    what: "Tool stack breakdown",
+    date: "Nov 2025",
+    image: "/images/posts/post-1.jpg",
+    url: "https://www.linkedin.com/posts/jacob-klug-37b254156_after-building-a-25m-ai-software-agency-share-7397272568740827136-b8KJ",
+    text: "After building a $2.5M AI software agency, I’ve learned that anyone who says there's a \"magic AI bullet\" is lying to you.\n\nYou don’t win by having that one secret tool.\n\nYou have to stack the right ones and use them together.",
     reactions: 1876,
     comments: 144,
-    reposts: 117,
-    url: "https://www.linkedin.com/posts/jacob-klug-37b254156_after-building-a-25m-ai-software-agency-share-7397272568740827136-b8KJ",
   },
   {
-    id: "lovable-handbook",
-    date: "Nov 4, 2025",
-    whole: true,
-    ...jacob,
-    text: "After 200+ apps shipped with Lovable — We collected every prompt that cut build time by 75%.",
-    image: "/images/posts/jacob-lovable-handbook.jpg",
-    alt: "The Lovable Prompting Handbook document",
-    reactions: 546,
-    comments: 1411,
-    reposts: 8,
-    url: "https://www.linkedin.com/posts/jacob-klug-37b254156_after-200-apps-shipped-with-lovable-we-ugcPost-7391466786002608130-cAsp",
-  },
-  {
-    id: "adhd",
-    date: "Dec 21, 2026",
-    ...matthias,
+    author: matthias,
+    what: "Personal story",
+    date: "Dec 2026",
+    image: "/images/posts/post-3.jpg",
+    url: "https://www.linkedin.com/posts/matthias-laroche_i-have-hard-adhd-i-restarted-4-times-in-4-share-7540695089816190976-zvNJ",
     text: "I have hard ADHD\nI restarted 4 times in 4 years",
-    image: "/images/posts/matthias-adhd.jpg",
-    alt: "Matthias in a black tie suit in front of a palm tree",
-    position: "50% 44%",
     reactions: 463,
     comments: 93,
-    reposts: 1,
-    url: "https://www.linkedin.com/posts/matthias-laroche_i-have-hard-adhd-i-restarted-4-times-in-4-share-7540695089816190976-zvNJ",
   },
   {
-    id: "pov",
-    date: "Aug 31, 2026",
-    whole: true,
-    ...matthias,
-    text: "Remember this guy?\nI remember stumbling on YouTube almost 2 years ago.",
-    image: "/images/posts/matthias-pov.jpg",
-    alt: "Video thumbnail with the letters POV behind a man in glasses",
+    author: matthias,
+    what: "Lesson from a creator",
+    date: "Aug 2026",
+    image: "/images/posts/post-4.jpg",
+    url: "https://www.linkedin.com/posts/matthias-laroche_remember-this-guy-i-remember-stumbling-share-7498025665233883136-8ApR",
+    text: "Remember this guy?\n\nI remember stumbling on YouTube almost 2 years ago.\n\nIn this era of my life, I was still:\n\n- Running a web dev agency\n- Struggling to make ends meet every month",
     reactions: 400,
     comments: 30,
-    reposts: 5,
     impressions: 48070,
-    url: "https://www.linkedin.com/posts/matthias-laroche_remember-this-guy-i-remember-stumbling-share-7498025665233883136-8ApR",
   },
   {
-    id: "startup-stack",
-    date: "Nov 6, 2025",
-    whole: true,
-    ...jacob,
-    text: "Lovable just killed the traditional startup.",
-    image: "/images/posts/jacob-startup-stack.jpg",
-    alt: "Welcome to the new startup stack, with Lovable, GPT, Figma and Supabase",
+    author: jacob,
+    what: "Contrarian post",
+    date: "Nov 2025",
+    image: "/images/posts/post-5.jpg",
+    url: "https://www.linkedin.com/posts/jacob-klug-37b254156_lovable-just-killed-the-traditional-startup-share-7392195337400262656-OLVk",
+    text: "Lovable just killed the traditional startup.\n\nAnd after building 50+ apps with AI, the pattern is clear:\n\nThis is why I’m convinced AI will change everything.",
     reactions: 200,
     comments: 146,
-    reposts: 5,
-    url: "https://www.linkedin.com/posts/jacob-klug-37b254156_lovable-just-killed-the-traditional-startup-share-7392195337400262656-OLVk",
   },
   {
-    id: "video-is-dead",
-    date: "Dec 16, 2026",
-    whole: true,
-    ...daniel,
-    text: "Media production has been \"dying\" since YouTube launched in 2005.",
-    image: "/images/posts/daniel-video-is-dead.jpg",
-    alt: "Chart of US digital video ad revenue rising from 2015 to 2025, titled Video is dead",
+    author: daniel,
+    what: "Contrarian post",
+    date: "Dec 2026",
+    image: "/images/posts/post-6.jpg",
+    url: "https://www.linkedin.com/posts/danielxfarrell_media-production-has-been-dying-since-youtube-share-7539007702358949890-XrtI",
+    text: "Media production has been \"dying\" since YouTube launched in 2005.\n\nSome notable causes of \"death\" include:\n\n- AI\n- Loom\n- TikTok\n- AI avatars",
     reactions: 127,
     comments: 19,
-    reposts: 11,
-    url: "https://www.linkedin.com/posts/danielxfarrell_media-production-has-been-dying-since-youtube-share-7539007702358949890-XrtI",
   },
   {
-    id: "im-20",
-    date: "Oct 14, 2026",
-    ...daniel,
-    text: "I'm 20\nI went to 10 different schools growing up\nI'm dyslexic",
-    image: "/images/posts/daniel-im-20.jpg",
-    alt: "Daniel giving a thumbs up in the back of a van with a camera",
-    position: "50% 62%",
+    author: daniel,
+    what: "Personal story",
+    date: "Oct 2026",
+    image: "/images/posts/post-7.jpg",
+    url: "https://www.linkedin.com/posts/danielxfarrell_im-20-i-went-to-10-different-schools-growing-share-7516162167516323843-TQD6",
+    text: "I'm 20\nI went to 10 different schools growing up\nI'm dyslexic\nI started filming on a $150 iPad\nI started Te Dua at 16\nI now make launch films for startup founders",
     reactions: 116,
     comments: 28,
-    reposts: 0,
-    url: "https://www.linkedin.com/posts/danielxfarrell_im-20-i-went-to-10-different-schools-growing-share-7516162167516323843-TQD6",
   },
   {
-    id: "antimattr",
-    date: "Nov 18, 2026",
-    ...daniel,
-    text: "I helped a Y Combinator startup antimattr (YC F26) launch to 408K+ views in less than 10 days.",
-    image: "/images/posts/daniel-antimattr.jpg",
-    alt: "Daniel with the antimattr founders and film crew",
-    position: "50% 40%",
+    author: daniel,
+    what: "Case study",
+    date: "Nov 2026",
+    image: "/images/posts/post-8.jpg",
+    url: "https://www.linkedin.com/posts/danielxfarrell_i-helped-a-y-combinator-startup-antimattr-ugcPost-7528815570713169920-9F2e",
+    text: "I helped a Y Combinator startup antimattr (YC F26) launch to 408K+ views in less than 10 days. What they're building is insane:\n\n3 weeks ago, their co founder Sridipto reached out completely cold after seeing one of my posts on LinkedIn.",
     reactions: 78,
     comments: 16,
-    reposts: 3,
-    url: "https://www.linkedin.com/posts/danielxfarrell_i-helped-a-y-combinator-startup-antimattr-ugcPost-7528815570713169920-9F2e",
   },
 ];

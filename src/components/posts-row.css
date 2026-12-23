@@ -21,12 +21,13 @@
   transition: translate 0.4s var(--ease);
 }
 .po-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
-.po-head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
-.po-head b { font-size: 14.5px; font-weight: 600; flex: 1; min-width: 0; }
-.po-head span { font-size: 13px; color: var(--tx3); white-space: nowrap; }
-.po-img { position: relative; height: 270px; overflow: hidden; background: var(--bg3); }
-.po-pic { transition: scale 0.7s var(--ease); }
-.po-blur { object-fit: cover; filter: blur(22px); scale: 1.25; }
+.po-head a { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.po-head a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.po-head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; flex: none; }
+.po-head b { font-size: 14.5px; font-weight: 600; }
+.po-head small { font-size: 13px; color: var(--tx3); white-space: nowrap; }
+.po-img { position: relative; aspect-ratio: 1.7; overflow: hidden; background: var(--bg3); }
+.po-pic { object-fit: cover; transition: scale 0.7s var(--ease); }
 .po-imp {
   position: absolute;
   left: 12px;
@@ -39,21 +40,47 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.po-text {
-  margin: 16px 16px 0;
-  height: 4.35em;
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  white-space: pre-line;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
+.po-what { margin: 18px 18px 0; font-size: 21px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
+.po-foot { display: flex; align-items: flex-end; gap: 32px; padding: 14px 18px 20px; }
+.po-foot strong { display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.po-foot div > span { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13px; color: var(--tx3); }
+.po-foot div svg { width: 16px; height: 16px; }
+.po-go { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); color: var(--tx2); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.po-go svg { width: 16px; height: 16px; }
+
+/* The whole card opens the post; the author's name keeps its own link on top */
+.po-card { position: relative; }
+.po-open { position: absolute; inset: 0; z-index: 3; border-radius: 20px; }
+.po-open:focus-visible { outline-offset: -3px; }
+.po-head a { position: relative; z-index: 4; flex: 0 1 auto; }
+.po-head small { margin-left: auto; }
+
+/* The real post slides over the picture on hover or keyboard focus */
+.po-body { position: relative; overflow: hidden; }
+.po-post {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 18px 0;
+  background: var(--card);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.45s var(--ease), opacity 0.25s var(--ease);
 }
-.po-foot { display: flex; gap: 18px; padding: 18px 16px 16px; font-size: 14px; color: var(--tx2); font-variant-numeric: tabular-nums; }
-.po-foot span { display: inline-flex; align-items: center; gap: 6px; }
-.po-foot svg { width: 18px; height: 18px; }
+.po-post p { margin: 0; font-size: 13.5px; line-height: 1.45; white-space: pre-line; overflow: hidden; }
+.po-post p span { color: var(--tx3); white-space: nowrap; }
+.po-view { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 13.5px; font-weight: 600; color: #0a66c2; }
+.po-view svg { width: 16px; height: 16px; }
+:root:not([data-theme="light"]) .po-view { color: #6db0f2; }
+.po-open:focus-visible ~ .po-body .po-post { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .po-card:hover .po-post { opacity: 1; transform: none; }
+  .po-card:hover .po-go { background: var(--lime); border-color: var(--lime); color: #111; }
+}
 .po-note { margin: 0; padding: 16px 56px 72px; font-size: 12.5px; color: var(--tx3); }
 
 /* Reactions drift up over each post in turn, and straight away on hover */
@@ -88,7 +115,6 @@
   .po-sh { flex-direction: column; align-items: flex-start; gap: 24px; }
   .po-track { padding: 32px 0; }
   .po-card { width: 288px; margin-right: 16px; }
-  .po-img { height: 230px; }
   .po-note { padding: 14px 20px 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
