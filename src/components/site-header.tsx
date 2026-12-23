@@ -73,7 +73,7 @@ export function SiteHeader() {
           <a className="wm" href="#top" aria-label="Cetup home">
             <Wordmark />
           </a>
-          {presale ? <ThemeToggle /> : <BookLink className="btn pri">Get your first month free</BookLink>}
+          {presale ? <ThemeToggle /> : <BookLink className="btn pri">Book a call</BookLink>}
         </div>
         {home ? <SectionNav /> : null}
       </header>

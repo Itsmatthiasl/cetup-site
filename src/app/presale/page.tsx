@@ -21,6 +21,7 @@ import {
   nextSteps,
 } from "@/config/presale";
 import { TeamDiagram } from "./team-diagram";
+import { PlanName } from "@/components/marks";
 import "./presale.css";
 
 export const metadata: Metadata = {
@@ -377,7 +378,9 @@ export default function PresalePage() {
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
                 {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
                 {plan.stamp ? <span className="ps-stamp">{plan.stamp}</span> : null}
-                <h3>{plan.name}</h3>
+                <h3>
+                  <PlanName name={plan.name} />
+                </h3>
                 <p className={"amt" + (plan.cadence ? "" : " words")}>
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
@@ -660,10 +663,10 @@ function IntentVisual() {
 function ReportVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">End-of-day report</div>
+      <div className="pv-cap mono">Weekly report</div>
       <div className="pv-report">
         <div className="pv-report-h">
-          <b>Today</b>
+          <b>This week</b>
           <span className="mono">Example data</span>
         </div>
         {runningPhase.rows.map((row, i) => (
@@ -684,7 +687,7 @@ function ReportVisual() {
 function DeliveryVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">A day in your channel</div>
+      <div className="pv-cap mono">A week in your channel</div>
       <ChannelMarks />
       <div className="pv-chat">
         {delivered.chat.map((msg) => (
@@ -696,11 +699,11 @@ function DeliveryVisual() {
           </div>
         ))}
         <div className="pv-cardlet">
-          <b>17:30 · End-of-day update</b>
+          <b>Fri 17:30 · Weekly update</b>
           <span>Post moved. Two replies waiting. One call booked. Next: follow the warm thread.</span>
         </div>
         <div className="pv-cardlet">
-          <b>17:35 · End-of-day report</b>
+          <b>Fri 17:35 · Weekly report</b>
           <span>On KPI. Sent, replies, conversations, calls booked.</span>
         </div>
       </div>

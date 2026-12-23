@@ -10,6 +10,7 @@ import {
   presalePricing,
 } from "@/config/presale";
 import { BookLink } from "@/components/book-link";
+import { PlanName } from "@/components/marks";
 import "@/components/presale.css";
 
 export function PresaleBody() {
@@ -246,7 +247,9 @@ export function PresaleBody() {
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
                 {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
                 {plan.stamp ? <span className="ps-stamp">{plan.stamp}</span> : null}
-                <h3>{plan.name}</h3>
+                <h3>
+                  <PlanName name={plan.name} />
+                </h3>
                 <p className={"amt" + (plan.cadence ? "" : " words")}>
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
@@ -458,10 +461,10 @@ function IntentVisual() {
 function ReportVisual() {
   return (
     <div className="pv">
-      <div className="pv-cap mono">End-of-day report</div>
+      <div className="pv-cap mono">Weekly report</div>
       <div className="pv-report">
         <div className="pv-report-h">
-          <b>Today</b>
+          <b>This week</b>
           <span className="mono">Example data</span>
         </div>
         {runningPhase.rows.map((row, i) => (

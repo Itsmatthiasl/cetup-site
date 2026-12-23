@@ -151,11 +151,11 @@ export const quotes = [
 
 export const hero = {
   pill: "Agency Owners and B2B Founders",
-  titleLead: "You Only Pay Us After We Book 15",
-  titleRest: "Qualified Calls On Your Calendar",
-  sub: "We set up your GTM stack, AI skills and in‑house sales team, completely done for you, for free.",
-  primary: "Get your first month free",
-  micro: "Qualified call = a decision-maker who fits your ICP and shows up",
+  titleLead: "Your Outreach And Your Marketing,",
+  titleRest: "Run By One Team",
+  sub: "We post content that performs and book qualified calls",
+  primary: "Book a call",
+  micro: "14-day money back guarantee on every plan",
 } as const;
 
 export const vsl = {
@@ -353,20 +353,20 @@ export const founder = {
 
 export const faqs = [
   {
-    q: "What if you don't book 15 qualified calls in a month?",
-    a: "Then you don't pay for outbound that month. The outbound fee is $2,995, and it is only due in months we put 15 qualified calls on your calendar. The count resets every month.",
+    q: "How does the money back guarantee work?",
+    a: "Every plan comes with a 14-day money back guarantee. If you're not happy in the first 14 days, for any reason, you ask and you get your money back in full.",
   },
   {
     q: "What counts as a qualified call?",
-    a: "A decision-maker at a company that fits the ICP we agree with you at setup, who shows up to the call. No-shows and people outside your ICP don't count toward the 15.",
+    a: "A decision-maker at a company that fits the ICP we agree with you at setup, who shows up to the call. No-shows and people outside your ICP don't count.",
   },
   {
     q: "Do I pay anything up front?",
-    a: "Not for outbound. We set up your GTM stack, AI skills and in-house sales team for free, and we cover all the software costs. If you add content, that is a flat $3,995 a month, because writing is steady work every month.",
+    a: "The LinkedIn Engine has a one-time $4,995 setup fee, then it's $3,995 a month. The Consulting Sprint is $5,995 for 90 days. Your Custom Build is priced with you.",
   },
   {
     q: "Is there a contract? Can I cancel?",
-    a: "Outbound is month to month on the same deal: 15 qualified calls inside the month, or you pay nothing for it. You can stop at the end of any month.",
+    a: "You can cancel the LinkedIn Engine anytime. The Consulting Sprint has a 3 month minimum, because it runs for 90 days.",
   },
   {
     q: "How much of my time does it take?",
