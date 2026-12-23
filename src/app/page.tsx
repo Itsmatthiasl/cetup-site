@@ -9,7 +9,7 @@ import { FinalCta } from "@/components/final-cta";
 export default function Page() {
   return (
     <main>
-      <div className="frame">
+      <div className="frame textured">
         <Hero />
         <div id="results">
           <ClientFaces />
