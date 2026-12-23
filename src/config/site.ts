@@ -357,10 +357,6 @@ export const faqs = [
     a: "If you want it all done for you, choose The LinkedIn Engine. If you want your own team to run it, choose The Consulting Sprint: we set up the systems with you, show you how to run them and help you hire. If you need more than that, like webinars, launches or Meta ads, choose Your Custom Build.",
   },
   {
-    q: "What does the $4,995 setup fee cover?",
-    a: "Everything we build before outreach starts: your roadmap, positioning, lead lists and tool stack. You pay it once, on The LinkedIn Engine only.",
-  },
-  {
     q: "How does billing work?",
     a: "The LinkedIn Engine is a one-time $4,995 setup fee, then $3,995 a month, and we pay for the tools. The Consulting Sprint is $5,995 for 90 days. Your Custom Build is priced with you.",
   },
