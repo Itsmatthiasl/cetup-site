@@ -3,9 +3,10 @@
 .po-totals { display: flex; gap: 36px; margin: 0; flex: none; }
 .po-totals dd { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .po-totals dt { margin-top: 6px; font-size: 13.5px; color: var(--tx2); }
-.po-band { background: #16210a; border-block: 1px solid var(--line); }
-[data-theme="light"] .po-band { background: #d9f5ad; }
-.po-track { display: flex; overflow-x: auto; padding: 48px 0; scrollbar-width: none; }
+/* No band behind the cards: they float straight on the page */
+.po-band { --po-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 26px 44px -14px rgba(0, 0, 0, 0.9); }
+[data-theme="light"] .po-band { --po-shadow: 0 0 0 1px rgba(17, 17, 17, 0.05), 0 4px 10px rgba(17, 17, 17, 0.05), 0 28px 44px -16px rgba(17, 17, 17, 0.24); }
+.po-track { display: flex; overflow-x: auto; padding: 20px 0 64px; scrollbar-width: none; }
 .po-track::-webkit-scrollbar { display: none; }
 
 .po-card {
@@ -17,8 +18,14 @@
   overflow: hidden;
   border-radius: 20px;
   background: var(--card);
-  box-shadow: var(--shadow);
+  box-shadow: var(--po-shadow);
   transition: translate 0.4s var(--ease);
+}
+.po-track.on .po-card { animation: po-hover 6s ease-in-out infinite alternate; }
+.po-track.on .po-card:nth-child(even) { animation-delay: -6s; }
+@keyframes po-hover {
+  from { transform: translateY(4px); }
+  to { transform: translateY(-4px); }
 }
 .po-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
 .po-head a { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
@@ -81,7 +88,7 @@
   .po-card:hover .po-post { opacity: 1; transform: none; }
   .po-card:hover .po-go { background: var(--lime); border-color: var(--lime); color: #111; }
 }
-.po-note { margin: 0; padding: 16px 56px 72px; font-size: 12.5px; color: var(--tx3); }
+.po-note { margin: 0; padding: 0 56px 72px; font-size: 12.5px; color: var(--tx3); }
 
 /* Reactions drift up over each post in turn, and straight away on hover */
 .po-float { position: absolute; right: 18px; bottom: 0; width: 64px; height: 100%; pointer-events: none; }
@@ -113,10 +120,11 @@
 
 @media (max-width: 860px) {
   .po-sh { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .po-track { padding: 32px 0; }
+  .po-track { padding: 16px 0 56px; }
   .po-card { width: 288px; margin-right: 16px; }
-  .po-note { padding: 14px 20px 56px; }
+  .po-note { padding: 0 20px 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .po-float { display: none; }
+  .po-track.on .po-card { animation: none; }
 }
