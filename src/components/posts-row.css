@@ -1,0 +1,101 @@
+/* Formats row: posts drawn like the LinkedIn feed, floating straight on the page */
+.po-band {
+  --po-card: #1b1f23;
+  --po-bar: #000;
+  --po-tx: rgba(255, 255, 255, 0.92);
+  --po-tx2: rgba(255, 255, 255, 0.62);
+  --po-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 26px 44px -14px rgba(0, 0, 0, 0.9);
+}
+[data-theme="light"] .po-band {
+  --po-card: #fff;
+  --po-bar: #1b1f23;
+  --po-tx: rgba(0, 0, 0, 0.9);
+  --po-tx2: rgba(0, 0, 0, 0.6);
+  --po-shadow: 0 0 0 1px rgba(17, 17, 17, 0.1), 0 4px 10px rgba(17, 17, 17, 0.05), 0 28px 44px -16px rgba(17, 17, 17, 0.24);
+}
+.po-track { display: flex; overflow-x: auto; padding: 12px 0 72px; scrollbar-width: none; }
+.po-track::-webkit-scrollbar { display: none; }
+
+.po-item { flex: none; width: 380px; margin-right: 32px; transition: translate 0.4s var(--ease); }
+.po-track.on .po-item { animation: po-hover 6s ease-in-out infinite alternate; }
+.po-track.on .po-item:nth-child(even) { animation-delay: -6s; }
+@keyframes po-hover {
+  from { transform: translateY(4px); }
+  to { transform: translateY(-4px); }
+}
+.po-what { margin: 0 0 14px 2px; font-size: 21px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
+
+.po-card { position: relative; overflow: hidden; border-radius: 14px; background: var(--po-card); color: var(--po-tx); box-shadow: var(--po-shadow); font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+.po-head { position: relative; height: 72px; padding: 12px 44px 0 72px; }
+.po-head a { position: relative; z-index: 4; }
+.po-head a:hover b { text-decoration: underline; }
+.po-head img { position: absolute; left: -60px; top: 0; width: 48px; height: 48px; max-width: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.po-head a, .po-bio { display: block; }
+.po-head b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.po-bio { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.35; color: var(--po-tx2); }
+.po-head small { display: flex; align-items: center; gap: 3px; font-size: 12px; line-height: 1.35; color: var(--po-tx2); }
+.po-head small svg { width: 13px; height: 13px; }
+.po-head i { position: absolute; right: 16px; top: 12px; font-style: normal; font-size: 11px; letter-spacing: 1px; color: var(--po-tx2); }
+/* Solid cover where a hidden author's photo, name and bio would sit */
+.po-bar { position: absolute; left: 12px; top: 12px; width: 236px; height: 48px; border-radius: 4px; background: #000; }
+
+/* Two lines, then "…more", as in the feed */
+.po-text { position: relative; margin: 2px 16px 12px; height: 40px; overflow: hidden; font-size: 14px; line-height: 20px; white-space: pre-line; }
+.po-text span { position: absolute; right: 0; bottom: 0; padding-left: 28px; background: linear-gradient(90deg, transparent, var(--po-card) 24px); color: var(--po-tx2); }
+
+.po-img { position: relative; aspect-ratio: 1.7; overflow: hidden; background: var(--bg3); }
+.po-pic { object-fit: cover; transition: scale 0.7s var(--ease); }
+.po-imp { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; background: var(--lime); color: #111; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.po-foot { display: flex; align-items: center; gap: 7px; height: 48px; padding: 0 16px; background: var(--po-bar); color: rgba(255, 255, 255, 0.78); font-size: 14px; font-variant-numeric: tabular-nums; }
+.po-icons { display: flex; }
+.po-icons .po-re { position: relative; inset: auto; width: 20px; height: 20px; margin-right: -5px; opacity: 1; animation: none !important; box-shadow: 0 0 0 1.5px var(--po-bar); }
+.po-icons .po-re svg { width: 14px; height: 14px; }
+.po-icons .po-re:last-child { margin-right: 0; }
+.po-icons .po-re:nth-child(n) { left: auto; }
+.po-icons .po-re:nth-child(1) { z-index: 2; }
+.po-icons .po-re:nth-child(2) { z-index: 1; }
+.po-re.idea { background: #e7a33e; }
+.po-talk { margin-left: auto; white-space: nowrap; }
+
+/* The whole card opens the post; the author's name keeps its own link on top */
+.po-open { position: absolute; inset: 0; z-index: 3; border-radius: 14px; }
+.po-open:focus-visible { outline-offset: -3px; }
+
+/* Reactions drift up over each post in turn, and straight away on hover */
+.po-float { position: absolute; right: 18px; bottom: 0; width: 64px; height: 100%; pointer-events: none; }
+.po-re { position: absolute; bottom: -34px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; opacity: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+.po-re svg { width: 20px; height: 20px; }
+.po-re.like { background: #378fe9; }
+.po-re.heart { background: #df704d; }
+.po-re:nth-child(1) { left: 0; --d: 0s; --x: -12px; }
+.po-re:nth-child(2) { left: 32px; --d: 0.28s; --x: 9px; }
+.po-re:nth-child(3) { left: 14px; --d: 0.6s; --x: -5px; }
+.po-track.on .po-re { animation: po-rise 8s ease-out calc(0.6s + var(--i) * 0.9s + var(--d)) infinite backwards; }
+@keyframes po-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  6% { opacity: 1; transform: translate(0, -56px) scale(1.08); }
+  21% { opacity: 1; }
+  30%, 100% { opacity: 0; transform: translate(var(--x), -200px) scale(0.92); }
+}
+@media (hover: hover) {
+  .po-item:hover { translate: 0 -5px; }
+  .po-card:hover .po-pic { scale: 1.035; }
+  .po-track.on .po-card:hover .po-re { animation: po-rise-now 2.2s ease-out var(--d) infinite backwards; }
+}
+@keyframes po-rise-now {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  20% { opacity: 1; transform: translate(0, -56px) scale(1.08); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), -200px) scale(0.92); }
+}
+
+@media (max-width: 860px) {
+  .po-track { padding: 8px 0 56px; }
+  .po-item { width: 308px; margin-right: 18px; }
+  .po-foot { font-size: 13px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .po-float { display: none; }
+  .po-track.on .po-item { animation: none; }
+}
