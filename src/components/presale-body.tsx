@@ -6,7 +6,6 @@ import {
   contentPhase,
   toolStack,
   outreach,
-  runningPhase,
   presalePricing,
 } from "@/config/presale";
 import { BookLink } from "@/components/book-link";
@@ -58,7 +57,7 @@ export function PresaleBody() {
           <div className="sh">
             <span className="lab">{howWeHelp.kicker}</span>
             <h2 id="ps-how">
-              {howWeHelp.title} <span className="g">{howWeHelp.titleRest}</span>
+              {howWeHelp.homeTitle} <span className="g">{howWeHelp.titleRest}</span>
             </h2>
           </div>
           <ol className="ps-timeline" aria-label="Phases">
@@ -84,14 +83,6 @@ export function PresaleBody() {
                 <span className="mono">{contentPhase.step}</span>
                 <b>{contentPhase.title}</b>
                 <small>{contentPhase.short}</small>
-              </a>
-            </li>
-            <li>
-              <a href="#running">
-                <span className="ps-dot">4</span>
-                <span className="mono">{runningPhase.step}</span>
-                <b>{runningPhase.title}</b>
-                <small>{runningPhase.short}</small>
               </a>
             </li>
           </ol>
@@ -134,17 +125,6 @@ export function PresaleBody() {
 
             <div className="ps-phase flip">
               <div className="ps-phase-copy">
-                <h3>{outreach.stack.title}</h3>
-                <p className="ps-lead ps-lead-tight"><Marked text={outreach.stack.body} /></p>
-                <p className="ps-lead ps-lead-tight">{outreach.stack.note}</p>
-              </div>
-              <figure className="ps-visual" aria-hidden="true">
-                <StackVisual />
-              </figure>
-            </div>
-
-            <div className="ps-phase">
-              <div className="ps-phase-copy">
                 <h3>{outreach.intent.title}</h3>
                 <p className="ps-lead ps-lead-tight"><Marked text={outreach.intent.body} /></p>
                 <h4 className="ps-more">{outreach.intent.more.title}</h4>
@@ -182,7 +162,7 @@ export function PresaleBody() {
             </div>
           </div>
 
-          <div id="founder-content" className="ps-phase flip">
+          <div id="founder-content" className="ps-phase">
             <div className="ps-phase-copy">
               <span className="mono">{contentPhase.step}</span>
               <h3>{contentPhase.titleRest}</h3>
@@ -215,23 +195,6 @@ export function PresaleBody() {
             </figure>
           </div>
 
-          <div id="running" className="ps-phase">
-            <div className="ps-phase-copy">
-              <span className="mono">{runningPhase.step}</span>
-              <h3>{runningPhase.titleRest}</h3>
-              <div className="ps-items">
-                {runningPhase.items.map((d) => (
-                  <div key={d.title} className="ps-item">
-                    <h4>{d.title}</h4>
-                    <p><Marked text={d.body} /></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <figure className="ps-visual" aria-hidden="true">
-              <ReportVisual />
-            </figure>
-          </div>
         </section>
 
 
@@ -412,36 +375,6 @@ function NoHireVisual() {
   );
 }
 
-function StackVisual() {
-  return (
-    <div className="pv">
-      <div className="pv-cap mono">All carried by Cetup</div>
-      <div className="pv-org">
-        <div className="pv-node lime">Cetup</div>
-        <span className="pv-stem" />
-        <div className="pv-org-grid">
-          {outreach.stack.nodes.map((node) => (
-            <div key={node.title}>
-              <b>{node.title}</b>
-              <small>{node.detail}</small>
-            </div>
-          ))}
-        </div>
-        <ToolPills />
-        <p className="pv-sub">We cover the tool costs</p>
-      </div>
-      <div className="pv-skip-wrap">
-        <div className="pv-stack-h mono">What you skip</div>
-        <ul className="pv-skip">
-          {outreach.stack.skip.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
 function IntentVisual() {
   return (
     <div className="pv">
@@ -458,26 +391,3 @@ function IntentVisual() {
   );
 }
 
-function ReportVisual() {
-  return (
-    <div className="pv">
-      <div className="pv-cap mono">Weekly report</div>
-      <div className="pv-report">
-        <div className="pv-report-h">
-          <b>This week</b>
-          <span className="mono">Example data</span>
-        </div>
-        {runningPhase.rows.map((row, i) => (
-          <div key={row.label} className="pv-rrow">
-            <span>{row.label}</span>
-            <span className="pv-track">
-              <span className={"pv-fill" + (i === runningPhase.rows.length - 1 ? " lime" : "")} style={{ width: row.width * 100 + "%" }} />
-              <i className="pv-target" />
-            </span>
-            <em>On KPI</em>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
