@@ -389,6 +389,7 @@ export const runningPhase = {
 export const howWeHelp = {
   kicker: "How we help",
   title: "Four phases.",
+  homeTitle: "Three phases.",
   titleRest: "Run by our in-house team.",
 } as const;
 
