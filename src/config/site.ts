@@ -26,9 +26,9 @@ export const placeholders = {
 export const site = {
   name: "Cetup",
   url: "https://cetup.io",
-  title: "Cetup · Your outreach and your marketing, run by one team.",
+  title: "Cetup · Your outreach and marketing, run by the team founders already trust.",
   description: "More booked calls and more authority, without you running either.",
-  ogTitle: "Your outreach and your marketing, run by one team.",
+  ogTitle: "Your outreach and marketing, run by the team founders already trust.",
   locale: "en_US",
 } as const;
 
@@ -151,9 +151,9 @@ export const quotes = [
 
 export const hero = {
   pill: "Agency Owners and B2B Founders",
-  titleLead: "Your Outreach And Your Marketing,",
-  titleRest: "Run By One Team",
-  sub: "We post content that performs and book qualified calls, or you don't pay",
+  titleLead: "Your Outreach And Marketing,",
+  titleRest: "Run By The Team Founders Already Trust",
+  sub: "Our content performs and our GTM team books you qualified calls, or we give you all your money back",
   primary: "Book a call",
   micro: "14-day money back guarantee on every plan",
 } as const;
@@ -353,40 +353,52 @@ export const founder = {
 
 export const faqs = [
   {
+    q: "Which plan is right for me?",
+    a: "If you want it all done for you, choose The LinkedIn Engine. If you want your own team to run it, choose The Consulting Sprint: we set up the systems with you, show you how to run them and help you hire. If you need more than that, like webinars, launches or Meta ads, choose Your Custom Build.",
+  },
+  {
+    q: "What does the $4,995 setup fee cover?",
+    a: "Everything we build before outreach starts: your roadmap, positioning, lead lists and tool stack. You pay it once, on The LinkedIn Engine only.",
+  },
+  {
+    q: "How does billing work?",
+    a: "The LinkedIn Engine is a one-time $4,995 setup fee, then $3,995 a month, and we pay for the tools. The Consulting Sprint is $5,995 for 90 days. Your Custom Build is priced with you.",
+  },
+  {
     q: "How does the money back guarantee work?",
-    a: "Every plan comes with a 14-day money back guarantee. If you're not happy in the first 14 days, for any reason, you ask and you get your money back in full.",
+    a: "You pay up front, then you have 14 days to ask for your money back, for any reason. If you do, you get it back in full. This covers every plan.",
   },
   {
-    q: "What counts as a qualified call?",
-    a: "A decision-maker at a company that fits the ICP we agree with you at setup, who shows up to the call. No-shows and people outside your ICP don't count.",
-  },
-  {
-    q: "Do I pay anything up front?",
-    a: "The LinkedIn Engine has a one-time $4,995 setup fee, then it's $3,995 a month. The Consulting Sprint is $5,995 for 90 days. Your Custom Build is priced with you.",
-  },
-  {
-    q: "Is there a contract? Can I cancel?",
-    a: "You can cancel the LinkedIn Engine anytime. The Consulting Sprint has a 3 month minimum, because it runs for 90 days.",
+    q: "Is there a minimum term? Can I cancel?",
+    a: "You can cancel The LinkedIn Engine and Your Custom Build anytime. The Consulting Sprint has a 3 month minimum, because it runs for 90 days.",
   },
   {
     q: "How much of my time does it take?",
-    a: "You review direction at the beginning so the work sounds like you. After that it’s handed off: the in-house team runs content, outreach, and follow-up, and you take the booked sales calls.",
+    a: "On The LinkedIn Engine, 45 minutes every two weeks. You also review your first one to two weeks of content, so it sounds like you. After that, you just take the booked calls.",
+  },
+  {
+    q: "Who works on my account?",
+    a: "Two people: a content strategist who writes and publishes your content, and a go-to-market lead who runs your outreach and books the calls. The same team handles both, so your content warms up the people we message.",
+  },
+  {
+    q: "What counts as a qualified call?",
+    a: "A decision-maker at a company that fits the ideal client profile we agree with you at setup, who shows up to the call. No-shows and people outside that profile don't count.",
+  },
+  {
+    q: "How soon will I see conversations?",
+    a: "Outreach starts as soon as your tools are set up. Your go-to-market lead is assigned straight away.",
   },
   {
     q: "Will it sound like me?",
-    a: "Yes. A chief content strategist is embedded in your business and builds it from your real stories, opinions and voice.",
+    a: "Yes. We interview you and write from your real stories and opinions. You review the first one to two weeks, then we keep publishing in the voice you approved.",
   },
   {
     q: "Do you use automation or AI?",
     a: "Yes, to support volume. Every message is personalised to the person receiving it, and our in-house team manages the conversations.",
   },
   {
-    q: "Who owns the content and the infrastructure?",
-    a: "You do. The content is yours, and the go-to-market infrastructure is built for you and owned by you.",
-  },
-  {
-    q: "How soon do I see conversations?",
-    a: "As soon as the tooling is onboarded. A go-to-market lead from our team is assigned to your business straight away.",
+    q: "Who owns the content and the systems?",
+    a: "You do. The content is yours, and so is the go-to-market infrastructure we build for you.",
   },
 ] as const;
 
