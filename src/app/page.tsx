@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero";
 import { ClientFaces } from "@/components/client-faces";
 import { QuoteMarquee } from "@/components/quote-marquee";
+import { PostsRow } from "@/components/posts-row";
 import { PresaleBody } from "@/components/presale-body";
 import { Faq } from "@/components/faq";
 import { Founder } from "@/components/founder";
@@ -14,6 +15,7 @@ export default function Page() {
         <div id="results">
           <ClientFaces />
           <QuoteMarquee />
+          <PostsRow />
         </div>
         <PresaleBody />
         <Faq />

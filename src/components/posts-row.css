@@ -1,0 +1,96 @@
+/* Results row: LinkedIn posts sliding past on a tinted band */
+.po-sh { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.po-totals { display: flex; gap: 36px; margin: 0; flex: none; }
+.po-totals dd { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.po-totals dt { margin-top: 6px; font-size: 13.5px; color: var(--tx2); }
+.po-band { background: #16210a; border-block: 1px solid var(--line); }
+[data-theme="light"] .po-band { background: #d9f5ad; }
+.po-track { display: flex; overflow-x: auto; padding: 48px 0; scrollbar-width: none; }
+.po-track::-webkit-scrollbar { display: none; }
+
+.po-card {
+  flex: none;
+  width: 340px;
+  margin-right: 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: translate 0.4s var(--ease);
+}
+.po-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.po-head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
+.po-head b { font-size: 14.5px; font-weight: 600; flex: 1; min-width: 0; }
+.po-head span { font-size: 13px; color: var(--tx3); white-space: nowrap; }
+.po-img { position: relative; height: 270px; overflow: hidden; background: var(--bg3); }
+.po-pic { transition: scale 0.7s var(--ease); }
+.po-blur { object-fit: cover; filter: blur(22px); scale: 1.25; }
+.po-imp {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.po-text {
+  margin: 16px 16px 0;
+  height: 4.35em;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.po-foot { display: flex; gap: 18px; padding: 18px 16px 16px; font-size: 14px; color: var(--tx2); font-variant-numeric: tabular-nums; }
+.po-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.po-foot svg { width: 18px; height: 18px; }
+.po-note { margin: 0; padding: 16px 56px 72px; font-size: 12.5px; color: var(--tx3); }
+
+/* Reactions drift up over each post in turn, and straight away on hover */
+.po-float { position: absolute; right: 18px; bottom: 0; width: 64px; height: 100%; pointer-events: none; }
+.po-re { position: absolute; bottom: -34px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; opacity: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+.po-re svg { width: 20px; height: 20px; }
+.po-re.like { background: #378fe9; }
+.po-re.heart { background: #df704d; }
+.po-re:nth-child(1) { left: 0; --d: 0s; --x: -12px; }
+.po-re:nth-child(2) { left: 32px; --d: 0.28s; --x: 9px; }
+.po-re:nth-child(3) { left: 14px; --d: 0.6s; --x: -5px; }
+.po-track.on .po-re { animation: po-rise 8s ease-out calc(0.6s + var(--i) * 0.9s + var(--d)) infinite backwards; }
+@keyframes po-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  6% { opacity: 1; transform: translate(0, -56px) scale(1.08); }
+  21% { opacity: 1; }
+  30%, 100% { opacity: 0; transform: translate(var(--x), -200px) scale(0.92); }
+}
+@media (hover: hover) {
+  .po-card:hover { translate: 0 -5px; }
+  .po-card:hover .po-pic { scale: 1.035; }
+  .po-track.on .po-card:hover .po-re { animation: po-rise-now 2.2s ease-out var(--d) infinite backwards; }
+}
+@keyframes po-rise-now {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  20% { opacity: 1; transform: translate(0, -56px) scale(1.08); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), -200px) scale(0.92); }
+}
+
+@media (max-width: 860px) {
+  .po-sh { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .po-track { padding: 32px 0; }
+  .po-card { width: 288px; margin-right: 16px; }
+  .po-img { height: 230px; }
+  .po-note { padding: 14px 20px 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .po-float { display: none; }
+}
