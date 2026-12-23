@@ -57,8 +57,6 @@ export const posts: Post[] = [
   },
   {
     format: "Contrarian post",
-    author: daniel,
-    url: "https://www.linkedin.com/posts/danielxfarrell_media-production-has-been-dying-since-youtube-share-7539007702358949890-XrtI",
     date: "Dec 2026",
     text: "Media production has been \"dying\" since YouTube launched in 2005.",
     image: "/images/posts/post-6.jpg",
@@ -100,8 +98,6 @@ export const posts: Post[] = [
   },
   {
     format: "Personal story",
-    author: daniel,
-    url: "https://www.linkedin.com/posts/danielxfarrell_im-20-i-went-to-10-different-schools-growing-share-7516162167516323843-TQD6",
     date: "Oct 2026",
     text: "I'm 20\nI went to 10 different schools growing up",
     image: "/images/posts/post-7.jpg",
