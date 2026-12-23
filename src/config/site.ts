@@ -153,7 +153,7 @@ export const hero = {
   pill: "Agency Owners and B2B Founders",
   titleLead: "Your Outreach And Your Marketing,",
   titleRest: "Run By One Team",
-  sub: "We build and run your LinkedIn engine: content in your voice, intent-based outreach and qualified calls on your calendar.",
+  sub: "We post content that performs and book qualified calls",
   primary: "Book a call",
   micro: "14-day money back guarantee on every plan",
 } as const;
@@ -362,11 +362,11 @@ export const faqs = [
   },
   {
     q: "Do I pay anything up front?",
-    a: "The LinkedIn Engine has a one-time $4,995 setup fee, then it's $3,995 a month. Consulting is $5,995 for a 90-day sprint. Custom work is priced with you.",
+    a: "The LinkedIn Engine has a one-time $4,995 setup fee, then it's $3,995 a month. The Consulting Sprint is $5,995 for 90 days. Your Custom Build is priced with you.",
   },
   {
     q: "Is there a contract? Can I cancel?",
-    a: "You can cancel the LinkedIn Engine anytime. Consulting has a 3 month minimum, because it runs as a 90-day sprint.",
+    a: "You can cancel the LinkedIn Engine anytime. The Consulting Sprint has a 3 month minimum, because it runs for 90 days.",
   },
   {
     q: "How much of my time does it take?",

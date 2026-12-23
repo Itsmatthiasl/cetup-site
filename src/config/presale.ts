@@ -501,7 +501,7 @@ export const presalePricing = {
   plans: [
     {
       id: "consulting",
-      name: "Consulting",
+      name: "The Consulting Sprint",
       price: "$5,995",
       cadence: "/90 days",
       starts: "90-day sprint, 3 month minimum",
@@ -544,7 +544,7 @@ export const presalePricing = {
     },
     {
       id: "custom",
-      name: "Custom",
+      name: "Your Custom Build",
       price: "Let's talk",
       cadence: "",
       starts: "Scoped and priced with you",

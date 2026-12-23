@@ -10,6 +10,7 @@ import {
   presalePricing,
 } from "@/config/presale";
 import { BookLink } from "@/components/book-link";
+import { PlanName } from "@/components/marks";
 import "@/components/presale.css";
 
 export function PresaleBody() {
@@ -246,7 +247,9 @@ export function PresaleBody() {
               <div key={plan.id} className={"ps-price" + (plan.featured ? " pop" : "")}>
                 {plan.pill ? <span className="ps-pill">{plan.pill}</span> : null}
                 {plan.stamp ? <span className="ps-stamp">{plan.stamp}</span> : null}
-                <h3>{plan.name}</h3>
+                <h3>
+                  <PlanName name={plan.name} />
+                </h3>
                 <p className={"amt" + (plan.cadence ? "" : " words")}>
                   {plan.price}
                   {plan.cadence ? <span>{plan.cadence}</span> : null}
