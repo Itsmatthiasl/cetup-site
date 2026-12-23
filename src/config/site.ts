@@ -155,7 +155,7 @@ export const hero = {
   titleRest: "Run By One Team",
   sub: "We build and run your LinkedIn engine: content in your voice, intent-based outreach and qualified calls on your calendar.",
   primary: "Book a call",
-  micro: "14-day money back guarantee on the LinkedIn Engine",
+  micro: "14-day money back guarantee on every plan",
 } as const;
 
 export const vsl = {
@@ -354,7 +354,7 @@ export const founder = {
 export const faqs = [
   {
     q: "How does the money back guarantee work?",
-    a: "The LinkedIn Engine comes with a 14-day money back guarantee. If you're not happy in the first 14 days, for any reason, you ask and you get your money back in full.",
+    a: "Every plan comes with a 14-day money back guarantee. If you're not happy in the first 14 days, for any reason, you ask and you get your money back in full.",
   },
   {
     q: "What counts as a qualified call?",

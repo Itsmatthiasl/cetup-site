@@ -517,7 +517,7 @@ export const presalePricing = {
         "Help hiring your dedicated go-to-market expert",
         "Initial management and onboarding of your new hire",
       ],
-      anchor: "",
+      anchor: "14-day money back guarantee.",
     },
     {
       id: "engine",
@@ -561,10 +561,10 @@ export const presalePricing = {
         "Webinars",
         "Meta ads",
       ],
-      anchor: "Cancel anytime.",
+      anchor: "14-day money back guarantee. Cancel anytime.",
     },
   ],
-  note: "You own the content and the go-to-market infrastructure we build.",
+  note: "Every plan comes with a 14-day money back guarantee. You own the content and the go-to-market infrastructure we build.",
 };
 
 export const questions = {
