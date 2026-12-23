@@ -213,6 +213,7 @@ img { display: block; max-width: 100%; }
   place-items: center;
   color: var(--tx2);
 }
+.bar-actions { display: flex; align-items: center; gap: 10px; }
 .theme .sun { display: none; }
 [data-theme="light"] .theme .moon { display: none; }
 [data-theme="light"] .theme .sun { display: block; }
@@ -227,11 +228,25 @@ img { display: block; max-width: 100%; }
   position: absolute;
   inset: 0;
   background-image:
+    linear-gradient(var(--line2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line2) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 0%, #000, transparent 85%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+/* The same grid, much fainter, behind the whole homepage. */
+.frame.textured { isolation: isolate; }
+.frame.textured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000, transparent 75%);
-  opacity: 0.6;
+  opacity: 0.45;
   pointer-events: none;
 }
 .hero > * { position: relative; }
@@ -1427,7 +1442,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
   padding: 5px 10px 5px 8px;
   border-radius: 999px;
   border: 1px solid var(--line2);
-  color: var(--lime);
+  color: var(--lime-ink);
   font-size: 13px;
   font-weight: 550;
 }
@@ -1448,7 +1463,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
 .bk-purpose { margin-top: 22px !important; color: var(--tx) !important; font-weight: 550; }
 .bk-intro ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
 .bk-intro li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; color: var(--tx); }
-.bk-intro li span { color: var(--lime); font-weight: 650; flex: none; }
+.bk-intro li span { color: var(--lime-ink); font-weight: 650; flex: none; }
 .bk-note {
   display: flex;
   gap: 10px;
@@ -1458,7 +1473,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
   color: var(--tx2);
   font-size: 14px;
 }
-.bk-note span { color: var(--lime); }
+.bk-note span { color: var(--lime-ink); }
 .bk-note p { margin: 0; }
 .bk-note strong { color: var(--tx); font-weight: 550; }
 .bk-card {
@@ -1486,7 +1501,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--lime);
+  color: var(--lime-ink);
   margin-bottom: 14px;
 }
 .bk-count { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12px; color: var(--tx3); }
@@ -1605,7 +1620,7 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
 .bk-phone > input { flex: 1; min-width: 0; }
 .bk-submit { width: 100%; margin-top: 18px; }
 .bk-status { color: var(--tx2); font-size: 14px; margin: 0 0 8px; }
-.bk-fallback { display: inline-flex; margin: 8px 0 12px; color: var(--lime); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.bk-fallback { display: inline-flex; margin: 8px 0 12px; color: var(--lime-ink); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .bk-embed { min-height: 680px; margin-top: 12px; }
 .bk-embed iframe { width: 100%; height: 680px; border: 0; border-radius: 16px; background: #fff; }
 
@@ -1617,6 +1632,27 @@ main:not(.ps):not(.pr) :is(#results, #system, #how, #proof, #pricing, #faq, #fou
   .bk-card legend { font-size: 22px; }
   .bk-embed, .bk-embed iframe { min-height: 640px; height: 640px; }
 }
+
+/* Light mode: the booking window, client cards and photo panels were built for dark only. */
+[data-theme="light"] .bk-overlay { background: rgba(17, 17, 17, 0.42); }
+[data-theme="light"] .bk-intro { background: var(--bg2); }
+[data-theme="light"] .bk-options label,
+[data-theme="light"] .bk-options .opt,
+[data-theme="light"] .bk-phone summary,
+[data-theme="light"] .bk-pop,
+[data-theme="light"] .bk-pop select { background: var(--bg2); }
+[data-theme="light"] .bk-card input:not([type="radio"]) { background: #fff; }
+[data-theme="light"] .bk-options label:hover,
+[data-theme="light"] .bk-options label:focus-within,
+[data-theme="light"] .bk-options .opt.aim { border-color: var(--lime-ink); }
+[data-theme="light"] .bk-options label.on,
+[data-theme="light"] .bk-options .opt.on { border-color: var(--lime-ink); box-shadow: inset 0 0 0 1px var(--lime-ink); }
+[data-theme="light"] .bk-error { color: #b42318; }
+[data-theme="light"] .sp-photo { background: var(--bg3); }
+[data-theme="light"] .sp-photo img { border-color: rgba(17, 17, 17, 0.08); box-shadow: 0 14px 28px rgba(17, 17, 17, 0.16); }
+[data-theme="light"] .sp-cp small { color: var(--tx3); }
+[data-theme="light"] .sp-cp .l { color: var(--tx2); }
+[data-theme="light"] :focus-visible { outline-color: var(--lime-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
