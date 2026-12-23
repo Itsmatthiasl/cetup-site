@@ -153,7 +153,7 @@ export const hero = {
   pill: "Agency Owners and B2B Founders",
   titleLead: "Your Outreach And Marketing,",
   titleRest: "Run By The Team Founders Already Trust",
-  sub: "We post content that performs and book qualified calls, or your money back",
+  sub: "Our content performs and our GTM books you qualified calls, or we give you all your money back",
   primary: "Book a call",
   micro: "14-day money back guarantee on every plan",
 } as const;
