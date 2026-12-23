@@ -26,9 +26,9 @@ export const placeholders = {
 export const site = {
   name: "Cetup",
   url: "https://cetup.io",
-  title: "Cetup · Your outreach and your marketing, run by one team.",
+  title: "Cetup · Your outreach and marketing, run by the team founders already trust.",
   description: "More booked calls and more authority, without you running either.",
-  ogTitle: "Your outreach and your marketing, run by one team.",
+  ogTitle: "Your outreach and marketing, run by the team founders already trust.",
   locale: "en_US",
 } as const;
 
@@ -151,9 +151,9 @@ export const quotes = [
 
 export const hero = {
   pill: "Agency Owners and B2B Founders",
-  titleLead: "Your Outreach And Your Marketing,",
-  titleRest: "Run By One Team",
-  sub: "We post content that performs and book qualified calls, or you don't pay",
+  titleLead: "Your Outreach And Marketing,",
+  titleRest: "Run By The Team Founders Already Trust",
+  sub: "We post content that performs and book qualified calls, or your money back",
   primary: "Book a call",
   micro: "14-day money back guarantee on every plan",
 } as const;
@@ -354,7 +354,7 @@ export const founder = {
 export const faqs = [
   {
     q: "How does the money back guarantee work?",
-    a: "Every plan comes with a 14-day money back guarantee. If you're not happy in the first 14 days, for any reason, you ask and you get your money back in full.",
+    a: "You pay up front, then you have 14 days to ask for your money back, for any reason. If you do, you get it back in full. This covers every plan.",
   },
   {
     q: "What counts as a qualified call?",
