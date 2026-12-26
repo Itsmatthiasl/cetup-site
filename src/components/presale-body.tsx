@@ -158,7 +158,7 @@ export function PresaleBody() {
               </figure>
             </div>
             <div className="ps-cta-row">
-              <BookLink className="btn pri lg">Book a call</BookLink>
+              <BookLink from="outreach" className="btn pri lg">Book a call</BookLink>
             </div>
           </div>
 
@@ -230,7 +230,7 @@ export function PresaleBody() {
                   ))}
                 </ul>
                 {plan.anchor ? <p className="ps-anchor">{plan.anchor}</p> : null}
-                <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>{plan.cta}</BookLink>
+                <BookLink from="pricing" className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>{plan.cta}</BookLink>
               </div>
             ))}
           </div>

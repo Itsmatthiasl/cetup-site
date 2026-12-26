@@ -104,7 +104,7 @@ export function Incentive() {
         </div>
       </div>
       <div className="inc-cta">
-        <BookLink className="btn pri lg">
+        <BookLink from="incentive" className="btn pri lg">
           {incentive.cta} <span className="k">B</span>
         </BookLink>
         <p>{incentive.qualified}</p>
