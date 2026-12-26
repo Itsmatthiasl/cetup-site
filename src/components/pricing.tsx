@@ -41,7 +41,7 @@ export function Pricing() {
                 </li>
               ))}
             </ul>
-            <BookLink className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>{plan.cta}</BookLink>
+            <BookLink from="pricing" className={`btn lg cta${plan.featured ? " pri" : " sec"}`}>{plan.cta}</BookLink>
           </Reveal>
         ))}
       </div>

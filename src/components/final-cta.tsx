@@ -39,7 +39,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal delay={160}>
           <div className="ctas">
-            <BookLink className="btn pri lg">Book a call</BookLink>
+            <BookLink from="final_cta" className="btn pri lg">Book a call</BookLink>
           </div>
         </Reveal>
       </div>
@@ -104,7 +104,7 @@ function BookingPreview({ photo, remote }: { photo: string; remote: boolean }) {
   const showCursor = !reduced && cursor >= 0;
 
   return (
-    <button type="button" className="win bk bk-preview" id="booking-preview" onClick={openBooking}>
+    <button type="button" className="win bk bk-preview" id="booking-preview" onClick={() => openBooking("booking_preview")}>
       <div className="hd">
         {photo ? (
           remote ? (

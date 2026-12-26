@@ -20,7 +20,7 @@ function BookHotkey() {
       const target = event.target;
       if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) return;
       event.preventDefault();
-      open();
+      open("keyboard");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -75,7 +75,7 @@ export function SiteHeader() {
           </a>
           <div className="bar-actions">
             {home || presale ? <ThemeToggle /> : null}
-            {presale ? null : <BookLink className="btn pri">Book a call</BookLink>}
+            {presale ? null : <BookLink from="header" className="btn pri">Book a call</BookLink>}
           </div>
         </div>
         {home ? <SectionNav /> : null}
