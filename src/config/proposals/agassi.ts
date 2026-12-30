@@ -12,8 +12,7 @@ import type { ProposalPost } from "@/config/proposals/types";
  *
  * Prices are the ones quoted on the call and in the site FAQ:
  * $4,995 setup, then $3,995 a month. Extra sender profiles were not priced on the call.
- * Daniel's proof figures match src/config/presale.ts. Jacob's $56K matches src/config/site.ts,
- * which credits 70% of those sales to LinkedIn. The "all from LinkedIn" wording is Matt's.
+ * Daniel's proof figures match src/config/presale.ts. Jacob's match src/config/site.ts.
  *
  * Posts: public LinkedIn pages, read 30 December 2026. Text is verbatim, shortened with an ellipsis line.
  * Images are saved in public/images/proposals/agassi/.
@@ -28,7 +27,7 @@ export const agassiProposal = {
   hero: {
     kicker: "For Agassi Nishanth and the Zealdash team",
     title: "Hey Agassi, thank you for the call.",
-    sub: "Here's how we'd get Zealdash demos from LinkedIn: first from the people who already follow you, then from buyers showing intent right now. You can expect results within the first month, and you own the whole system at the end of it.",
+    sub: "Here's how we'd get Zealdash demos from LinkedIn: first from the people who already follow you, then from buyers showing intent right now. Our goal is results within the first month, and you own the whole system at the end of it.",
     jumps: [
       { href: "#plan", label: "The plan" },
       { href: "#intent", label: "How we find buyers" },
@@ -85,7 +84,7 @@ export const agassiProposal = {
       {
         kicker: "Underneath",
         title: "Content across your team.",
-        body: "4 posts a week on your profile and 3 a week across your team, so people already trust you when the message lands.",
+        body: "4 posts a week on your profile and 3 a week on each team member's, so people already trust you when the message lands.",
         highlighted: false,
       },
     ],
@@ -160,7 +159,7 @@ export const agassiProposal = {
       {
         when: "Weeks 1 to 2",
         title: "Ramping up",
-        points: ["Posting settles into 4 a week on your profile and 3 a week across your team", "Outbound volume climbs across your team", "We keep the messages and signals that get replies"],
+        points: ["Posting settles into 4 a week on your profile and 3 a week on each team member's", "Outbound volume climbs across your team", "We keep the messages and signals that get replies"],
       },
       {
         when: "Week 2 onwards",
@@ -169,7 +168,7 @@ export const agassiProposal = {
       },
     ],
     resultLabel: "By the end of month one",
-    result: "You can expect results within the first month, from a system that's ready to hand over to your team.",
+    result: "Our goal is results within the first month, from a system that's ready to hand over to your team.",
   },
   price: {
     id: "price",
@@ -232,7 +231,7 @@ export const agassiProposal = {
       {
         name: "Jacob Klug",
         company: "Formerly Creme Digital",
-        result: "Jacob closed $56K in a 3-week sales window, all from LinkedIn and this same flow. His post is below too.",
+        result: "Jacob closed $56K in a 3-week sales window, 70% of it from LinkedIn with this same flow. His post is below too.",
         photo: "/images/clients/jacob-klug.webp",
         initials: "JK",
       },
