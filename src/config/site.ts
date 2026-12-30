@@ -56,7 +56,7 @@ export const clientFaces = [
     value: 56,
     prefix: "$",
     suffix: "K",
-    label: "in a 3-week sales window, from a webinar and LinkedIn GTM funnel. 70% of sales came through LinkedIn.",
+    label: "in a 2-week sales window, from a webinar and LinkedIn GTM funnel. 70% of sales came through LinkedIn.",
   },
   {
     name: "Benny Delemos",
@@ -187,7 +187,7 @@ export const results = [
     id: "jacob",
     mark: "creme" as ResultMark,
     amount: 56000,
-    detail: "in a 3-week sales window, from a webinar and LinkedIn GTM funnel. 70% of sales came through LinkedIn.",
+    detail: "in a 2-week sales window, from a webinar and LinkedIn GTM funnel. 70% of sales came through LinkedIn.",
     name: "Jacob Klug",
     role: "Founder, Creme Digital",
     photo: "/images/jacob.jpg",
