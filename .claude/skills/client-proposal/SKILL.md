@@ -89,7 +89,7 @@ Replace every `TODO` in the config. Text without a `TODO` is our standard offer:
 
 **Forecast, per sender per month:** 500 connection requests, 50% accepted, 30% of those reply (75 conversations), 10% of replies book (7.5 demos), 40% close (3 deals). The 40% is our assumption and the page says so. If the call used other rates, change them in both the maths and the text.
 
-**A different layout:** only if the person asks. Copy `agassi-view.tsx` to `<slug>-view.tsx` and edit the copy. Changing `agassi-view.tsx` or `agassi.css` changes every page that uses it, including live ones. Read `AGENTS.md` before writing Next.js code.
+**A different layout:** only if the person asks. Copy `agassi-view.tsx` to `<slug>-view.tsx` and edit the copy. Changing `agassi-view.tsx` or `agassi.css` changes every page that uses it, including live ones. Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code.
 
 ## Step 4: check it
 
