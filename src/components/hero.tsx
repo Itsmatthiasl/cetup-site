@@ -18,7 +18,7 @@ export function Hero() {
       </h1>
       <p className="sub">{hero.sub}</p>
       <div className="ctas">
-        <BookLink className="btn pri lg">
+        <BookLink from="hero" className="btn pri lg">
           {hero.primary} <span className="k">B</span>
         </BookLink>
       </div>

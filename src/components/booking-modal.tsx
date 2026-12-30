@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { dialCodes } from "@/lib/dial-codes";
 import { calendlyEmbedUrl, calendlyFallbackUrl, type BookingGuest } from "@/lib/booking";
-import { isCalendlyBooking, saveQuizLead, trackFunnel } from "@/lib/funnel";
+import { isCalendlyBooking, saveQuizLead, trackFunnel, type BookingButton } from "@/lib/funnel";
 
 export const bookingQuestions = [
   {
@@ -122,7 +122,7 @@ function loadCalendly(): Promise<NonNullable<Window["Calendly"]>> {
   });
 }
 
-export function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function BookingModal({ open, button, onClose }: { open: boolean; button: BookingButton; onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const embedRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("quiz");
@@ -141,17 +141,36 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   const [attempt, setAttempt] = useState(0);
   const leadId = useRef<string | null>(null);
   const booked = useRef(false);
+  const answered = useRef(new Set<string>());
+  const step = useRef<string>(bookingQuestions[0].id);
 
   useEffect(() => {
-    if (open) trackFunnel("quiz_start");
-  }, [open]);
+    step.current = phase === "quiz" ? bookingQuestions[index].id : phase;
+  }, [phase, index]);
+
+  // Closing the quiz and leaving the page both count as stopping, once, unless they booked.
+  useEffect(() => {
+    if (!open) return;
+    trackFunnel("quiz_start", null, button);
+    let sent = false;
+    const stopped = () => {
+      if (sent || booked.current) return;
+      sent = true;
+      trackFunnel("quiz_closed", leadId.current, step.current);
+    };
+    window.addEventListener("pagehide", stopped);
+    return () => {
+      window.removeEventListener("pagehide", stopped);
+      stopped();
+    };
+  }, [open, button]);
 
   useEffect(() => {
     if (!open || phase !== "time") return;
     const onMessage = (event: MessageEvent) => {
-      if (booked.current || !leadId.current || !isCalendlyBooking(event)) return;
+      if (booked.current || !isCalendlyBooking(event)) return;
       booked.current = true;
-      trackFunnel("booking_completed", leadId.current);
+      if (leadId.current) trackFunnel("booking_completed", leadId.current);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -302,6 +321,10 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   const choose = (optionId: string) => {
     setAnswers((current) => ({ ...current, [question.id]: optionId }));
     setQuizError(false);
+    if (!answered.current.has(question.id)) {
+      answered.current.add(question.id);
+      trackFunnel("quiz_answered", null, question.id);
+    }
     if (index < bookingQuestions.length - 1) setIndex(index + 1);
     else {
       trackFunnel("quiz_qualified");
@@ -554,24 +577,26 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   );
 }
 
-const BookingContext = createContext<() => void>(() => {});
+const BookingContext = createContext<(button: BookingButton) => void>(() => {});
 
-export function useBooking(): () => void {
+export function useBooking(): (button: BookingButton) => void {
   return useContext(BookingContext);
 }
 
 export function BookingRoot({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState(0);
+  const [button, setButton] = useState<BookingButton>("header");
   const trigger = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (window.location.pathname === "/") trackFunnel("landing_view");
   }, []);
 
-  const openBooking = () => {
+  const openBooking = (from: BookingButton) => {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setSession((value) => value + 1);
+    setButton(from);
     setOpen(true);
   };
 
@@ -583,7 +608,7 @@ export function BookingRoot({ children }: { children: React.ReactNode }) {
   return (
     <BookingContext.Provider value={openBooking}>
       {children}
-      <BookingModal key={session} open={open} onClose={close} />
+      <BookingModal key={session} open={open} button={button} onClose={close} />
     </BookingContext.Provider>
   );
 }

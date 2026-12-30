@@ -11,9 +11,22 @@ const SESSION_MS = 30 * 60 * 1000;
 export type FunnelEvent =
   | "landing_view"
   | "quiz_start"
+  | "quiz_answered"
+  | "quiz_closed"
   | "quiz_qualified"
   | "contact_saved"
   | "booking_completed";
+
+/** What opened the quiz. */
+export type BookingButton =
+  | "header"
+  | "hero"
+  | "outreach"
+  | "pricing"
+  | "incentive"
+  | "final_cta"
+  | "booking_preview"
+  | "keyboard";
 
 type Session = {
   id: string;
@@ -79,18 +92,28 @@ function post(table: string, body: object): Promise<Response> {
   });
 }
 
-/** Records one funnel step. Never throws and never blocks the visitor. */
-export function trackFunnel(event: FunnelEvent, leadId: string | null = null): void {
+/**
+ * Records one funnel step. Never throws and never blocks the visitor.
+ * `detail` is the button for quiz_start, the question for quiz_answered and the
+ * step they were on for quiz_closed. Answers themselves are never sent here.
+ */
+export function trackFunnel(event: FunnelEvent, leadId: string | null = null, detail?: string): void {
   if (!enabled()) return;
   const s = session();
-  post("funnel_events", {
+  const body = {
     session_id: s.id,
     event_name: event,
     lead_id: leadId,
     utm_campaign: s.utm_campaign,
     utm_source: s.utm_source,
     utm_medium: s.utm_medium,
-  }).catch(() => {});
+  };
+  post("funnel_events", detail ? { ...body, detail } : body)
+    .then((response) => {
+      // Until Client HQ has the detail column, still count the start itself.
+      if (!response.ok && detail && event === "quiz_start") return post("funnel_events", body);
+    })
+    .catch(() => {});
 }
 
 /** Saves the quiz lead and returns its id, or null if it could not be saved. */
