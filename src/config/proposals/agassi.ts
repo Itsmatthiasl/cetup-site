@@ -126,8 +126,10 @@ export const agassiProposal = {
       { senders: 4, name: "You, your co-founder and two of the team", demos: "30", demoCount: 30, detail: "300 conversations, 12 deals, $120K" },
     ],
     note: "You asked for 30 to 40 demos a month. That takes four to five senders, which is why your team joins from day 1. We'll agree how many to run on the 18th, before you commit to anything.",
+    psLabel: "P.S.",
+    ps: "This is just for the outbound campaigns. We'd also be working with everybody from your existing audience, which would bring in even more demos every single month.",
     maths:
-      "Monthly estimates from outbound only, using the numbers from our call. Your existing audience comes on top. Per sender: 500 connection requests, 50% accepted, 30% of those reply, 10% of replies book. Then a 40% close rate, which is my assumption, and $10K a deal, the low end of what you told me. This is an estimate, not a promise.",
+      "Monthly estimates from outbound only, using the numbers from our call. Per sender: 500 connection requests, 50% accepted, 30% of those reply, 10% of replies book. Then a 40% close rate, which is my assumption, and $10K a deal, the low end of what you told me. This is an estimate, not a promise.",
   },
   timeline: {
     id: "timeline",
