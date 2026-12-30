@@ -130,6 +130,9 @@ export function AgassiProposalView({ proposal }: { proposal: AgassiProposal }) {
               </li>
             ))}
           </ol>
+          <p className="ag-ps">
+            <b>{scale.psLabel}</b> {scale.ps}
+          </p>
           <p className="pr-closer">{scale.note}</p>
           <p className="pr-pipe-note">{scale.maths}</p>
         </Section>

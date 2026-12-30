@@ -243,3 +243,5 @@
 .pr-agassi .ag-bubble .mono { color: var(--ink); }
 .pr-agassi .pr-cases { border-top: 1px solid var(--line); }
 .pr-agassi .pr-bento { margin-top: 28px; }
+.ag-ps { margin: 20px 0 0; max-width: 68ch; font-size: 18px; line-height: 1.5; }
+.ag-ps b { color: var(--lime-ink); font-weight: 600; }
