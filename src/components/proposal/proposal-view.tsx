@@ -218,7 +218,7 @@ export function ProposalView({ proposal }: { proposal: Proposal }) {
   );
 }
 
-function Section({ id, index, title, children }: ProposalSection & { children: React.ReactNode }) {
+export function Section({ id, index, title, children }: ProposalSection & { children: React.ReactNode }) {
   return (
     <section className="pr-sec" id={id} aria-labelledby={id + "-title"}>
       <div className="pr-head">
@@ -230,7 +230,7 @@ function Section({ id, index, title, children }: ProposalSection & { children: R
   );
 }
 
-function PostCard({ post, originalLabel }: { post: ProposalPost; originalLabel: string }) {
+export function PostCard({ post, originalLabel }: { post: ProposalPost; originalLabel: string }) {
   return (
     <a
       className="pr-post"
@@ -327,7 +327,7 @@ function Excerpt({ excerpt }: { excerpt: ProposalExcerpt }) {
   );
 }
 
-function Tick() {
+export function Tick() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3.2 8.3l3 3 6.6-6.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
