@@ -1,0 +1,227 @@
+import { agassiProposal, type AgassiProposal } from "@/config/proposals/agassi";
+
+/**
+ * {{NAME}}, {{COMPANY}}. Unlisted proposal. All visible copy lives here.
+ * This repo is public: no call links, transcripts or private notes in this file.
+ */
+
+/** Smallest or average deal the lead told us, in dollars. */
+const dealValue = 0; // TODO: set from the call, then delete this comment
+
+/** Per sender per month: 500 requests x 50% x 30% = 75 replies, x 10% = 7.5 demos, x 40% = 3 deals. */
+function lane(senders: number, name: string) {
+  const demoCount = senders * 7.5;
+  const revenue = (senders * 3 * dealValue).toLocaleString("en-US");
+  return {
+    senders,
+    name,
+    demos: Number.isInteger(demoCount) ? String(demoCount) : `${Math.floor(demoCount)} to ${Math.ceil(demoCount)}`,
+    demoCount,
+    detail: `${senders * 75} conversations, ${senders * 3} deals, $${revenue}`,
+  };
+}
+
+export const {{VAR}}: AgassiProposal = {
+  meta: {
+    title: "Proposal for {{NAME}}, {{COMPANY}}",
+    description: "How we'd get {{COMPANY}} demos from LinkedIn, how fast, and what it costs.",
+    path: "/proposal/{{SLUG}}",
+  },
+  hero: {
+    kicker: "For {{NAME}} and the {{COMPANY}} team",
+    title: "Hey {{FIRST}}, thank you for the call.",
+    sub: "Here's how we'd get {{COMPANY}} demos from LinkedIn: first from the people who already follow you, then from buyers showing intent right now. Our goal is results within the first month, and you own the whole system at the end of it.",
+    jumps: [
+      { href: "#plan", label: "The plan" },
+      { href: "#intent", label: "How we find buyers" },
+      { href: "#scale", label: "How we scale" },
+      { href: "#timeline", label: "Your first month" },
+      { href: "#price", label: "What it costs" },
+    ],
+  },
+  understood: {
+    id: "understood",
+    index: "01",
+    title: "What I heard on our call",
+    points: [
+      { title: "TODO: what they do, in one line.", body: "TODO: the problem they solve, and who for." },
+      { title: "TODO: their goal, with the number.", body: "TODO: what they asked or worried about on the call." },
+      { title: "TODO: what they already have.", body: "TODO: audience size, ICP share, team profiles." },
+    ],
+    closer: "TODO: why that means they don't start from zero.",
+  },
+  plan: {
+    id: "plan",
+    index: "02",
+    title: "The plan: work your leads from day one",
+    intro:
+      "Our goal is to start working leads from day one. It's hard to promise exactly when calls will come, because that depends on the pipeline you already have. What we control is how fast we start and how closely we work every lead.",
+    facts: [
+      { value: "Day 1", label: "We start working your leads" },
+      { value: "~6 messages", label: "Our average from opener to booked call" },
+      { value: "Always on", label: "Go-to-market experts watching your audience and your DMs" },
+    ],
+    steps: [
+      {
+        kicker: "First",
+        title: "Your existing audience.",
+        body: "One campaign to the TODO: buyer types already in your network. They know your name, so this is where we start.",
+        highlighted: true,
+      },
+      {
+        kicker: "Alongside it",
+        title: "Outbound with Traxy.",
+        body: "We find people showing intent on LinkedIn right now and message them about what they just did.",
+        highlighted: false,
+      },
+      {
+        kicker: "Underneath",
+        title: "Content across your team.",
+        body: "4 posts a week on your profile and 3 a week on each team member's, so people already trust you when the message lands.",
+        highlighted: false,
+      },
+    ],
+  },
+  intent: {
+    id: "intent",
+    index: "03",
+    title: "How we find people who want {{COMPANY}} right now",
+    intro: "Every day, your buyers show what they need on LinkedIn. We spot it, check they fit, and start the conversation.",
+    stages: { spot: "1. They show intent", check: "2. We check they fit", message: "3. We message them" },
+    exampleLabel: "Example",
+    post: {
+      author: "A post your buyers are reading",
+      text: "TODO: a post their buyers would comment on to get a resource.",
+    },
+    people: [
+      { role: "TODO: buyer 1, role and company type", comment: "TODO", verdict: "Fits your ICP", fits: true },
+      { role: "TODO: someone who isn't a buyer", comment: "Great post!", verdict: "Not a buyer, skipped", fits: false },
+      { role: "TODO: buyer 2, role and company type", comment: "TODO", verdict: "Fits your ICP", fits: true },
+    ],
+    message: {
+      to: "TODO: To the (buyer 1)",
+      text: "TODO: mention what they just did, offer something useful, end with an easy question.",
+      note: "Written about what they just did. A person handles every reply.",
+    },
+    signalsTitle: "Other signals we'd watch for you",
+    signals: ["TODO: topic 1", "TODO: topic 2", "TODO: topic 3", "TODO: topic 4"],
+    closer: "So every outbound message goes to someone who fits your ICP and has just shown they care about the problem {{COMPANY}} solves.",
+  },
+  scale: {
+    id: "scale",
+    index: "04",
+    title: "How we scale: more senders, more demos",
+    intro: "Each person on your team who sends adds their own outreach on top. Same system, same quality of lead, more conversations.",
+    demosLabel: "demos a month",
+    // TODO: match the lanes to who could really send. Solo founder: keep one lane. Then delete this comment.
+    lanes: [lane(1, "You"), lane(2, "You and your co-founder"), lane(4, "You, your co-founder and two of the team")],
+    note: "TODO: their goal, how many senders it takes at 7 to 8 demos each, and when we'll agree the number.",
+    psLabel: "P.S.",
+    ps: "This is just for the outbound campaigns. We'd also be working with everybody from your existing audience, which would bring in even more demos every single month.",
+    maths:
+      "Monthly estimates from outbound only, using the numbers from our call. Per sender: 500 connection requests, 50% accepted, 30% of those reply, 10% of replies book. Then a 40% close rate, which is my assumption, and TODO: $ a deal, from what you told me. This is an estimate, not a promise.",
+  },
+  timeline: {
+    id: "timeline",
+    index: "05",
+    title: "Your first month, step by step",
+    intro: "Day 1 is the day you and your co-founder say go. Your whole team is part of it from day 1, not only your profile.",
+    chartLabel: "Outreach activity",
+    chartAlt: "Outreach starts on day 1, builds during days 1 to 5, ramps up through weeks 1 to 2, and runs at full volume from week 2.",
+    phases: [
+      {
+        when: "Day 1",
+        title: "Onboarding",
+        points: [
+          "You, your co-founder and your team are onboarded together",
+          "We agree the offer and who we're going after",
+          "We start working your first leads from your existing connections",
+        ],
+      },
+      {
+        when: "Days 1 to 5",
+        title: "We build",
+        points: [
+          "Your campaigns are set up in Traxy, and your team's profiles are added",
+          "Your content system is built, ready to hand over",
+          "Day 3: content starts going out on your profile",
+          "We keep working your existing connections with campaigns we already know work",
+        ],
+      },
+      {
+        when: "Weeks 1 to 2",
+        title: "Ramping up",
+        points: ["Posting settles into 4 a week on your profile and 3 a week on each team member's", "Outbound volume climbs across your team", "We keep the messages and signals that get replies"],
+      },
+      {
+        when: "Week 2 onwards",
+        title: "Full flow",
+        points: ["Fully ramped, with your whole team sending", "Content, outbound and replies all running together"],
+      },
+    ],
+    resultLabel: "By the end of month one",
+    result: "Our goal is results within the first month, from a system that's ready to hand over to your team.",
+  },
+  price: {
+    id: "price",
+    index: "06",
+    title: "What it costs, and what you keep",
+    setup: {
+      kicker: "Month one",
+      title: "The full setup, built to be handed over.",
+      price: "$4,995",
+      cadence: "one time",
+      body: "We build both systems, run them with your team, and show you how each one works.",
+    },
+    systems: [
+      {
+        name: "Your content system",
+        body: "How to automate high-quality content for you and your team, from an idea to a post that sounds like the person posting it.",
+      },
+      {
+        name: "Your outbound system",
+        body: "How to automate outbound from start to finish: Traxy, the intent signals, lead lists, campaigns, and the messages that take someone from first reply to booked demo.",
+      },
+    ],
+    choiceLabel: "Then you choose:",
+    offers: [
+      {
+        name: "Keep going with us",
+        price: "$3,995",
+        cadence: "a month",
+        body: "We keep running content and outbound for you. Your GTM lead works the campaigns, handles replies and books the demos, and we pay for the software.",
+      },
+      {
+        name: "Take it in-house",
+        price: "Free",
+        cadence: "team onboarding",
+        body: "We onboard your whole team at no extra cost, so they can take over everything we were doing and run it without us. No questions asked.",
+      },
+    ],
+    walkthrough: {
+      kicker: "Before any of that, on our call",
+      title: "I'd first like to walk you through the entire setup, for free.",
+      body: "That way you can choose to implement it yourself first. If you'd rather have us build it with you, month one starts when you say go.",
+    },
+    roi: "TODO: how many new customers cover the setup fee.",
+    guaranteeLabel: "Money-back guarantee",
+    guarantee: "If you don't like how we work, for any reason, you get the full setup fee back.",
+    guaranteeNote: "It goes in the contract, with a window of two or three weeks. You pick.",
+  },
+  // Shared with the Agassi page, so the numbers only live in one place.
+  proof: agassiProposal.proof,
+  next: {
+    id: "next",
+    index: "08",
+    title: "Next steps",
+    steps: [
+      "Share this with your co-founder.",
+      "Pick the profiles you'd want sending: yours, your co-founder's and the team's.",
+      "Bring your co-founder to the call. I'll walk you both through the entire setup for free, and you can choose to implement it yourself first.",
+    ],
+    when: "TODO: We're speaking on (weekday, date).",
+    close: "TODO: one honest line on why this fits them.",
+    signoff: "Matt",
+    signature: "Matthias Laroche, Cetup",
+  },
+};

@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { AgassiProposalView } from "@/components/proposal/agassi-view";
+import { {{VAR}} } from "@/config/proposals/{{SLUG}}";
+import "../agassi/agassi.css";
+
+/** Unlisted proposal. noindex, not in the sitemap. Layout is shared with /proposal/agassi. */
+
+export const metadata: Metadata = {
+  title: {{VAR}}.meta.title,
+  description: {{VAR}}.meta.description,
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  alternates: { canonical: {{VAR}}.meta.path },
+  openGraph: {
+    title: {{VAR}}.meta.title,
+    description: {{VAR}}.meta.description,
+    url: {{VAR}}.meta.path,
+  },
+  twitter: {
+    title: {{VAR}}.meta.title,
+    description: {{VAR}}.meta.description,
+  },
+};
+
+export default function ProposalPage() {
+  return <AgassiProposalView proposal={{{VAR}}} />;
+}

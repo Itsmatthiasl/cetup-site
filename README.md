@@ -42,3 +42,7 @@ Hero faces live in `trust.avatars` in the same file. Jacob Klug, Farhoon Asim, a
 Press `B` to jump to the booking section (or open `bookingUrl` once it is set).
 
 Product UI (inbox, booked calls, campaigns, content) is example data. The four client results are the published ones: Daniel Farrell, Jacob Klug, Farhoon Asim, Benny Delemos.
+
+## Client proposals
+
+Unlisted proposal pages live at `/proposal/<name>`. To make one from a sales call, open this repo in Claude Code and run `/client-proposal`. The steps are in [`.claude/skills/client-proposal/SKILL.md`](.claude/skills/client-proposal/SKILL.md).
