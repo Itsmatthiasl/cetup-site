@@ -233,7 +233,7 @@ export const agassiProposal = {
       {
         name: "Jacob Klug",
         company: "Formerly Creme Digital",
-        result: "Jacob closed $56K in a 3-week sales window, 70% of it from LinkedIn with this same flow. His post is below too.",
+        result: "Jacob closed $56K in a 2-week sales window, 70% of it from LinkedIn with this same flow. His post is below too.",
         photo: "/images/clients/jacob-klug.webp",
         initials: "JK",
       },
